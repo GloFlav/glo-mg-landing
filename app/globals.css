@@ -63,10 +63,9 @@ html.lenis body {
   .text-h1 {
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: clamp(2.875rem, 7vw, 5.625rem);
-    line-height: 1.13;
+    font-size: clamp(3.25rem, 9vw, 7rem);
+    line-height: 1.05;
     letter-spacing: -0.035em;
-    color: var(--color-fg);
   }
   .text-h2 {
     font-family: var(--font-display);
@@ -74,7 +73,6 @@ html.lenis body {
     font-size: clamp(2rem, 4.5vw, 3.75rem);
     line-height: 1.1;
     letter-spacing: -0.03em;
-    color: var(--color-fg);
   }
   .text-h3 {
     font-family: var(--font-display);
