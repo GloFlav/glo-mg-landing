@@ -1,5 +1,7 @@
 "use client";
 
+import Logo from "./Logo";
+
 const LINKS = [
   { href: "#work", label: "Work" },
   { href: "#about", label: "About" },
@@ -16,12 +18,10 @@ export default function Nav() {
         <a
           href="#top"
           aria-label="Glo — home"
-          className="flex flex-col leading-none"
+          className="flex items-center gap-2 text-white drop-shadow-md"
         >
-          <span className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-white drop-shadow-md">
-            GLO
-          </span>
-          <span className="mt-0.5 text-[9px] uppercase tracking-[0.18em] text-white/80 drop-shadow-sm">
+          <Logo size={28} />
+          <span className="text-[9px] uppercase tracking-[0.18em] text-white/80">
             Studio
           </span>
         </a>
