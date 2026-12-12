@@ -8,32 +8,31 @@ export default function Logo({ className = "", size = 36 }: LogoProps) {
   // viewBox calc: G ~50 wide, L ~14, O ~50, gap 10 → 50+10+14+10+50 = 134 wide, 60 tall
   return (
     <svg
-      width={(h * 170) / 70}
+      width={(h * 195) / 115}
       height={h}
-      viewBox="0 0 170 70"
+      viewBox="0 0 195 115"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       fill="none"
       stroke="currentColor"
-      strokeWidth="6"
+      strokeWidth="8"
       strokeLinecap="square"
       strokeLinejoin="miter"
       aria-label="Glo"
     >
-      {/* G — DEUX FORMES SÉPARÉES comme sur le croquis : */}
-      {/* 1) cercle complet en haut-gauche */}
-      <circle cx="18" cy="18" r="14" />
-      {/* 2) quart de cercle DÉTACHÉ en dessous, forme ⌜ renversée (barre horizontale qui descend puis file vers la gauche) */}
-      <path d="M 32 52 A 18 18 0 0 0 14 70" />
+      {/* G — cercle au-dessus */}
+      <circle cx="38" cy="38" r="30" />
 
-      {/* L — rectangle vertical plein */}
-      <rect x="66" y="6" width="9" height="56" fill="currentColor" stroke="none" />
+      {/* G — quart de cercle DÉTACHÉ sous le cercle, forme "⌝" (coin haut-droite arrondi) */}
+      {/* Décalé à GAUCHE par rapport au cercle, comme sur le croquis */}
+      <path d="M 25 78 A 20 20 0 0 1 45 98" />
 
-      {/* O — 4/5 de cercle (arc 288°) incliné à -22° */}
-      <g transform="rotate(-22 128 35)">
-        {/* arc large, laisse ~1/5 ouvert en haut-droite */}
-        <path d="M 128 10 A 25 25 0 1 1 142.8 16.1" />
-      </g>
+      {/* L — rectangle vertical plein, HAUTEUR SUPÉRIEURE AU DIAMÈTRE DU G (dépasse en haut et en bas) */}
+      <rect x="99" y="2" width="11" height="74" fill="currentColor" stroke="none" />
+
+      {/* O — arc 288° (4/5 de cercle), ouverture en BAS-GAUCHE, NON incliné */}
+      {/* Start angle 193° (gauche-haut-léger-bas), end angle 123° (bas-gauche-léger-bas), parcours CW de 290° */}
+      <path d="M 148.3 31.0 A 31 31 0 1 1 161.2 63.6" />
     </svg>
   );
 }
