@@ -29,20 +29,29 @@ export default function Hero() {
       id="top"
       className="relative flex min-h-[100svh] w-full flex-col overflow-hidden"
     >
-      {/* 3D scene */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+      {/* 3D scene — positionné à droite, taille réduite */}
+      <div
+        className="pointer-events-none absolute right-[-10%] top-1/2 h-[70vh] w-[70vh] max-w-[720px] -translate-y-1/2 md:right-[-5%] md:w-[65vh] lg:right-[-2%] lg:w-[60vh]"
+        aria-hidden="true"
+      >
         {capable === true && <Hero3D />}
         {capable === false && (
-          <div className="absolute inset-0 bg-gradient-to-br from-[#eaeae6] via-[#f8f8f6] to-[#dcdcd6]" />
+          <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#f5f1e8] via-[#ffffff] to-[#e8e2d4] blur-[2px]" />
         )}
       </div>
+
+      {/* Gradient de masque gauche pour garantir la lisibilité du texte */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[color:var(--color-bg)] via-[color:var(--color-bg)]/70 to-transparent md:via-[color:var(--color-bg)]/50"
+        aria-hidden="true"
+      />
 
       {/* Text layer */}
       <div className="container-x relative z-10 flex flex-1 flex-col justify-end pb-[clamp(3rem,8vh,7rem)] pt-[clamp(8rem,20vh,12rem)]">
         <p className="text-mono-xs text-[color:var(--color-muted)] mb-6">
           01 / Glo studio
         </p>
-        <h1 className="text-display-xl max-w-[18ch]">
+        <h1 className="text-display-xl max-w-[16ch]">
           We build interfaces<br />
           that <em className="italic">move</em>.
         </h1>
