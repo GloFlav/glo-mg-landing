@@ -57,7 +57,7 @@ export default function Home() {
 
       <footer className="border-t border-[color:var(--color-hairline)]">
         <div className="container-x flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-[color:var(--color-muted)]">
-          <span>© {new Date().getFullYear()} Glo studio · Antananarivo</span>
+          <span>© 2026 Glo studio · Antananarivo</span>
           <a href="https://flavien.glo.mg" className="hover:text-[color:var(--color-fg)]">
             Founded by Flavien ↗
           </a>
