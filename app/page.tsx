@@ -1,69 +1,68 @@
-import Image from "next/image";
+import Hero from "@/components/Hero";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <Hero />
+
+      {/* Manifesto — placeholder */}
+      <section id="manifesto" className="section-y">
+        <div className="container-x">
+          <p className="text-mono-xs text-[color:var(--color-muted)] mb-10">
+            02 / Thesis
           </p>
+          <h2 className="text-display-lg max-w-[20ch]">
+            The web is tired of being flat. We give it <em className="italic">weight</em>.
+          </h2>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+      </section>
+
+      {/* Work — placeholder */}
+      <section
+        id="work"
+        className="section-y bg-[color:var(--color-bg-contrast)] text-[color:var(--color-fg-on-contrast)]"
+      >
+        <div className="container-x">
+          <p className="text-mono-xs opacity-60 mb-10">03 / Our work</p>
+          <h2 className="text-display-lg max-w-[18ch]">Case studies coming next session.</h2>
+        </div>
+      </section>
+
+      {/* Services — placeholder */}
+      <section id="services" className="section-y">
+        <div className="container-x">
+          <p className="text-mono-xs text-[color:var(--color-muted)] mb-10">04 / Services</p>
+          <h2 className="text-display-lg max-w-[20ch]">Four crafts, one studio.</h2>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section
+        id="contact"
+        className="section-y bg-[color:var(--color-bg-contrast)] text-[color:var(--color-fg-on-contrast)]"
+      >
+        <div className="container-x">
+          <p className="text-mono-xs opacity-60 mb-10">05 / Contact</p>
+          <h2 className="text-display-lg max-w-[22ch]">
+            Let&rsquo;s build something that moves.
+          </h2>
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="mailto:flavien@glo.mg?subject=Start%20a%20project"
+            className="mt-10 inline-block text-display-lg underline-offset-8 hover:underline"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+            flavien@glo.mg
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="border-t border-[color:var(--color-hairline)]">
+        <div className="container-x flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-[color:var(--color-muted)]">
+          <span>© {new Date().getFullYear()} Glo studio · Antananarivo</span>
+          <a href="https://flavien.glo.mg" className="hover:text-[color:var(--color-fg)]">
+            Founded by Flavien ↗
+          </a>
+        </div>
+      </footer>
+    </main>
   );
 }
