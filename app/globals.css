@@ -318,14 +318,6 @@ html {
   #faq details[open] > p {
     animation: glo-enter 180ms ease-out both;
   }
-
-  @supports (animation-timeline: view()) {
-    [data-reveal] > .container-x {
-      animation: glo-enter linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 25%;
-    }
-  }
 }
 
 .hero-stage {
@@ -341,6 +333,14 @@ html {
   z-index: 1;
   padding-block: 8rem clamp(3rem, 9vw, 9rem);
   pointer-events: none;
+}
+
+.hero-stage .hero-content {
+  transform: translate3d(0, var(--hero-copy-shift, 0%), 0);
+}
+
+.hero-portrait > img {
+  transform: translate3d(0, var(--hero-photo-shift, 0%), 0) scale(var(--hero-photo-scale, 1));
 }
 
 .hero-stage .hero-copy {
