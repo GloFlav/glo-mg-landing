@@ -851,3 +851,18 @@ html {
   gap: 0.75rem;
   list-style: none;
 }
+
+.hero-stage .hero-copy h1 {
+  font-size: clamp(2.65rem, 6.75vw, 7rem);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 639px) {
+  .site-cta.header-action {
+    display: none;
+  }
+
+  .hero-stage .hero-copy h1 {
+    font-size: clamp(2.65rem, 10vw, 4.5rem);
+  }
+}

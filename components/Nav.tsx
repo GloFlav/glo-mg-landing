@@ -4,13 +4,8 @@ import { useEffect, useRef, useState, type SyntheticEvent } from "react";
 import ActionLabel from "./ActionLabel";
 import Logo from "./Logo";
 
-const LINKS = [
-  { href: "/about/", label: "Studio" },
-  { href: "/projets/", label: "Projets" },
-  { href: "/partenaires/", label: "Accompagnement" },
-  { href: "/actualites/", label: "Actualités" },
-  { href: "/#faq", label: "FAQ" },
-];
+import LanguageSwitcher from "./LanguageSwitcher";
+import { localize, translate, type Language } from "@/app/languages";
 
 const LOGO_COLORS = {
   white: "text-white drop-shadow-md",
@@ -18,7 +13,16 @@ const LOGO_COLORS = {
   black: "text-black",
 };
 
-export default function Nav() {
+export default function Nav({ language }: { language: Language }) {
+  const t = translate.bind(null, language);
+  const links = [
+    ["/about/", t("Studio", "Studio", "Ny studio")],
+    ["/projets/", t("Projects", "Projets", "Tetikasa")],
+    ["/partenaires/", t("Partnerships", "Accompagnement", "Fiaraha-miasa")],
+    ["/actualites/", t("News", "Actualités", "Vaovao")],
+    ["/#faq", "FAQ"],
+  ].map(([path, label]) => ({ href: localize(path, language), label }));
+  const contact = { href: localize("/contact/", language), label: t("Contact", "Contact", "Fifandraisana") };
   const logoLink = useRef<HTMLAnchorElement>(null);
   const [logoColor, setLogoColor] = useState<keyof typeof LOGO_COLORS>("blue");
   const [menuOpen, setMenuOpen] = useState(false);
@@ -69,8 +73,8 @@ export default function Nav() {
       <div className="container-x flex h-[72px] items-center justify-between">
         <a
           ref={logoLink}
-          href="/"
-          aria-label="Glo — home"
+          href={localize("/", language)}
+          aria-label={t("Glo — home", "Glo — accueil", "Glo — fandraisana")}
           className={`flex items-center gap-2 ${LOGO_COLORS[logoColor]}`}
         >
           <Logo size={28} />
@@ -80,11 +84,11 @@ export default function Nav() {
         </a>
 
         <nav
-          aria-label="Primary"
-          className="primary-nav relative isolate hidden items-center gap-1 rounded-full bg-white/95 px-5 py-2.5 shadow-[0_8px_30px_-10px_rgba(0,29,124,0.3)] backdrop-blur lg:flex"
+          aria-label={t("Main navigation", "Navigation principale", "Fitetezana lehibe")}
+          className="primary-nav relative isolate hidden items-center gap-1 rounded-full bg-white/95 px-5 py-2.5 shadow-[0_8px_30px_-10px_rgba(0,29,124,0.3)] backdrop-blur xl:flex"
         >
           <span className="nav-indicator" aria-hidden="true" />
-          {LINKS.map((l) => (
+          {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
@@ -98,16 +102,17 @@ export default function Nav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <LanguageSwitcher language={language} />
           <a
-            href="/contact/"
+            href={contact.href}
             className="site-cta header-action text-sm font-medium"
           >
-            <ActionLabel label="Contact" arrow={false} />
+            <ActionLabel label={contact.label} arrow={false} />
           </a>
           <button
             type="button"
             ref={menuButton}
-            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-label={menuOpen ? t("Close menu", "Fermer le menu", "Hidio ny menio") : t("Open menu", "Ouvrir le menu", "Sokafy ny menio")}
             aria-expanded={menuOpen}
             aria-controls="site-menu"
             onClick={() => setMenuOpen((open) => !open)}
@@ -131,12 +136,12 @@ export default function Nav() {
       <div className="container-x">
         <nav
           id="site-menu"
-          aria-label="Menu"
+          aria-label={t("Menu", "Menu", "Menio")}
           inert={!menuOpen}
           aria-hidden={!menuOpen}
           className="site-menu absolute right-[clamp(1.25rem,2.5vw,2.1875rem)] w-[calc(100%-2.5rem)] max-w-sm rounded-md bg-white p-4 text-navy shadow-xl"
         >
-          {[...LINKS, { href: "/contact/", label: "Contact" }].map(({ href, label }) => (
+          {[...links, contact].map(({ href, label }) => (
             <a
               key={href}
               href={href}

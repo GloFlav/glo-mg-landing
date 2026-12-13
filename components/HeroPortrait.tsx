@@ -5,14 +5,14 @@ import type { PointerEvent, ReactNode } from "react";
 
 const portrait = "/hero/glo-portrait.jpg";
 
-function Portrait({ decorative = false }: { decorative?: boolean }) {
+function Portrait({ description = "" }: { description?: string }) {
   return (
     <div className="hero-portrait">
       <Image
         src={portrait}
-        alt={decorative ? "" : "Une femme malgache observe un prisme bleu translucide"}
+        alt={description}
         fill
-        preload={!decorative}
+        preload={Boolean(description)}
         sizes="(min-width: 768px) 70vw, 100vw"
         className="object-cover object-[67%_center]"
       />
@@ -20,7 +20,7 @@ function Portrait({ decorative = false }: { decorative?: boolean }) {
   );
 }
 
-export default function HeroPortrait({ children }: { children: ReactNode }) {
+export default function HeroPortrait({ children, description }: { children: ReactNode; description: string }) {
   function positionLens(event: PointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
 
@@ -44,17 +44,17 @@ export default function HeroPortrait({ children }: { children: ReactNode }) {
       onPointerLeave={hideLens}
       onPointerCancel={hideLens}
     >
-      <Portrait />
+      <Portrait description={description} />
       {children}
       <div className="hero-lens" aria-hidden="true" inert>
         <div className="hero-stage hero-lens-scene">
-          <Portrait decorative />
+          <Portrait />
           {children}
         </div>
       </div>
       <div className="hero-lens-refraction" aria-hidden="true" inert>
         <div className="hero-stage hero-lens-scene">
-          <Portrait decorative />
+          <Portrait />
           {children}
         </div>
       </div>

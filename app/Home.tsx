@@ -2,20 +2,22 @@ import ActionLabel from "@/components/ActionLabel";
 import Hero from "@/components/Hero";
 import ProjectCatalog from "@/components/ProjectCatalog";
 
-import { AUDIENCES, NEWS, PROJECTS } from "./content";
+import { audiencesFor, newsFor, projectsFor } from "./content";
+import { localize, translate, type Language } from "./languages";
 
-export default function Home() {
+export default function Home({ language }: { language: Language }) {
+  const t = translate.bind(null, language);
   return (
     <main>
-      <Hero />
+      <Hero language={language} />
 
       <section id="studio" data-reveal data-logo-color="black" className="bg-ice py-[clamp(4rem,9vw,9rem)]">
         <div className="container-x grid gap-8 md:grid-cols-[1fr_2fr]">
-          <p className="text-caption">Studio créatif et tech · Antananarivo</p>
+          <p className="text-caption">{t("Creative and technical studio · Antananarivo", "Studio créatif et tech · Antananarivo", "Studio famoronana sy teknolojia · Antananarivo")}</p>
           <div>
-            <h2 className="text-h2 max-w-[22ch]">Du premier écran à la mise en ligne.</h2>
+            <h2 className="text-h2 max-w-[22ch]">{t("From the first sketch to launch.", "Du premier écran à la mise en ligne.", "Manomboka amin’ny kisary voalohany ka hatramin’ny fandefasana an-tserasera.")}</h2>
             <p className="text-body mt-6 max-w-[52ch]">
-              Glo réunit création et développement à Antananarivo. Le studio réalise des sites web et des animations numériques, développe des agents IA et accompagne vos équipes dans l’automatisation et la prise en main de ces outils.
+              {t("Glo is an Antananarivo studio for websites, digital animation, AI agents, automation and team training.", "Glo réunit création et développement à Antananarivo. Le studio réalise des sites web et des animations numériques, développe des agents IA et accompagne vos équipes dans l’automatisation et la prise en main de ces outils.", "Glo dia studio eto Antananarivo. Manamboatra tranonkala sy sarimiaina nomerika izahay, mamorona agent AI, manampy amin’ny fanaovana asa ho mandeha ho azy ary mampiofana ekipa.")}
             </p>
           </div>
         </div>
@@ -24,24 +26,24 @@ export default function Home() {
       <section id="work" data-reveal data-logo-color="blue" className="bg-white py-[clamp(4rem,8vw,8rem)]">
         <div className="container-x">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-h2">Projets du studio</h2>
-            <a href="/projets/" className="site-link">Voir le portfolio <span aria-hidden="true">↗</span></a>
+            <h2 className="text-h2">{t("Studio projects", "Projets du studio", "Tetikasan’ny studio")}</h2>
+            <a href={localize("/projets/", language)} className="site-link">{t("Explore the portfolio", "Voir le portfolio", "Jereo ireo tetikasa")} <span aria-hidden="true">↗</span></a>
           </div>
-          <ProjectCatalog projects={PROJECTS} />
+          <ProjectCatalog projects={projectsFor(language)} language={language} />
         </div>
       </section>
 
       <section id="about" data-reveal data-logo-color="black" className="bg-[color:var(--color-ice)] py-[clamp(4rem,8vw,8rem)]">
         <div className="container-x">
           <p className="text-caption mb-4 text-[color:var(--color-field)]">
-            Accompagnement
+            {t("How we help", "Accompagnement", "Fomba anampianay")}
           </p>
           <h2 className="text-h2 mb-[clamp(2rem,5vw,4rem)] max-w-[20ch]">
-            Startups et agences
+            {t("Startups and agencies", "Startups et agences", "Orinasa vao manomboka sy masoivoho")}
           </h2>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {AUDIENCES.map((a) => (
+            {audiencesFor(language).map((a) => (
               <article
                 key={a.label}
                 className="flex flex-col justify-between rounded-2xl bg-white p-8 transition hover:shadow-lg md:p-10"
@@ -54,7 +56,7 @@ export default function Home() {
                   </p>
                 </div>
                 <a
-                  href={a.label === "For Agencies" ? "/partenaires/" : "/contact/"}
+                  href={localize(a.path, language)}
                   className="site-cta mt-8 self-start text-sm font-medium"
                 >
                   <ActionLabel label={a.cta} />
@@ -71,16 +73,16 @@ export default function Home() {
           <div className="mb-[clamp(2rem,4vw,4rem)] flex items-end justify-between gap-6">
             <div>
               <p className="text-caption mb-4 text-[color:var(--color-field)]">
-                Actualités
+                {t("News", "Actualités", "Vaovao")}
               </p>
               <h2 className="text-h2 max-w-[20ch]">
-                Les dernières nouvelles de Glo.
+                {t("Latest from Glo.", "Les dernières nouvelles de Glo.", "Vaovao farany avy amin’ny Glo.")}
               </h2>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {NEWS.map((n) => (
+            {newsFor(language).map((n) => (
               <article
                 key={n.title}
                 className="news-entry flex flex-col gap-4 border-t border-hairline pt-6"
@@ -98,19 +100,19 @@ export default function Home() {
 
       <section id="faq" data-reveal data-logo-color="black" className="bg-ice py-[clamp(4rem,8vw,8rem)]">
         <div className="container-x grid gap-8 md:grid-cols-[1fr_2fr]">
-          <h2 className="text-h2">Questions fréquentes</h2>
+          <h2 className="text-h2">{t("Frequently asked questions", "Questions fréquentes", "Fanontaniana matetika")}</h2>
           <div className="divide-y divide-navy/20 border-y border-navy/20">
             <details className="py-5">
-              <summary className="cursor-pointer font-medium">Quels types de projets réalisez-vous ?</summary>
-              <p className="text-body mt-3">Des sites web, des produits SaaS, des back-offices et des expériences 3D pour le web.</p>
+              <summary className="cursor-pointer font-medium">{t("What do you work on?", "Quels types de projets réalisez-vous ?", "Inona avy ny tetikasa ataonareo?")}</summary>
+              <p className="text-body mt-3">{t("We build websites and digital animation, develop AI agents, automate workflows and train teams.", "Des sites web, des produits SaaS, des back-offices et des expériences 3D pour le web.", "Manamboatra tranonkala sy sarimiaina izahay, mamorona agent AI, manampy amin’ny fanaovana asa ho mandeha ho azy ary mampiofana ekipa.")}</p>
             </details>
             <details className="py-5">
-              <summary className="cursor-pointer font-medium">Intervenez-vous en renfort d’une agence ?</summary>
-              <p className="text-body mt-3">Oui, sur la direction technique, le développement frontend et backend et la 3D web.</p>
+              <summary className="cursor-pointer font-medium">{t("Do you support agencies?", "Intervenez-vous en renfort d’une agence ?", "Manampy masoivoho ve ianareo?")}</summary>
+              <p className="text-body mt-3">{t("Yes. We can help with technical direction, frontend and backend development, and web 3D.", "Oui, sur la direction technique, le développement frontend et backend et la 3D web.", "Eny. Manampy amin’ny fitarihana ara-teknika, fanamboarana ny lafiny hita maso sy ny lafiny mpizara, ary ny 3D amin’ny tranonkala izahay.")}</p>
             </details>
             <details className="py-5">
-              <summary className="cursor-pointer font-medium">Comment démarrer un projet ?</summary>
-              <p className="text-body mt-3">Décrivez votre projet par e-mail à <a className="underline" href="mailto:flavien@glo.mg">flavien@glo.mg</a>.</p>
+              <summary className="cursor-pointer font-medium">{t("How do I start a project?", "Comment démarrer un projet ?", "Ahoana no hanombohana tetikasa?")}</summary>
+              <p className="text-body mt-3">{t("Email us about your project at", "Décrivez votre projet par e-mail à", "Lazao aminay amin’ny mailaka ny tetikasanao")} <a className="underline" href="mailto:flavien@glo.mg">flavien@glo.mg</a>.</p>
             </details>
           </div>
         </div>
@@ -124,9 +126,9 @@ export default function Home() {
         <div className="container-x">
           <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-caption mb-4 text-white/60">Contact</p>
+              <p className="text-caption mb-4 text-white/60">{t("Contact", "Contact", "Fifandraisana")}</p>
               <h2 className="text-h1 max-w-[18ch] text-white">
-                Parlons de votre projet.
+                {t("Let’s talk about your project.", "Parlons de votre projet.", "Andao hiresaka momba ny tetikasanao.")}
               </h2>
             </div>
             <a
