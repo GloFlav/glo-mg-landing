@@ -900,3 +900,15 @@ html {
     animation: glo-enter 220ms ease-out both;
   }
 }
+
+.hero-copy-fr {
+  container-type: inline-size;
+}
+
+.hero-stage .hero-copy-fr h1 {
+  font-size: min(12cqi, 5rem);
+}
+
+.hero-copy-fr h1 > span {
+  white-space: nowrap;
+}
