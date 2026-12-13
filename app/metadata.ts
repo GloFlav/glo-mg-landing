@@ -22,7 +22,7 @@ export function siteMetadata(language: Language, path = "/", title?: string, noI
       languages: { ...Object.fromEntries(languages.map((item) => [item, localize(path, item)])), "x-default": path },
     },
     openGraph: { title: name, description, url: localize(path, language), siteName: "Glo", locale: translate(language, "en_US", "fr_FR", "mg_MG"), type: "website" },
-    icons: { icon: "/icon.svg" },
+    icons: { icon: { url: "/glo-g-icon.svg", type: "image/svg+xml" } },
     ...(noIndex && { robots: { index: false } }),
   };
 }
