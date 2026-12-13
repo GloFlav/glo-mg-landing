@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
 import SmoothScroll from "@/components/SmoothScroll";
-import TopBar from "@/components/TopBar";
 import Nav from "@/components/Nav";
+import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
 
 const display = Inter_Tight({
@@ -27,12 +27,12 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Glo — Building the web that moves",
   description:
-    "Studio créatif tech — full-stack, 3D web et IA. On conçoit des sites qui marquent et que tes clients n'oublient pas.",
+    "Studio créatif à Antananarivo. Création web, animation numérique et IA, agents IA, automatisation et formation.",
   metadataBase: new URL("https://glo.mg"),
   openGraph: {
     title: "Glo — Building the web that moves",
     description:
-      "Studio créatif tech — full-stack, 3D web et IA.",
+      "Création web, animation numérique et IA, agents IA, automatisation et formation.",
     url: "https://glo.mg",
     siteName: "Glo",
     locale: "fr_FR",
@@ -47,9 +47,9 @@ export default function RootLayout({
     <html lang="fr" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
         <SmoothScroll>
-          <TopBar />
           <Nav />
           {children}
+          <SiteFooter />
         </SmoothScroll>
       </body>
     </html>

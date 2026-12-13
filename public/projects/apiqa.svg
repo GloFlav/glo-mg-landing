@@ -1,0 +1,9 @@
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(12 12)" fill="#0056f8">
+            <ellipse cx="0" cy="-5" rx="2.5" ry="5"/>
+            <ellipse cx="0" cy="-5" rx="2.5" ry="5" transform="rotate(72)"/>
+            <ellipse cx="0" cy="-5" rx="2.5" ry="5" transform="rotate(144)"/>
+            <ellipse cx="0" cy="-5" rx="2.5" ry="5" transform="rotate(216)"/>
+            <ellipse cx="0" cy="-5" rx="2.5" ry="5" transform="rotate(288)"/>
+          </g>
+        </svg>

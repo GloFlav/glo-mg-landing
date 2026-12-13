@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="brand-mark-svg" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><linearGradient id="navGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#BFDBFE"/><stop offset="50%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#60A5FA"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="54" fill="url(#navGrad)"/>
+          <path class="brand-mark-path" d="M 44 34 L 44 82 L 82 82" fill="none" stroke="#A5F3FC" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+        </svg>
