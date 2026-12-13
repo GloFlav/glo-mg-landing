@@ -8,8 +8,8 @@ export const brands = {
     mark: "/brands/guil-mark.svg",
     headline: "Le service avance ensemble.",
     description: "De la commande à la clôture, GUIL réunit la salle, la cuisine et la caisse dans un seul outil pensé pour les restaurants malgaches.",
-    image: "/brands/guil-kitchen.webp",
-    imageAlt: "Un chef prépare les assiettes pendant le service",
+    image: "/brands/guil-romazava.webp",
+    imageAlt: "Un plat de romazava servi avec du riz à Madagascar",
     preview: "/brands/guil-order.webp",
     previewAlt: "Aperçu de la prise de commande avec GUIL",
     features: [
@@ -55,8 +55,8 @@ export const brands = {
     label: "Services de proximité",
     headline: "Un artisan près de chez vous.",
     description: "AIA prépare un service de mise en relation entre particuliers et artisans locaux pour un dépannage ou des travaux à domicile.",
-    image: "/brands/aia-neighborhood.jpg",
-    imageAlt: "Deux personnes discutent dans un quartier d’Antananarivo",
+    image: "/brands/aia-artisan.jpg",
+    imageAlt: "Un artisan travaille le métal dans son atelier à Ankazobe Ambohimanambola",
     features: [
       ["Expliquer le besoin", "Décrivez le dépannage ou les travaux à faire. Ajoutez le quartier et, si vous le connaissez, le délai souhaité."],
       ["Chercher près de chez soi", "Le service est conçu pour orienter la demande vers des artisans de la zone concernée."],
@@ -98,10 +98,10 @@ export type BrandKey = keyof typeof brands;
 export function brandDirectory(language: Language) {
   const t = translate.bind(null, language);
   return [
-    { key: "guil", name: brands.guil.name, href: `https://${brands.guil.domain}/`, label: t("Restaurant management", "Gestion de restaurant", "Fitantanana trano fisakafoanana") },
-    { key: "maoutou", name: brands.maoutou.name, href: `https://${brands.maoutou.domain}/`, label: t("Rides and delivery", "Trajets et livraison", "Fitaterana sy fanaterana") },
-    { key: "aia", name: brands.aia.name, href: `https://${brands.aia.domain}/`, label: t("Local services", "Services de proximité", "Tolotra eny akaiky") },
-    { key: "gasymind", name: brands.gasymind.name, href: `https://${brands.gasymind.domain}/`, label: t("HR and AI", "Gestion RH et IA", "Fitantanana mpiasa sy AI") },
+    { key: "guil", name: brands.guil.name, href: "/guil/", domain: brands.guil.domain, label: t("Restaurant management", "Gestion de restaurant", "Fitantanana trano fisakafoanana") },
+    { key: "maoutou", name: brands.maoutou.name, href: "/maoutou/", domain: brands.maoutou.domain, label: t("Rides and delivery", "Trajets et livraison", "Fitaterana sy fanaterana") },
+    { key: "aia", name: brands.aia.name, href: "/aia/", domain: brands.aia.domain, label: t("Local services", "Services de proximité", "Tolotra eny akaiky") },
+    { key: "gasymind", name: brands.gasymind.name, href: "/gasymind/", domain: brands.gasymind.domain, label: t("HR and AI", "Gestion RH et IA", "Fitantanana mpiasa sy AI") },
     { key: "flavien", name: "Flavien", href: "https://flavien.glo.mg/", label: "Portfolio" },
   ];
 }

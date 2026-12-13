@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export default function BrandMotion({ children, brand }: { children: ReactNode; brand: string }) {
+export default function BrandMotion({ children, brand, className = "" }: { children: ReactNode; brand: string; className?: string }) {
   const scope = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
@@ -36,5 +36,5 @@ export default function BrandMotion({ children, brand }: { children: ReactNode; 
     return () => media.revert();
   }, { scope });
 
-  return <div ref={scope} className={`brand-page brand-${brand}`}>{children}</div>;
+  return <div ref={scope} className={`brand-page brand-${brand} ${className}`}>{children}</div>;
 }
