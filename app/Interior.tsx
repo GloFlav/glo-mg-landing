@@ -2,12 +2,13 @@ import { notFound } from "next/navigation";
 import ActionLabel from "@/components/ActionLabel";
 import ContactForm from "@/components/ContactForm";
 import InteriorPage from "@/components/InteriorPage";
+import ServiceList from "@/components/ServiceList";
 import ProjectCatalog from "@/components/ProjectCatalog";
 import { newsFor, projectsFor } from "./content";
 import { localize, translate, type Language } from "./languages";
 import { legalLinks, siteLinks } from "./site-links";
 
-export const slugs = ["about", "partenaires", "carriere", "projets", "actualites", "contact", "plan-du-site", "cgv", "cgu"];
+export const slugs = ["about", "services", "partenaires", "carriere", "projets", "actualites", "contact", "plan-du-site", "cgv", "cgu"];
 
 export function pageTitle(slug: string, language: Language) {
   const t = translate.bind(null, language);
@@ -15,6 +16,7 @@ export function pageTitle(slug: string, language: Language) {
     ["about", t("About Glo", "Le studio Glo", "Momba an’i Glo")],
     ["partenaires", t("Partnerships", "Partenariats", "Fiaraha-miasa")],
     ["carriere", t("Careers", "Carrière", "Asa")],
+    ["services", t("Our services", "Nos services", "Ny tolotray")],
     ["projets", t("Portfolio", "Portfolio", "Ireo tetikasanay")],
     ["actualites", t("News", "Actualités", "Vaovao")],
     ["contact", t("Contact", "Contact", "Fifandraisana")],
@@ -52,6 +54,10 @@ export default function Interior({ slug, language }: { slug: string; language: L
         <p className="text-h3">{intro}</p>
         <a href={localize("/contact/", language)} className="site-cta mt-8"><ActionLabel label={t("Contact Glo", "Contacter Glo", "Mifandraisa amin’i Glo")} /></a>
       </div>}
+      {slug === "services" && <div>
+        <ServiceList language={language} />
+        <a href={localize("/contact/", language)} className="site-cta mt-8"><ActionLabel label={t("Discuss your project", "Parler de votre projet", "Hiresaka ny tetikasanao")} /></a>
+      </div>}
       {slug === "projets" && <ProjectCatalog projects={projectsFor(language)} language={language} />}
       {slug === "actualites" && <div className="grid gap-4 md:grid-cols-3">
         {newsFor(language).map(({ title, date, excerpt }) => <article key={title} className="site-card">
@@ -74,6 +80,7 @@ export default function Interior({ slug, language }: { slug: string; language: L
             <li key={path}><a href={path} className="site-link">{label}</a></li>
           ))}
         </ul>
+        <a className="site-link mt-6 inline-block" href="/sitemap.xml">{t("XML sitemap", "Plan du site XML", "Sarintanin’ny tranonkala XML")} ↗</a>
       </nav>}
       {(slug === "cgv" || slug === "cgu") && <p className="text-body max-w-xl">
         {t("Document in preparation. For questions, email", "Document en préparation. Pour toute question, écrivez à", "Eo am-panomanana ity antontan-taratasy ity. Raha manana fanontaniana ianao dia manorata amin’ny")}{" "}

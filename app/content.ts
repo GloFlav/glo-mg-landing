@@ -59,17 +59,17 @@ export function audiencesFor(language: Language) {
 export function newsFor(language: Language) {
   const copy = {
     en: [
-      ["Gasy Mind’s HR platform delivered.", "Phase 0 included multi-tenant support, five AI modules and the full infrastructure."],
+      ["Gasy Mind’s HR platform: phase 0 delivered.", "Phase 0 included multi-tenant support, five AI modules and the full infrastructure."],
       ["APIQA redesign demo goes live.", "An independent redesign proposal for APIQA in Antananarivo, with translucent interfaces and GSAP animation."],
       ["Lexia-IA legal SaaS goes live.", "A suite of AI tools for lawyers, notaries and accountants."],
     ],
     fr: [
-      ["La plateforme RH Gasy Mind est livrée.", NEWS[0].excerpt],
+      ["Plateforme RH Gasy Mind : livraison de la phase 0.", NEWS[0].excerpt],
       ["Refonte APIQA : la démo est en ligne.", NEWS[1].excerpt],
       ["Lexia-IA : le SaaS juridique est en production.", NEWS[2].excerpt],
     ],
     mg: [
-      ["Vita ny sehatra fitantanana mpiasa Gasy Mind.", "Tafiditra tamin’ny dingana voalohany ny fanohanana fikambanana maro, fitaovana AI dimy ary ny rafitra teknika manontolo."],
+      ["Vita ny dingana voalohany amin’ny sehatra fitantanana mpiasa Gasy Mind.", "Tafiditra tamin’ny dingana voalohany ny fanohanana fikambanana maro, fitaovana AI dimy ary ny rafitra teknika manontolo."],
       ["Azo jerena ny santionan’ny tranonkala APIQA.", "Tolo-kevitra fanavaozana ny tranonkalan’ny APIQA eto Antananarivo, miaraka amin’ny endrika mangarahara sy animation GSAP."],
       ["Efa miasa ny sehatra ara-dalàna Lexia-IA.", "Fitaovana AI ho an’ny mpisolovava, notera ary mpitana kaonty."],
     ],

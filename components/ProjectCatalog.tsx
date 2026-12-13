@@ -8,6 +8,12 @@ type Project = { name: string; tag: string; year: string; logo?: string };
 
 export default function ProjectCatalog({ projects, language }: { projects: Project[]; language: Language }) {
   const t = translate.bind(null, language);
+  const contribution = t("Glo contribution", "Contribution de Glo", "Fandraisan’anjaran’i Glo");
+  const credits = t(
+    "Glo contributed to the development of these sites or products. The projects were created with other contributors.",
+    "Glo a participé à la création de ces sites ou produits. Les projets ont été réalisés avec d’autres contributeurs.",
+    "Nandray anjara tamin’ny fanamboarana ireo tranonkala na vokatra ireo i Glo. Nisy mpandray anjara hafa niara-niasa tamin’ireo tetikasa ireo.",
+  );
   const [query, setQuery] = useState("");
   const [project, setProject] = useState<Project | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -31,6 +37,7 @@ export default function ProjectCatalog({ projects, language }: { projects: Proje
 
   return (
     <>
+      <p className="text-body mb-5 max-w-[65ch]">{credits}</p>
       <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
         <label className="grid w-full max-w-sm gap-2 text-sm font-medium">
           {t("Search projects", "Rechercher un projet", "Hitady tetikasa")}
@@ -73,7 +80,7 @@ export default function ProjectCatalog({ projects, language }: { projects: Proje
               )}
               <span>
                 <span className="text-h2 block break-words">{name}</span>
-                <span className="text-caption">{year}</span>
+                <span className="text-caption">{year} · {contribution}</span>
               </span>
             </button>
           </li>
@@ -86,7 +93,8 @@ export default function ProjectCatalog({ projects, language }: { projects: Proje
         {project && (
           <div className="px-6 pb-8">
             <p className="text-caption mb-3">{project.tag} · {project.year}</p>
-            <h2 id="project-title" className="text-h2 mb-6">{project.name}</h2>
+            <h2 id="project-title" className="text-h2 mb-4">{project.name}</h2>
+            <p className="text-body mb-6">{credits}</p>
             <a href={localize("/contact/", language)} className="site-link">{t("Discuss a similar project", "Parler d’un projet similaire", "Hiresaka tetikasa mitovy")} ↗</a>
           </div>
         )}

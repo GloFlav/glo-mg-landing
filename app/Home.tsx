@@ -1,5 +1,7 @@
 import ActionLabel from "@/components/ActionLabel";
 import Hero from "@/components/Hero";
+import ServiceList from "@/components/ServiceList";
+import StudioStructuredData from "@/components/StudioStructuredData";
 import ProjectCatalog from "@/components/ProjectCatalog";
 
 import { audiencesFor, newsFor, projectsFor } from "./content";
@@ -9,6 +11,7 @@ export default function Home({ language }: { language: Language }) {
   const t = translate.bind(null, language);
   return (
     <main>
+      <StudioStructuredData language={language} />
       <Hero language={language} />
 
       <section id="studio" data-reveal data-logo-color="black" className="bg-ice py-[clamp(4rem,9vw,9rem)]">
@@ -20,6 +23,14 @@ export default function Home({ language }: { language: Language }) {
               {t("Glo is an Antananarivo studio for websites, digital animation, AI agents, automation and team training.", "Glo réunit création et développement à Antananarivo. Le studio réalise des sites web et des animations numériques, développe des agents IA et accompagne vos équipes dans l’automatisation et la prise en main de ces outils.", "Glo dia studio eto Antananarivo. Manamboatra tranonkala sy sarimiaina nomerika izahay, mamorona agent AI, manampy amin’ny fanaovana asa ho mandeha ho azy ary mampiofana ekipa.")}
             </p>
           </div>
+        </div>
+      </section>
+
+      <section id="services" data-reveal data-logo-color="blue" className="bg-white py-[clamp(4rem,8vw,8rem)]">
+        <div className="container-x">
+          <h2 className="text-h2 mb-8">{t("What we do", "Ce qu’on fait", "Ny asa ataonay")}</h2>
+          <ServiceList language={language} />
+          <a className="site-link mt-8 inline-block" href={localize("/services/", language)}>{t("Explore our services", "Découvrir nos services", "Jereo ny tolotray")} ↗</a>
         </div>
       </section>
 
@@ -104,7 +115,7 @@ export default function Home({ language }: { language: Language }) {
           <div className="divide-y divide-navy/20 border-y border-navy/20">
             <details className="py-5">
               <summary className="cursor-pointer font-medium">{t("What do you work on?", "Quels types de projets réalisez-vous ?", "Inona avy ny tetikasa ataonareo?")}</summary>
-              <p className="text-body mt-3">{t("We build websites and digital animation, develop AI agents, automate workflows and train teams.", "Des sites web, des produits SaaS, des back-offices et des expériences 3D pour le web.", "Manamboatra tranonkala sy sarimiaina izahay, mamorona agent AI, manampy amin’ny fanaovana asa ho mandeha ho azy ary mampiofana ekipa.")}</p>
+              <p className="text-body mt-3">{t("We build websites and digital animation, develop AI agents, automate workflows and train teams.", "On crée des sites et des animations numériques, on développe des agents IA, on automatise des tâches et on forme les équipes.", "Manamboatra tranonkala sy sarimiaina izahay, mamorona agent AI, manampy amin’ny fanaovana asa ho mandeha ho azy ary mampiofana ekipa.")}</p>
             </details>
             <details className="py-5">
               <summary className="cursor-pointer font-medium">{t("Do you support agencies?", "Intervenez-vous en renfort d’une agence ?", "Manampy masoivoho ve ianareo?")}</summary>

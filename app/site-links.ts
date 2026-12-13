@@ -6,6 +6,7 @@ export function siteLinks(language: Language) {
   const t = translate.bind(null, language);
   return [
     { path: "/", label: t("Home", "Accueil", "Fandraisana") },
+    { path: "/services/", label: t("Services", "Services", "Tolotra") },
     { path: "/about/", label: t("Studio", "Le studio", "Ny studio") },
     { path: "/projets/", label: t("Projects", "Projets", "Tetikasa") },
     { path: "/partenaires/", label: t("Partnerships", "Partenariats", "Fiaraha-miasa") },

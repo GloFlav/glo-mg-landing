@@ -5,9 +5,9 @@ import { translate, type Language } from "@/app/languages";
 export default function Hero({ language }: { language: Language }) {
   const t = translate.bind(null, language);
   const lines = {
-    en: ["Building the", "web that", "moves."],
-    fr: ["Un web", "qui prend", "vie."],
-    mg: ["Tranonkala", "velominay."],
+    en: ["Build today.", "Grow together."],
+    fr: ["Construire aujourd’hui.", "Évoluer ensemble."],
+    mg: ["Manorina anio.", "Mivoatra miaraka."],
   }[language];
 
   return (
@@ -23,9 +23,9 @@ export default function Hero({ language }: { language: Language }) {
           </h1>
           <p className="text-body mt-6 max-w-[42ch]">
             {t(
-              "We build websites and create digital animation, including AI-assisted productions. We develop AI agents, automate repetitive tasks and train your teams.",
-              "On crée des sites web et des animations numériques, y compris avec l’IA. On développe des agents IA, on automatise les tâches répétitives et on forme vos équipes.",
-              "Manamboatra tranonkala sy sarimiaina nomerika izahay, anisan’izany ny famoronana ampian’ny AI. Mamorona agent AI izahay, manao ny asa miverimberina ho mandeha ho azy ary mampiofana ny ekipanareo.",
+              "We start with what you need, build it with you and help you make it your own.",
+              "On part de vos besoins, on construit avec vous et on vous aide à faire évoluer ce qu’on a créé ensemble.",
+              "Miainga amin’izay ilainao izahay, miara-mamorona aminao ary manampy anao hampivoatra izay vitantsika miaraka.",
             )}
           </p>
           <a href="#work" className="site-cta hero-action mt-8 font-medium">
