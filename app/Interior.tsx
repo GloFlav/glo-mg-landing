@@ -6,6 +6,7 @@ import ServiceList from "@/components/ServiceList";
 import ProjectCatalog from "@/components/ProjectCatalog";
 import { newsFor, projectsFor } from "./content";
 import { localize, translate, type Language } from "./languages";
+import { serviceQuestionsFor } from "./services";
 import { legalLinks, siteLinks } from "./site-links";
 
 export const slugs = ["about", "services", "partenaires", "carriere", "projets", "actualites", "contact", "plan-du-site", "cgv", "cgu"];
@@ -56,6 +57,17 @@ export default function Interior({ slug, language }: { slug: string; language: L
       </div>}
       {slug === "services" && <div>
         <ServiceList language={language} />
+        <section aria-labelledby="service-questions" className="mt-16 grid gap-8 md:grid-cols-[1fr_2fr]">
+          <h2 id="service-questions" className="text-h2">{t("Questions about our services", "Vos questions sur nos services", "Fanontaniana momba ny tolotray")}</h2>
+          <dl className="divide-y divide-navy/20 border-y border-navy/20">
+            {serviceQuestionsFor(language).map(({ question, answer }) => (
+              <div key={question} className="py-5">
+                <dt className="text-h3 mb-3">{question}</dt>
+                <dd className="text-body max-w-[65ch]">{answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
         <a href={localize("/contact/", language)} className="site-cta mt-8"><ActionLabel label={t("Discuss your project", "Parler de votre projet", "Hiresaka ny tetikasanao")} /></a>
       </div>}
       {slug === "projets" && <ProjectCatalog projects={projectsFor(language)} language={language} />}

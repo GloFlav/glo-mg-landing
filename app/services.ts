@@ -46,3 +46,46 @@ export function servicesFor(language: Language) {
     },
   ];
 }
+
+export function serviceQuestionsFor(language: Language) {
+  const t = translate.bind(null, language);
+
+  return [
+    {
+      question: t(
+        "What is the difference between an AI agent and workflow automation?",
+        "Quelle différence entre un agent IA et une automatisation ?",
+        "Inona no maha samy hafa ny agent AI sy ny fanaovana asa ho mandeha ho azy?",
+      ),
+      answer: t(
+        "An automation follows predefined steps, such as copying a request into a tracking tool. An AI agent interprets a request or information that can vary, then uses the tools it is given. A project can combine both, with a person reviewing decisions where needed.",
+        "Une automatisation suit des étapes définies à l’avance, comme copier une demande dans un outil de suivi. Un agent IA interprète une demande ou des informations qui peuvent varier, puis utilise les outils qu’on lui donne. Les deux peuvent fonctionner ensemble, avec une validation humaine aux étapes qui l’exigent.",
+        "Ny asa mandeha ho azy dia manaraka dingana efa voafaritra, toy ny fampidirana fangatahana ao amin’ny fitaovana fanaraha-maso. Ny agent AI kosa mandika ny fangatahana na ny vaovao miovaova, dia mampiasa ny fitaovana nomena azy. Afaka miara-miasa izy roa, ary afaka manamarina ny fanapahan-kevitra ny olona rehefa ilaina.",
+      ),
+    },
+    {
+      question: t(
+        "What does a Glo training session cover?",
+        "Que travaille-t-on pendant une formation Glo ?",
+        "Inona no ianarana mandritra ny fiofanana miaraka amin’i Glo?",
+      ),
+      answer: t(
+        "We start from a task your team already does, such as preparing a report or sorting incoming requests. Together, we build and test a repeatable workflow and identify what still needs human review.",
+        "On part d’une tâche que votre équipe réalise déjà, comme préparer un rapport ou trier des demandes. Ensemble, on construit et on teste une méthode que vous pourrez réutiliser, puis on identifie les étapes qui doivent être vérifiées par une personne.",
+        "Miainga amin’ny asa efa fanaon’ny ekipanareo izahay, toy ny fanomanana tatitra na fanasokajiana fangatahana. Miara-manamboatra sy mitsapa fomba azo averina ampiasaina isika, dia mamantatra izay dingana mila fanamarinan’olona.",
+      ),
+    },
+    {
+      question: t(
+        "What should I send to discuss a first project?",
+        "Quelles informations envoyer pour un premier projet ?",
+        "Inona avy ny vaovao ilaina hiresahana tetikasa voalohany?",
+      ),
+      answer: t(
+        "Tell us what you want to change, who will use it and which tools you use today. If you have an example or a target date, include it. This gives us a starting point for discussing the scope together.",
+        "Dites-nous ce que vous voulez changer, qui utilisera le résultat et quels outils vous utilisez déjà. Si vous avez un exemple ou une date cible, joignez-les. On pourra partir de là pour définir ensemble le périmètre.",
+        "Lazao aminay izay tianareo hovana, iza no hampiasa ny vokatra ary inona avy ny fitaovana efa ampiasainareo. Raha misy ohatra na daty kendrena dia ampidiro ao. Izany no iaingantsika hamaritra miaraka ny sahan’ny tetikasa.",
+      ),
+    },
+  ];
+}
