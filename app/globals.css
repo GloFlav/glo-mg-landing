@@ -372,35 +372,31 @@ html {
   --lens-radius: clamp(3.5rem, 6vw, 6rem);
 }
 
+.hero-lens-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
 .hero-lens,
-.hero-lens-refraction,
 .hero-lens-rim {
   display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hero-lens,
-  .hero-lens-refraction,
   .hero-lens-rim {
     position: absolute;
     z-index: 2;
     display: block;
-    opacity: 0;
     pointer-events: none;
-    transition: opacity 230ms ease-out;
-  }
-
-  .hero-lens,
-  .hero-lens-refraction {
-    inset: 0;
   }
 
   .hero-lens {
-    mask-image: radial-gradient(circle var(--lens-radius) at var(--lens-x) var(--lens-y), black 85%, transparent 100%);
-  }
-
-  .hero-lens-refraction {
-    mask-image: radial-gradient(circle var(--lens-radius) at var(--lens-x) var(--lens-y), transparent 85%, black 94%, transparent 100%);
+    inset: 0;
+    visibility: hidden;
+    clip-path: circle(var(--lens-radius) at var(--lens-x) var(--lens-y));
   }
 
   .hero-lens-scene .hero-copy {
@@ -412,20 +408,12 @@ html {
     height: 100%;
     min-height: 0;
     background: white;
-    transform: scale(1);
-    transform-origin: var(--lens-x) var(--lens-y);
-    transition: transform 360ms cubic-bezier(0.22, 0.75, 0.3, 1);
-  }
-
-  .hero-interactive[data-lens-active] .hero-lens .hero-lens-scene {
-    transform: scale(1.5);
-  }
-
-  .hero-interactive[data-lens-active] .hero-lens-refraction .hero-lens-scene {
-    transform: scale(1.52);
+    filter: url("#glo-lens");
   }
 
   .hero-lens-rim {
+    opacity: 0;
+    transition: opacity 180ms ease;
     left: var(--lens-x);
     top: var(--lens-y);
     width: calc(2 * var(--lens-radius));
@@ -459,11 +447,7 @@ html {
   }
 
   .hero-interactive[data-lens-active] .hero-lens {
-    opacity: 1;
-  }
-
-  .hero-interactive[data-lens-active] .hero-lens-refraction {
-    opacity: 0.34;
+    visibility: visible;
   }
 
   .hero-interactive[data-lens-active] .hero-lens-rim {
