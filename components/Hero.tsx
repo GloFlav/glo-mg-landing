@@ -5,9 +5,9 @@ import { translate, type Language } from "@/app/languages";
 export default function Hero({ language }: { language: Language }) {
   const t = translate.bind(null, language);
   const lines = {
-    en: ["Build today.", "Grow together."],
+    en: ["Build", "today.", "Grow together."],
     fr: ["Construire", "aujourd’hui.", "Évoluer ensemble."],
-    mg: ["Manorina anio.", "Mivoatra miaraka."],
+    mg: ["Manorina", "anio.", "Mivoatra miaraka."],
   }[language];
 
   return (
@@ -17,7 +17,7 @@ export default function Hero({ language }: { language: Language }) {
       "Vehivavy malagasy mijery prisma manga mangarahara",
     )}>
       <div className="container-x hero-content">
-        <div className={language === "fr" ? "hero-copy hero-copy-fr" : "hero-copy"}>
+        <div className="hero-copy">
           <h1 className="text-h1 text-field">
             {lines.map((line) => <span key={line}>{line} </span>)}
           </h1>

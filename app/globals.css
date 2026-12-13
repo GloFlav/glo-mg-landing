@@ -349,8 +349,8 @@ html {
 
 .hero-stage .hero-copy h1 > span {
   display: block;
+  white-space: nowrap;
 }
-
 
 .hero-stage .hero-copy a {
   pointer-events: auto;
@@ -838,7 +838,6 @@ html {
 
 .hero-stage .hero-copy h1 {
   font-size: clamp(2.65rem, 6.75vw, 7rem);
-  overflow-wrap: anywhere;
 }
 
 @media (max-width: 639px) {
@@ -901,14 +900,8 @@ html {
   }
 }
 
-.hero-copy-fr {
-  container-type: inline-size;
-}
-
-.hero-stage .hero-copy-fr h1 {
-  font-size: min(12cqi, 5rem);
-}
-
-.hero-copy-fr h1 > span {
-  white-space: nowrap;
+@media (max-width: 360px) {
+  .hero-stage .hero-copy h1 {
+    margin-inline-start: -0.875rem;
+  }
 }
