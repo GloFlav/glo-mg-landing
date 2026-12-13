@@ -87,5 +87,29 @@ export function serviceQuestionsFor(language: Language) {
         "Lazao aminay izay tianareo hovana, iza no hampiasa ny vokatra ary inona avy ny fitaovana efa ampiasainareo. Raha misy ohatra na daty kendrena dia ampidiro ao. Izany no iaingantsika hamaritra miaraka ny sahan’ny tetikasa.",
       ),
     },
+    {
+      question: t(
+        "When does AI help with digital animation?",
+        "Quand l’IA est-elle utile en animation numérique ?",
+        "Rahoviana no ilaina ny AI amin’ny sarimiaina nomerika?",
+      ),
+      answer: t(
+        "AI can help explore visual directions or create early drafts. We discuss which parts need art direction, manual work or review before deciding how to produce the final animation.",
+        "L’IA peut aider à explorer plusieurs pistes visuelles ou à préparer une première version. On détermine ensuite ce qui demande une direction artistique, un travail manuel ou une validation avant la production finale.",
+        "Afaka manampy amin’ny fitadiavana endrika samihafa na fanomanana santionany ny AI. Avy eo fantarina izay mila fitarihana ara-javakanto, asa tanana na fanamarinana alohan’ny famokarana farany.",
+      ),
+    },
+    {
+      question: t(
+        "Can you work with the tools we already use?",
+        "Peut-on garder les outils que l’on utilise déjà ?",
+        "Azo tazonina ve ireo fitaovana efa ampiasainay?",
+      ),
+      answer: t(
+        "We look at the tools you already use and what they can exchange before proposing an integration. Tell us which tools are essential and who can approve changes or grant access.",
+        "On commence par vérifier ce que vos outils peuvent échanger avant de proposer une intégration. Indiquez-nous les outils indispensables et qui peut valider les changements ou ouvrir les accès.",
+        "Jerenay aloha izay angona azon’ny fitaovanareo ifampizarana, vao atolotray ny fomba hampifandraisana azy. Lazao ireo fitaovana tena ilaina sy izay afaka manome fidirana na manamarina fanovana.",
+      ),
+    },
   ];
 }

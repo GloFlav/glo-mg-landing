@@ -7,8 +7,6 @@ export const PROJECTS = [
   { name: "APIQA", logo: "/projects/apiqa.svg", tag: "Web · Refonte", year: "2026" },
   { name: "uaceem.mg", logo: "/projects/uaceem.png", tag: "Web · Éducation", year: "2025" },
   { name: "mada-geo-data", tag: "Lib · Open-source", year: "2025" },
-  { name: "resto.glo.mg", tag: "SaaS · Restauration", year: "2026" },
-  { name: "drop.glo.mg", tag: "Tool · E-commerce", year: "2026" },
 ];
 
 export const NEWS = [
@@ -30,8 +28,8 @@ export const NEWS = [
 ];
 
 const projectTags = {
-  en: ["SaaS · HR and AI", "SaaS · Legal", "Marketplace · Health", "Web · Redesign", "Web · Education", "Library · Open source", "SaaS · Restaurants", "Tool · E-commerce"],
-  mg: ["SaaS · Fitantanana mpiasa sy AI", "SaaS · Lalàna", "Sehatra · Fahasalamana", "Tranonkala · Fanavaozana", "Tranonkala · Fanabeazana", "Tranomboky kaody misokatra", "SaaS · Trano fisakafoanana", "Fitaovana · Varotra an-tserasera"],
+  en: ["SaaS · HR and AI", "SaaS · Legal", "Marketplace · Health", "Web · Redesign", "Web · Education", "Library · Open source"],
+  mg: ["SaaS · Fitantanana mpiasa sy AI", "SaaS · Lalàna", "Sehatra · Fahasalamana", "Tranonkala · Fanavaozana", "Tranonkala · Fanabeazana", "Tranomboky kaody misokatra"],
 };
 
 export function projectsFor(language: Language) {

@@ -1,3 +1,4 @@
+import BrandDirectory from "@/components/BrandDirectory";
 import ActionLabel from "@/components/ActionLabel";
 import HomeMotion from "@/components/HomeMotion";
 import Hero from "@/components/Hero";
@@ -7,6 +8,7 @@ import ProjectCatalog from "@/components/ProjectCatalog";
 
 import { audiencesFor, newsFor, projectsFor } from "./content";
 import { localize, translate, type Language } from "./languages";
+import { serviceQuestionsFor } from "./services";
 
 export default function Home({ language }: { language: Language }) {
   const t = translate.bind(null, language);
@@ -42,6 +44,7 @@ export default function Home({ language }: { language: Language }) {
             <a href={localize("/projets/", language)} className="site-link">{t("Explore the portfolio", "Voir le portfolio", "Jereo ireo tetikasa")} <span aria-hidden="true">↗</span></a>
           </div>
           <div data-motion-item><ProjectCatalog projects={projectsFor(language)} language={language} /></div>
+          <BrandDirectory language={language} />
         </div>
       </section>
 
@@ -116,6 +119,12 @@ export default function Home({ language }: { language: Language }) {
         <div className="container-x grid gap-8 md:grid-cols-[1fr_2fr]">
           <h2 data-motion-item className="text-h2">{t("Frequently asked questions", "Questions fréquentes", "Fanontaniana matetika")}</h2>
           <div className="divide-y divide-navy/20 border-y border-navy/20">
+            {serviceQuestionsFor(language).map(({ question, answer }) => (
+              <details data-motion-item className="py-5" key={question}>
+                <summary className="cursor-pointer font-medium">{question}</summary>
+                <p className="text-body mt-3">{answer}</p>
+              </details>
+            ))}
             <details data-motion-item className="py-5">
               <summary className="cursor-pointer font-medium">{t("What do you work on?", "Quels types de projets réalisez-vous ?", "Inona avy ny tetikasa ataonareo?")}</summary>
               <p className="text-body mt-3">{t("We build websites and digital animation, develop AI agents, automate workflows and train teams.", "On crée des sites et des animations numériques, on développe des agents IA, on automatise des tâches et on forme les équipes.", "Manamboatra tranonkala sy sarimiaina izahay, mamorona agent AI, manampy amin’ny fanaovana asa ho mandeha ho azy ary mampiofana ekipa.")}</p>

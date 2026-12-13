@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import BrandDirectory from "@/components/BrandDirectory";
 import ActionLabel from "@/components/ActionLabel";
 import ContactForm from "@/components/ContactForm";
 import InteriorPage from "@/components/InteriorPage";
@@ -70,7 +71,10 @@ export default function Interior({ slug, language }: { slug: string; language: L
         </section>
         <a href={localize("/contact/", language)} className="site-cta mt-8"><ActionLabel label={t("Discuss your project", "Parler de votre projet", "Hiresaka ny tetikasanao")} /></a>
       </div>}
-      {slug === "projets" && <ProjectCatalog projects={projectsFor(language)} language={language} />}
+      {slug === "projets" && <>
+        <ProjectCatalog projects={projectsFor(language)} language={language} />
+        <BrandDirectory language={language} />
+      </>}
       {slug === "actualites" && <div className="grid gap-4 md:grid-cols-3">
         {newsFor(language).map(({ title, date, excerpt }) => <article key={title} className="site-card">
           <p className="text-caption mb-4">{date}</p>

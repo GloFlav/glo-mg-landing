@@ -905,3 +905,31 @@ html {
     margin-inline-start: -0.875rem;
   }
 }
+
+.brand-directory-card {
+  display: grid;
+  min-height: 10rem;
+  align-content: space-between;
+  gap: 0.65rem;
+  padding: 1rem;
+  border-radius: 0.65rem;
+  color: var(--directory-ink);
+  background: var(--directory-bg);
+  transition: translate 200ms ease;
+}
+
+.brand-directory-card:hover {
+  translate: 0 -0.2rem;
+}
+
+.brand-directory-action {
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.directory-guil { --directory-bg: #eee6fb; --directory-ink: #40236a; }
+.directory-maoutou { --directory-bg: #e6e8db; --directory-ink: #183a29; }
+.directory-aia { --directory-bg: #f2dfca; --directory-ink: #553725; }
+.directory-gasymind { --directory-bg: #deecfc; --directory-ink: #183f68; }
+.directory-flavien { --directory-bg: #fff2c2; --directory-ink: #604614; }
