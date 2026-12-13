@@ -88,10 +88,10 @@ export type BrandKey = keyof typeof brands;
 export function brandDirectory(language: Language) {
   const t = translate.bind(null, language);
   return [
-    { key: "guil", name: brands.guil.name, href: "/guil/", label: t("Restaurant management", "Gestion de restaurant", "Fitantanana trano fisakafoanana") },
-    { key: "maoutou", name: brands.maoutou.name, href: "/maoutou/", label: t("Rides and delivery", "Trajets et livraison", "Fitaterana sy fanaterana") },
-    { key: "aia", name: brands.aia.name, href: "/aia/", label: t("Local services", "Services de proximité", "Tolotra eny akaiky") },
-    { key: "gasymind", name: brands.gasymind.name, href: "/gasymind/", label: t("HR and AI", "Gestion RH et IA", "Fitantanana mpiasa sy AI") },
+    { key: "guil", name: brands.guil.name, href: `https://${brands.guil.domain}/`, label: t("Restaurant management", "Gestion de restaurant", "Fitantanana trano fisakafoanana") },
+    { key: "maoutou", name: brands.maoutou.name, href: `https://${brands.maoutou.domain}/`, label: t("Rides and delivery", "Trajets et livraison", "Fitaterana sy fanaterana") },
+    { key: "aia", name: brands.aia.name, href: `https://${brands.aia.domain}/`, label: t("Local services", "Services de proximité", "Tolotra eny akaiky") },
+    { key: "gasymind", name: brands.gasymind.name, href: `https://${brands.gasymind.domain}/`, label: t("HR and AI", "Gestion RH et IA", "Fitantanana mpiasa sy AI") },
     { key: "flavien", name: "Flavien", href: "https://flavien.glo.mg/", label: "Portfolio" },
   ];
 }

@@ -4,13 +4,13 @@ import { brands, type BrandKey } from "@/app/brands";
 import BrandMotion from "./BrandMotion";
 
 export function brandMetadata(key: BrandKey): Metadata {
-  const { name, label, description, image } = brands[key];
+  const { name, domain, label, description, image } = brands[key];
   return {
     title: `${name} · ${label}`,
     description,
     metadataBase: new URL("https://glo.mg"),
-    alternates: { canonical: `/${key}/` },
-    openGraph: { title: name, description, images: [image], locale: "fr_MG" },
+    alternates: { canonical: `https://${domain}/` },
+    openGraph: { title: name, description, url: `https://${domain}/`, images: [image], locale: "fr_MG" },
     icons: { icon: { url: "/glo-g-icon.svg", type: "image/svg+xml" } },
   };
 }
@@ -22,7 +22,10 @@ export default function BrandLanding({ brand }: { brand: BrandKey }) {
   return (
     <BrandMotion brand={brand}>
       <header className="brand-bar">
-        <a href="#top" className="brand-wordmark">{data.name}</a>
+        <a href="#top" className="brand-wordmark inline-flex items-center gap-2">
+          {brand === "maoutou" && <Image src="/brands/maoutou-mark.svg" alt="" width={28} height={28} />}
+          {data.name}
+        </a>
         <nav aria-label="Navigation du produit">
           <a href="#apercu">Aperçu</a>
           <a href="#faq">FAQ</a>
