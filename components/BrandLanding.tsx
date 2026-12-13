@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { brands, type BrandKey } from "@/app/brands";
+import AiaRequest from "./AiaRequest";
 import BrandMotion from "./BrandMotion";
 
 export function brandMetadata(key: BrandKey): Metadata {
@@ -23,7 +24,7 @@ export default function BrandLanding({ brand }: { brand: BrandKey }) {
     <BrandMotion brand={brand}>
       <header className="brand-bar">
         <a href="#top" className="brand-wordmark inline-flex items-center gap-2">
-          {brand === "maoutou" && <Image src="/brands/maoutou-mark.svg" alt="" width={28} height={28} />}
+          {"mark" in data && <Image src={data.mark} alt="" width={28} height={28} />}
           {data.name}
         </a>
         <nav aria-label="Navigation du produit">
@@ -40,7 +41,7 @@ export default function BrandLanding({ brand }: { brand: BrandKey }) {
             <p data-brand-intro className="brand-description">{data.description}</p>
             <div data-brand-intro className="brand-actions">
               <a className="brand-button" href="#apercu">Voir l’aperçu <span aria-hidden="true">↘</span></a>
-              <a className="brand-text-link" href={contact}>{brand === "aia" ? "Participer au lancement" : "Nous contacter"} ↗</a>
+              <a className="brand-text-link" href={brand === "aia" ? "#demande" : contact}>{brand === "aia" ? "Présenter mon besoin" : "Nous contacter"} ↗</a>
             </div>
           </div>
           <figure className="brand-hero-media">
@@ -59,6 +60,7 @@ export default function BrandLanding({ brand }: { brand: BrandKey }) {
               ))}
             </ul>
           </div>
+          {brand === "aia" && <AiaRequest />}
         </section>
         <section id="faq" className="brand-section brand-faq" data-brand-group>
           <h2 data-brand-item>Questions fréquentes</h2>
