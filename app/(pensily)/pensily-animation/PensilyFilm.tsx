@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { drawAnimation } from "./animation";
 
 const scenes = [
-  { id: "morondava", label: "L’allée", title: "Pensily Animation", place: "Morondava · Madagascar", detail: "ravinala", alt: "Des marcheurs sur l’allée des baobabs", detailAlt: "Un ravinala et son ombre" },
-  { id: "sarety", label: "La sarety", title: "Sur la piste", place: "Une sarety, deux zébus et la fin du jour", detail: "maki", alt: "Deux zébus attelés à une sarety au coucher du soleil", detailAlt: "Un maki à queue annelée dans les herbes" },
-  { id: "horizon", label: "L’horizon", title: "Au-delà de l’île", place: "Madagascar · Océan Indien", alt: "Le soleil à l’horizon derrière les baobabs" },
+  { id: "morondava", label: "L’allée", title: "Pensily Animation", place: "Morondava · Madagascar" },
+  { id: "sarety", label: "La sarety", title: "Sur la piste", place: "Une sarety, deux zébus et la fin du jour" },
+  { id: "horizon", label: "L’horizon", title: "Au-delà de l’île", place: "Madagascar · Océan Indien" },
 ] as const;
 
 function clamp(value: number) {
@@ -15,6 +16,7 @@ function clamp(value: number) {
 export default function PensilyFilm() {
   const track = useRef<HTMLElement>(null);
   const screen = useRef<HTMLDivElement>(null);
+  const animation = useRef<HTMLCanvasElement>(null);
   const active = useRef(0);
   const [chapter, setChapter] = useState(0);
   const [motion, setMotion] = useState(false);
@@ -22,18 +24,31 @@ export default function PensilyFilm() {
   useEffect(() => {
     const container = track.current;
     const viewport = screen.current;
-    if (!container || !viewport) return;
+    const canvas = animation.current;
+    const context = canvas?.getContext("2d", { alpha: false });
+    if (!container || !viewport || !canvas || !context) return;
 
     const panels = Array.from(viewport.querySelectorAll<HTMLElement>(".pensily-shot"));
+    const stills = Array.from(viewport.querySelectorAll<HTMLCanvasElement>(".pensily-still"));
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let pending = 0;
     let baseline = 0;
     let distance = 0;
     let ticking = true;
+    let pointer = 0;
+
+    function sizeCanvas(node: HTMLCanvasElement) {
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      node.width = Math.max(1, Math.round(node.clientWidth * ratio));
+      node.height = Math.max(1, Math.round(node.clientHeight * ratio));
+    }
 
     function render() {
+      if (!canvas || !context) return;
       pending = 0;
+      if (preference.matches) return;
       const progress = clamp((window.scrollY - baseline) / Math.max(1, distance)) * (scenes.length - 1);
+      drawAnimation(context, canvas.width, canvas.height, progress / (scenes.length - 1), pointer);
       const current = Math.round(progress);
       if (active.current !== current) {
         active.current = current;
@@ -53,6 +68,16 @@ export default function PensilyFilm() {
       if (!container || !viewport) return;
       baseline = container.getBoundingClientRect().top + window.scrollY;
       distance = container.offsetHeight - viewport.offsetHeight;
+      if (preference.matches) {
+        stills.forEach((node, index) => {
+          const still = node.getContext("2d", { alpha: false });
+          if (!still) return;
+          sizeCanvas(node);
+          drawAnimation(still, node.width, node.height, index / (scenes.length - 1), 0);
+        });
+      } else if (canvas) {
+        sizeCanvas(canvas);
+      }
       render();
     }
 
@@ -62,6 +87,18 @@ export default function PensilyFilm() {
 
     function syncPreference() {
       setMotion(!preference.matches);
+      measure();
+    }
+
+    function look(event: PointerEvent) {
+      if (!viewport || event.pointerType !== "mouse") return;
+      pointer = (event.clientX - viewport.getBoundingClientRect().left) / viewport.clientWidth * 2 - 1;
+      scroll();
+    }
+
+    function centerCamera() {
+      pointer = 0;
+      scroll();
     }
 
     const visibility = new IntersectionObserver(([entry]) => {
@@ -74,8 +111,9 @@ export default function PensilyFilm() {
     size.observe(viewport);
     preference.addEventListener("change", syncPreference);
     window.addEventListener("scroll", scroll, { passive: true });
+    viewport.addEventListener("pointermove", look);
+    viewport.addEventListener("pointerleave", centerCamera);
     syncPreference();
-    measure();
 
     return () => {
       cancelAnimationFrame(pending);
@@ -83,27 +121,18 @@ export default function PensilyFilm() {
       size.disconnect();
       preference.removeEventListener("change", syncPreference);
       window.removeEventListener("scroll", scroll);
+      viewport.removeEventListener("pointermove", look);
+      viewport.removeEventListener("pointerleave", centerCamera);
     };
   }, []);
 
   return (
     <section id="film" className="pensily-track" data-motion={motion} ref={track} aria-label="Traversée en trois tableaux">
       <div className="pensily-screen" ref={screen}>
+        <canvas ref={animation} className="pensily-animation" role="img" aria-label="Paysage animé avec une sarety, des zébus, un maki et des arbres de Madagascar. Le mouvement suit le défilement." />
         {scenes.map((scene, index) => (
           <article key={scene.id} id={motion ? undefined : `repere-${scene.id}`} className={`pensily-shot pensily-shot--${scene.id}`} aria-hidden={motion ? chapter !== index : undefined}>
-            <picture className="pensily-camera">
-              <source media="(max-width: 760px)" srcSet={`/pensily/${scene.id}-mobile.webp`} />
-              {/* Standalone static images retain the browser’s native picture selection. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/pensily/${scene.id}.webp`} alt={scene.alt} decoding="async" fetchPriority={index === 0 ? "high" : "low"} />
-            </picture>
-            {"detail" in scene && (
-              <div className="pensily-foreground">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/pensily/${scene.detail}.webp`} alt={scene.detailAlt} decoding="async" />
-              </div>
-            )}
-            {index === 2 && <span className="pensily-trajectories" aria-hidden="true"><i /><i /><i /></span>}
+            <canvas className="pensily-still" aria-hidden="true" />
             <div className="pensily-shot-copy">
               <p>{scene.place}</p>
               {index === 0 ? <h1>Pensily<br />Animation</h1> : <h2>{scene.title}</h2>}

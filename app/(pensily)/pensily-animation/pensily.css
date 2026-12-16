@@ -51,7 +51,6 @@
 .pensily-shot {
   --shot-opacity: 0;
   --shot-travel: 0;
-  --origin: 50% 63%;
   isolation: isolate;
   position: relative;
   display: grid;
@@ -67,57 +66,29 @@
   opacity: var(--shot-opacity);
 }
 
-.pensily-shot--morondava { --shot-opacity: 1; --origin: 52% 67%; }
-.pensily-shot--sarety { --origin: 54% 60%; }
-.pensily-shot--horizon { --origin: 59% 57%; }
-.pensily-camera, .pensily-camera img, .pensily-shot::after { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pensily-camera {
-  z-index: -3;
-  transform-origin: var(--origin);
-  transform: translate3d(calc(var(--shot-travel) * -3vw), calc(var(--shot-travel) * -2.8vh), 0)
-    scale(calc(1.16 + var(--shot-travel) * .15));
-}
+[data-motion="true"] .pensily-shot { background: transparent; }
+.pensily-screen { background: var(--ink) url('/pensily/scene-poster.webp') center / cover no-repeat; }
+.pensily-shot--morondava { --shot-opacity: 1; }
 
-.pensily-camera img {
-  object-fit: cover;
-  object-position: var(--origin);
-  filter: saturate(.57) brightness(.76) contrast(1.11);
-}
-
-.pensily-shot--sarety .pensily-camera img { filter: saturate(.38) brightness(.73) contrast(1.17); }
-.pensily-shot--horizon .pensily-camera img { filter: saturate(.43) brightness(.81) contrast(1.06); }
-.pensily-shot::after {
-  content: "";
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(78deg, #101712a8, transparent 64%),
-    linear-gradient(0deg, #101712, #10171232 22%, transparent 49%);
-}
-
-.pensily-foreground {
+.pensily-animation, .pensily-still {
   position: absolute;
-  z-index: -2;
-  right: 6%;
-  bottom: 18%;
-  width: clamp(105px, 15vw, 232px);
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  transform: translate3d(calc(var(--shot-travel) * -15vw), calc(var(--shot-travel) * -18vh), 0) rotate(-5deg);
-  box-shadow: 0 1.5rem 3rem #0b110b81;
-  outline: 1px solid #e8e6d87a;
-}
-
-.pensily-foreground img {
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  filter: saturate(.49) brightness(.68) contrast(1.15);
 }
 
-.pensily-shot--sarety .pensily-foreground {
-  right: 8%;
-  bottom: 15%;
-  transform: translate3d(calc(var(--shot-travel) * 14vw), calc(var(--shot-travel) * -16vh), 0) rotate(4deg);
+.pensily-animation { display: none; }
+[data-motion="true"] .pensily-animation { display: block; }
+.pensily-still { z-index: -2; }
+[data-motion="true"] .pensily-still { display: none; }
+
+.pensily-shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(0deg, #101712, #10171294 13%, transparent 45%);
 }
 
 .pensily-shot-copy {
@@ -173,34 +144,6 @@
 .pensily-markers { display: none; }
 [data-motion="true"] .pensily-markers { display: grid; position: absolute; inset: 0 0 100svh; grid-template-rows: 1fr 1fr 0; pointer-events: none; }
 
-.pensily-trajectories {
-  position: absolute;
-  z-index: -2;
-  left: 58%;
-  top: 57%;
-  color: #e1d6a2ae;
-  width: 1px;
-  height: 1px;
-  transform: translate3d(calc(var(--shot-travel) * -4vw), calc(var(--shot-travel) * -8vh), 0);
-}
-
-.pensily-trajectories i {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: clamp(5rem, 21vw, 20rem);
-  height: clamp(5rem, 24vh, 17rem);
-  border: 1px solid currentColor;
-  border-width: 1px 0 0 1px;
-  border-radius: 100% 0 0;
-  transform-origin: left bottom;
-  transform: rotate(var(--angle)) scale(clamp(.4, calc(1 + var(--shot-travel)), 1.3));
-}
-
-.pensily-trajectories i:first-child { --angle: -15deg; }
-.pensily-trajectories i:nth-child(2) { --angle: -44deg; }
-.pensily-trajectories i:last-child { --angle: -105deg; }
-
 .pensily-studio {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -218,17 +161,11 @@
 
 .pensily-studio p { max-width: 46ch; margin: 0 0 1.35rem; line-height: 1.65; }
 .pensily-studio a { font-weight: 600; text-underline-offset: .3em; }
-.pensily-credits { padding: 0 clamp(1rem, 3.4vw, 3.5rem) 1.2rem; color: var(--sage); font-size: .78rem; }
-.pensily-credits summary { cursor: pointer; width: fit-content; }
-.pensily-credits ul { line-height: 1.65; padding-inline-start: 1.15rem; }
 
 @media (max-width: 760px) {
   .pensily-shot { min-height: 73svh; }
-  .pensily-shot--morondava { --origin: 53% 61%; }
-  .pensily-shot--sarety { --origin: 52% 57%; }
-  .pensily-shot-copy { padding-bottom: 7.1rem; }
-  .pensily-foreground { bottom: 31%; right: 7%; width: 23vw; }
-  .pensily-shot--sarety .pensily-foreground { bottom: 30%; }
+  .pensily-shot { align-content: start; }
+  .pensily-shot-copy { padding-top: clamp(5.6rem, 14svh, 8rem); }
   .pensily-studio { grid-template-columns: 1fr; }
 }
 
@@ -237,5 +174,7 @@
   [data-motion="true"] .pensily-screen { position: static; height: auto; }
   [data-motion="true"] .pensily-shot { position: relative; opacity: 1; }
   [data-motion="true"] .pensily-timeline { position: static; }
+  [data-motion="true"] .pensily-animation { display: none; }
+  [data-motion="true"] .pensily-still { display: block; }
   [data-motion="true"] .pensily-markers { display: none; }
 }
