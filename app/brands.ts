@@ -103,6 +103,6 @@ export function brandDirectory(language: Language) {
     { key: "aia", name: brands.aia.name, href: "/aia/", domain: brands.aia.domain, label: t("Local services", "Services de proximité", "Tolotra eny akaiky"), image: brands.aia.image, imageAlt: brands.aia.imageAlt, badge: t("Soon", "Bientôt", "Tsy ho ela") },
     { key: "gasymind", name: brands.gasymind.name, href: "/gasymind/", domain: brands.gasymind.domain, label: t("HR and AI", "Gestion RH et IA", "Fitantanana mpiasa sy AI"), image: brands.gasymind.image, imageAlt: brands.gasymind.imageAlt, badge: t("Phase 0", "Phase 0", "Dingana 0") },
     { key: "flavien", name: "Flavien", href: "https://flavien.glo.mg/", domain: "flavien.glo.mg", label: "Portfolio", image: null, imageAlt: "", badge: t("Live", "En ligne", "An-tserasera") },
-    { key: "pensily", name: "Pensily Animation", href: "/pensily-animation/", domain: "pensily-animation.glo.mg", label: t("Animation studio", "Studio d’animation", "Studio famoronana sarimiaina"), image: "/pensily/landscape-mobile.webp", imageAlt: "", badge: t("Film", "Film", "Sarimiaina") },
+    { key: "pensily", name: "Pensily Animation", href: "/pensily-animation/", domain: "pensily-animation.glo.mg", label: t("Animation studio", "Studio d’animation", "Studio famoronana sarimiaina"), image: "/pensily/morondava-mobile.webp", imageAlt: "", badge: t("Film", "Film", "Sarimiaina") },
   ];
 }
