@@ -98,10 +98,10 @@ export type BrandKey = keyof typeof brands;
 export function brandDirectory(language: Language) {
   const t = translate.bind(null, language);
   return [
-    { key: "guil", name: brands.guil.name, href: "/guil/", domain: brands.guil.domain, label: t("Restaurant management", "Gestion de restaurant", "Fitantanana trano fisakafoanana") },
-    { key: "maoutou", name: brands.maoutou.name, href: "/maoutou/", domain: brands.maoutou.domain, label: t("Rides and delivery", "Trajets et livraison", "Fitaterana sy fanaterana") },
-    { key: "aia", name: brands.aia.name, href: "/aia/", domain: brands.aia.domain, label: t("Local services", "Services de proximité", "Tolotra eny akaiky") },
-    { key: "gasymind", name: brands.gasymind.name, href: "/gasymind/", domain: brands.gasymind.domain, label: t("HR and AI", "Gestion RH et IA", "Fitantanana mpiasa sy AI") },
-    { key: "flavien", name: "Flavien", href: "https://flavien.glo.mg/", label: "Portfolio" },
+    { key: "guil", name: brands.guil.name, href: "/guil/", domain: brands.guil.domain, label: t("Restaurant management", "Gestion de restaurant", "Fitantanana trano fisakafoanana"), image: brands.guil.image, imageAlt: brands.guil.imageAlt, badge: t("Pilot", "Pilote", "Andrana") },
+    { key: "maoutou", name: brands.maoutou.name, href: "/maoutou/", domain: brands.maoutou.domain, label: t("Rides and delivery", "Trajets et livraison", "Fitaterana sy fanaterana"), image: brands.maoutou.image, imageAlt: brands.maoutou.imageAlt, badge: t("Soon", "Bientôt", "Tsy ho ela") },
+    { key: "aia", name: brands.aia.name, href: "/aia/", domain: brands.aia.domain, label: t("Local services", "Services de proximité", "Tolotra eny akaiky"), image: brands.aia.image, imageAlt: brands.aia.imageAlt, badge: t("Soon", "Bientôt", "Tsy ho ela") },
+    { key: "gasymind", name: brands.gasymind.name, href: "/gasymind/", domain: brands.gasymind.domain, label: t("HR and AI", "Gestion RH et IA", "Fitantanana mpiasa sy AI"), image: brands.gasymind.image, imageAlt: brands.gasymind.imageAlt, badge: t("Phase 0", "Phase 0", "Dingana 0") },
+    { key: "flavien", name: "Flavien", href: "https://flavien.glo.mg/", domain: "flavien.glo.mg", label: "Portfolio", image: null, imageAlt: "", badge: t("Live", "En ligne", "An-tserasera") },
   ];
 }
