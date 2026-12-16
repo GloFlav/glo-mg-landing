@@ -3,6 +3,7 @@ const products = new Map([
   ["maoutou.glo.mg", "/maoutou/"],
   ["aia.glo.mg", "/aia/"],
   ["gasymind.glo.mg", "/gasymind/"],
+  ["pensily-animation.glo.mg", "/pensily-animation/"],
 ]);
 
 export function onRequest(context) {

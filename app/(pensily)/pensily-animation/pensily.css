@@ -1,0 +1,254 @@
+.pensily-page {
+  --pensily-ink: #10251d;
+  --pensily-paper: #f1f2de;
+  --pensily-accent: #edce91;
+  min-height: 100vh;
+  background: var(--pensily-ink);
+  color: var(--pensily-paper);
+  font-family: system-ui, sans-serif;
+}
+
+.pensily-page a,
+.pensily-page button {
+  color: inherit;
+}
+
+.pensily-page :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.pensily-header,
+.pensily-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1.1rem, 4vw, 4rem);
+  font-size: .875rem;
+}
+
+.pensily-header a:hover,
+.pensily-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+
+.pensily-mark {
+  font: italic 700 1.75rem / 1 Georgia, serif;
+  letter-spacing: -.06em;
+}
+
+.pensily-mark span {
+  color: var(--pensily-accent);
+  margin-inline-start: .2em;
+  font: normal .65em system-ui, sans-serif;
+  vertical-align: top;
+}
+
+.pensily-stage {
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  display: grid;
+  min-height: min(780px, 87svh);
+  margin-inline: clamp(0rem, 2vw, 2rem);
+  background: #17382c;
+}
+
+.pensily-landscape,
+.pensily-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.pensily-landscape {
+  z-index: -2;
+  background: linear-gradient(90deg, #09251be0, #09251b50 48%, #09251b00 76%),
+    linear-gradient(0deg, #09231ce6, transparent 37%), url('/pensily/landscape.webp') center / cover;
+  transition: filter .65s ease;
+}
+
+.pensily-stage[data-chapter="2"] .pensily-landscape {
+  filter: brightness(.59) saturate(.82);
+}
+
+.pensily-canvas {
+  z-index: -1;
+}
+
+.pensily-frame {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: clamp(1.2rem, 5vw, 5rem);
+  padding-bottom: clamp(1.2rem, 3.2vw, 3rem);
+}
+
+.pensily-copy {
+  align-self: center;
+}
+
+.pensily-copy > p:first-child {
+  margin: 0 0 1.15rem;
+  font-size: .78rem;
+  letter-spacing: .065em;
+  color: var(--pensily-accent);
+}
+
+.pensily-copy h1 {
+  margin: 0;
+  font: 400 clamp(3.5rem, 10vw, 9rem) / .84 Georgia, serif;
+  letter-spacing: -.075em;
+}
+
+.pensily-copy h1 span {
+  color: var(--pensily-accent);
+}
+
+.pensily-caption {
+  max-width: 31ch;
+  min-height: 3.2em;
+  margin-block: 1.5rem .75rem;
+  font-size: clamp(.95rem, 1.35vw, 1.1rem);
+  line-height: 1.6;
+}
+
+.pensily-player,
+.pensily-chapters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .65rem;
+}
+
+.pensily-player {
+  justify-content: space-between;
+  gap: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid #f1f2de50;
+}
+
+.pensily-player button {
+  min-height: 44px;
+  padding: .6rem .85rem;
+  border: 1px solid transparent;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+
+.pensily-player .pensily-play {
+  background: var(--pensily-paper);
+  color: var(--pensily-ink);
+  border-color: var(--pensily-paper);
+}
+
+.pensily-play span {
+  margin-inline-end: .4rem;
+}
+
+.pensily-player .pensily-play:hover {
+  background: var(--pensily-accent);
+  border-color: var(--pensily-accent);
+}
+
+.pensily-chapters button {
+  background: #10251d90;
+}
+
+.pensily-chapters button:hover,
+.pensily-chapters button[aria-pressed="true"] {
+  border-color: var(--pensily-accent);
+  color: var(--pensily-accent);
+}
+
+.pensily-studio {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.5rem, 6vw, 7rem);
+  padding: clamp(3.5rem, 10vw, 9rem) clamp(1.2rem, 8vw, 9rem);
+  background: var(--pensily-paper);
+  color: var(--pensily-ink);
+}
+
+.pensily-studio h2 {
+  margin: 0;
+  font: 400 clamp(2.75rem, 6vw, 6rem) / .95 Georgia, serif;
+  letter-spacing: -.065em;
+}
+
+.pensily-studio p {
+  max-width: 46ch;
+  margin: 0 0 1.35rem;
+  line-height: 1.65;
+}
+
+.pensily-studio a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+@media (max-width: 700px) {
+  .pensily-stage {
+    margin-inline: 0;
+    min-height: max(570px, 84svh);
+  }
+
+  .pensily-landscape {
+    background: linear-gradient(180deg, #09251be8 0%, #09251b99 37%, transparent 63%, #09251be8 100%),
+      url('/pensily/landscape-mobile.webp') center / cover;
+  }
+
+  .pensily-copy {
+    align-self: start;
+    padding-top: 1.25rem;
+  }
+
+  .pensily-copy h1 {
+    font-size: clamp(3.4rem, 12vw, 6rem);
+  }
+
+  .pensily-player {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+  }
+
+  .pensily-chapters {
+    gap: .25rem;
+  }
+
+  .pensily-chapters button {
+    padding-inline: .55rem;
+  }
+
+  .pensily-studio {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pensily-landscape,
+  .pensily-player button {
+    transition: none;
+  }
+}
+
+.pensily-page *,
+.pensily-page *::before,
+.pensily-page *::after {
+  box-sizing: border-box;
+}
+
+.pensily-header a,
+.pensily-footer a {
+  text-decoration: none;
+}
+
+.pensily-player button {
+  font-family: inherit;
+}

@@ -94,7 +94,9 @@ export default function BrandDirectory({ language }: { language: Language }) {
           <div className="brand-directory-footer">
             {current.domain && <span className="brand-directory-domain-tag">{current.domain}</span>}
             <a href={current.href} className="brand-directory-link">
-              {current.key === "flavien"
+              {current.key === "pensily"
+                ? t("Watch the film", "Voir le film", "Jereo ny sarimiaina")
+                : current.key === "flavien"
                 ? t("Visit the site", "Voir le site", "Jereo ny tranonkala")
                 : t("View preview", "Voir l’aperçu", "Jereo ny santionany")}{" "}
               <span aria-hidden="true">↗</span>
@@ -187,6 +189,11 @@ function brandDescription(key: string, language: Language) {
       "Founder portfolio: a decade of engineering, design and launches in Antananarivo.",
       "Portfolio du fondateur : une décennie de développement, de design et de lancements à Antananarivo.",
       "Portfolio ny mpanorina: folo taona fampandrosoana, famolavolana ary fandefasana ao Antananarivo.",
+    ),
+    pensily: t(
+      "An interactive film that starts in Madagascar and journeys beyond the island.",
+      "Un film interactif qui part de Madagascar et voyage au-delà de l’île.",
+      "Sarimiaina ifandrimbonana miainga eto Madagasikara ka mitety izao tontolo izao.",
     ),
   };
   return map[key] || "";
