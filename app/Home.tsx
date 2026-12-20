@@ -3,18 +3,48 @@ import ActionLabel from "@/components/ActionLabel";
 import HomeMotion from "@/components/HomeMotion";
 import Hero from "@/components/Hero";
 import ServiceList from "@/components/ServiceList";
-import StudioStructuredData from "@/components/StudioStructuredData";
+import { FaqSchema } from "@/components/Schema";
 import ProjectCatalog from "@/components/ProjectCatalog";
 
 import { audiencesFor, newsFor, projectsFor } from "./content";
 import { localize, translate, type Language } from "./languages";
 import { serviceQuestionsFor } from "./services";
 
+function homeFaqExtras(language: Language) {
+  const t = translate.bind(null, language);
+  return [
+    {
+      question: t("What do you work on?", "Quels types de projets réalisez-vous ?", "Inona avy ny tetikasa ataonareo?"),
+      answer: t(
+        "We build websites and digital animation, develop AI agents, automate workflows and train teams.",
+        "On crée des sites et des animations numériques, on développe des agents IA, on automatise des tâches et on forme les équipes.",
+        "Manamboatra tranonkala sy sarimiaina izahay, mamorona agent AI, manampy amin’ny fanaovana asa ho mandeha ho azy ary mampiofana ekipa.",
+      ),
+    },
+    {
+      question: t("Do you support agencies?", "Intervenez-vous en renfort d’une agence ?", "Manampy masoivoho ve ianareo?"),
+      answer: t(
+        "Yes. We can help with technical direction, frontend and backend development, and web 3D.",
+        "Oui, sur la direction technique, le développement frontend et backend et la 3D web.",
+        "Eny. Manampy amin’ny fitarihana ara-teknika, fanamboarana ny lafiny hita maso sy ny lafiny mpizara, ary ny 3D amin’ny tranonkala izahay.",
+      ),
+    },
+    {
+      question: t("How do I start a project?", "Comment démarrer un projet ?", "Ahoana no hanombohana tetikasa?"),
+      answer: t(
+        "Email your project to flavien@glo.mg.",
+        "Décrivez votre projet par e-mail à flavien@glo.mg.",
+        "Lazao aminay amin’ny mailaka ny tetikasanao: flavien@glo.mg.",
+      ),
+    },
+  ];
+}
+
 export default function Home({ language }: { language: Language }) {
   const t = translate.bind(null, language);
   return (
     <HomeMotion>
-      <StudioStructuredData language={language} />
+      <FaqSchema items={[...serviceQuestionsFor(language), ...homeFaqExtras(language)]} />
       <Hero language={language} />
 
       <section id="studio" data-reveal data-logo-color="black" className="bg-ice py-[clamp(4rem,9vw,9rem)]">

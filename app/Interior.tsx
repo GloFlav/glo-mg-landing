@@ -51,7 +51,7 @@ export default function Interior({ slug, language }: { slug: string; language: L
   ]).get(slug);
 
   return (
-    <InteriorPage title={title} language={language}>
+    <InteriorPage title={title} language={language} path={`/${slug}/`}>
       {intro && <div className="max-w-2xl">
         <p className="text-h3">{intro}</p>
         <a href={localize("/contact/", language)} className="site-cta mt-8"><ActionLabel label={t("Contact Glo", "Contacter Glo", "Mifandraisa amin’i Glo")} /></a>

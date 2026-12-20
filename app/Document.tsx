@@ -5,6 +5,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import Nav from "@/components/Nav";
 import ChatButton from "@/components/ChatButton";
 import SiteFooter from "@/components/SiteFooter";
+import { SiteSchema } from "@/components/Schema";
 import "./globals.css";
 
 const display = Inter_Tight({
@@ -30,6 +31,7 @@ export default function Document({ children, language }: { children: ReactNode; 
   return (
     <html lang={language} className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
+        <SiteSchema language={language} />
         <SmoothScroll>
           <Nav language={language} />
           {children}
