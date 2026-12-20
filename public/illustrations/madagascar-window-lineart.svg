@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2720 1530" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+  <defs>
+    <clipPath id="windowView">
+      <rect x="220" y="110" width="2280" height="1310" />
+    </clipPath>
+    <style>
+      .ink { fill: none; stroke: #0a0a0a; stroke-linecap: round; stroke-linejoin: round; }
+      .w1 { stroke-width: 1.6; }
+      .w2 { stroke-width: 2.6; }
+      .w3 { stroke-width: 4; }
+      .w4 { stroke-width: 6; }
+      .wall-hatch { stroke: #0a0a0a; stroke-width: 1.2; stroke-linecap: round; fill: none; opacity: 0.55; }
+    </style>
+  </defs>
+
+  <rect width="2720" height="1530" fill="#ffffff" />
+
+  <!-- Outer terracotta wall (just contour) -->
+  <rect x="20" y="20" width="2680" height="1490" class="ink w4" />
+
+  <!-- Inner window opening -->
+  <rect x="220" y="110" width="2280" height="1310" class="ink w3" />
+
+  <!-- Wall texture hatching (sparse) -->
+  <g class="wall-hatch">
+    <path d="M60 180 L170 240 M80 320 L190 390 M50 500 L180 580 M90 700 L200 770 M40 900 L170 970 M70 1100 L180 1180 M50 1290 L170 1370" />
+    <path d="M2550 180 L2660 240 M2540 360 L2680 440 M2560 540 L2690 620 M2530 740 L2670 820 M2560 940 L2680 1020 M2540 1180 L2680 1260 M2560 1380 L2690 1450" />
+    <path d="M400 40 L480 95 M700 50 L790 100 M1100 40 L1190 95 M1500 55 L1600 100 M1900 40 L2000 95 M2300 50 L2400 100" />
+    <path d="M400 1450 L500 1500 M750 1445 L850 1500 M1120 1450 L1220 1505 M1520 1445 L1620 1500 M1900 1450 L2010 1500 M2280 1445 L2380 1500" />
+  </g>
+
+  <!-- ==== View through the window ==== -->
+  <g clip-path="url(#windowView)">
+
+    <!-- Horizon / far hills -->
+    <path class="ink w2" d="M220 950
+      C 420 905, 560 920, 740 880
+      C 920 840, 1080 905, 1240 870
+      C 1400 835, 1560 905, 1720 870
+      C 1900 830, 2080 900, 2260 865
+      C 2380 845, 2460 870, 2500 865" />
+    <!-- Mid hills -->
+    <path class="ink w2" d="M220 1010
+      C 400 1000, 560 970, 740 985
+      C 920 1000, 1080 975, 1260 990
+      C 1430 1005, 1580 975, 1760 985
+      C 1940 995, 2120 975, 2300 985
+      C 2420 992, 2460 988, 2500 988" />
+
+    <!-- Light clouds (thin outlines) -->
+    <g class="ink w1">
+      <path d="M520 290 C 560 265, 640 265, 680 290 C 730 285, 780 310, 760 330 C 710 345, 600 345, 540 325 C 500 315, 495 295, 520 290 Z" />
+      <path d="M1800 220 C 1850 195, 1950 195, 2000 225 C 2070 220, 2120 250, 2080 275 C 2010 290, 1870 290, 1800 265 C 1760 255, 1760 230, 1800 220 Z" />
+      <path d="M1300 380 C 1340 362, 1400 362, 1440 380 C 1480 380, 1510 400, 1490 415 C 1440 425, 1340 425, 1300 410 C 1275 402, 1275 388, 1300 380 Z" />
+    </g>
+
+    <!-- ===== BIG BAOBAB left (hero) ===== -->
+    <g>
+      <!-- Trunk -->
+      <path class="ink w3" d="M660 1040
+        C 640 900, 625 760, 630 620
+        C 633 540, 650 480, 680 440
+        L 790 440
+        C 820 480, 840 540, 843 620
+        C 848 760, 833 900, 813 1040 Z" />
+      <!-- Trunk vertical grain -->
+      <path class="ink w1" d="M680 1020 C 685 900, 685 760, 688 500 M720 1030 C 720 900, 720 760, 720 500 M760 1030 C 760 900, 760 760, 760 500 M795 1020 C 795 900, 795 760, 795 500" />
+      <!-- Horizontal bark bands -->
+      <path class="ink w1" d="M650 700 Q 735 715, 820 700 M655 850 Q 736 865, 815 850 M660 940 Q 735 955, 810 940" />
+      <!-- Crown (irregular cloud silhouette) -->
+      <path class="ink w2" d="M470 440
+        C 460 360, 490 290, 570 275
+        C 600 220, 680 210, 735 240
+        C 780 210, 870 220, 905 260
+        C 975 265, 1020 315, 1015 385
+        C 1050 420, 1040 475, 990 490
+        C 970 525, 910 535, 860 515
+        C 830 540, 760 540, 720 515
+        C 680 535, 610 530, 585 500
+        C 525 505, 465 480, 470 440 Z" />
+      <!-- Leaf cluster hints -->
+      <path class="ink w1" d="M560 400 c -8 20 0 35 15 30 M635 360 c -6 22 5 36 20 28 M720 345 c -6 22 6 36 22 28 M810 365 c -6 22 6 36 22 28 M900 400 c -6 22 6 36 22 28 M990 430 c -6 22 6 36 22 28" />
+    </g>
+
+    <!-- ===== Ravenala (traveller's palm, fan shape) ===== -->
+    <g transform="translate(400 1040)">
+      <!-- Trunk -->
+      <path class="ink w2" d="M-18 0 L-10 -320 L10 -320 L18 0 Z" />
+      <!-- Fan fronds -->
+      <g class="ink w2">
+        <path d="M0 -320 L-240 -680" />
+        <path d="M0 -320 L-170 -720" />
+        <path d="M0 -320 L-85 -745" />
+        <path d="M0 -320 L0 -760" />
+        <path d="M0 -320 L85 -745" />
+        <path d="M0 -320 L170 -720" />
+        <path d="M0 -320 L240 -680" />
+      </g>
+      <!-- Frond blades as elongated leaves -->
+      <g class="ink w1">
+        <path d="M-240 -680 l-55 -5 l-30 -30 l-25 -50 l-5 -55 l10 -40 l25 -25 l40 -5 l55 15 l40 40 l30 55 Z" transform="translate(45 -120) rotate(60)" opacity="0.85" />
+        <path d="M-170 -720 q -40 20 -70 70 q -25 60 -5 95 q 30 30 70 15 q 40 -25 55 -70 q 15 -50 -5 -85 q -20 -35 -45 -25 Z" transform="translate(30 -60) rotate(50)" opacity="0.85" />
+      </g>
+      <!-- Simpler blade shapes along each frond -->
+      <g class="ink w1">
+        <path d="M-50 -400 Q -170 -500, -220 -660" />
+        <path d="M-50 -400 Q -120 -530, -155 -710" />
+        <path d="M-50 -400 Q -70 -530, -75 -735" />
+        <path d="M-50 -400 Q 0 -540, 10 -755" />
+        <path d="M50 -400 Q 70 -530, 75 -735" />
+        <path d="M50 -400 Q 120 -530, 155 -710" />
+        <path d="M50 -400 Q 170 -500, 220 -660" />
+      </g>
+    </g>
+
+    <!-- ===== Second baobab (smaller, mid-right) ===== -->
+    <g transform="translate(1680 0)">
+      <path class="ink w3" d="M0 1020 C -15 880, -25 740, -20 620 C -15 560, -5 510, 15 480 L 115 480 C 135 510, 145 560, 150 620 C 155 740, 145 880, 130 1020 Z" />
+      <path class="ink w1" d="M15 1000 C 18 880, 18 740, 22 520 M50 1010 C 50 880, 50 740, 50 520 M85 1010 C 85 880, 85 740, 85 520 M115 1000 C 115 880, 115 740, 115 520" />
+      <path class="ink w1" d="M-5 720 Q 70 735, 145 720 M0 860 Q 70 875, 140 860" />
+      <path class="ink w2" d="M-130 495 C -135 430, -110 370, -50 355 C -25 315, 30 310, 65 335 C 100 310, 160 320, 190 360 C 240 365, 275 410, 265 465 C 300 490, 290 530, 240 545 C 220 575, 170 580, 135 560 C 110 580, 60 580, 30 560 C -5 580, -55 575, -75 555 C -125 555, -140 525, -130 495 Z" />
+      <path class="ink w1" d="M-50 455 c -5 15 3 25 12 22 M20 420 c -5 17 5 27 15 22 M90 410 c -5 17 5 27 15 22 M165 425 c -5 17 5 27 15 22 M230 455 c -5 17 5 27 15 22" />
+    </g>
+
+    <!-- ===== Third baobab (far right, smaller) ===== -->
+    <g transform="translate(2220 100) scale(0.75)">
+      <path class="ink w2" d="M0 1020 C -10 880, -20 740, -15 620 C -10 560, 0 510, 20 480 L 100 480 C 120 510, 130 560, 135 620 C 140 740, 130 880, 120 1020 Z" />
+      <path class="ink w1" d="M10 1000 C 13 880, 13 740, 17 520 M45 1010 C 45 880, 45 740, 45 520 M80 1010 C 80 880, 80 740, 80 520" />
+      <path class="ink w2" d="M-100 495 C -105 430, -85 370, -30 355 C -5 315, 50 310, 85 335 C 115 310, 170 320, 195 360 C 240 365, 270 410, 260 465 C 290 490, 280 530, 235 545 C 215 575, 165 580, 130 560 C 105 580, 55 580, 25 560 C -10 580, -55 575, -75 555 C -120 555, -130 525, -100 495 Z" />
+    </g>
+
+    <!-- Banana leaves cluster (left foreground) -->
+    <g transform="translate(540 1050)">
+      <g class="ink w2">
+        <path d="M0 0 Q -30 -140, -90 -240" />
+        <path d="M0 0 Q 10 -160, -20 -290" />
+        <path d="M0 0 Q 50 -150, 80 -270" />
+        <path d="M0 0 Q 90 -130, 140 -230" />
+        <path d="M0 0 Q -70 -100, -140 -170" />
+      </g>
+      <g class="ink w1">
+        <path d="M-90 -240 l-25 -15 l-20 -30 l-5 -40 l10 -30 l25 -10 l35 10 l25 25 l15 35 Z" opacity="0.8" />
+        <path d="M-20 -290 l-15 -25 l0 -40 l15 -30 l30 -15 l30 10 l20 25 l10 35 l-10 30 Z" opacity="0.8" />
+        <path d="M80 -270 l10 -30 l25 -20 l35 -5 l25 15 l10 30 l-5 30 l-20 25 l-30 10 Z" opacity="0.8" />
+        <path d="M140 -230 l20 -15 l30 -5 l25 15 l10 25 l-5 25 l-20 20 l-30 5 Z" opacity="0.8" />
+      </g>
+      <path class="ink w1" d="M0 0 L -85 -230 M 0 0 L -22 -280 M 0 0 L 75 -260 M 0 0 L 135 -220" />
+    </g>
+
+    <!-- ===== Dirt road (winding) ===== -->
+    <path class="ink w2" d="M700 1400
+      C 820 1350, 900 1310, 980 1280
+      C 1080 1240, 1200 1220, 1340 1195
+      C 1480 1170, 1620 1140, 1780 1115
+      C 1940 1090, 2120 1065, 2300 1045" />
+    <path class="ink w2" d="M1200 1420
+      C 1300 1370, 1400 1330, 1500 1295
+      C 1620 1260, 1760 1225, 1900 1195
+      C 2050 1160, 2220 1130, 2380 1105" />
+    <!-- Soft road texture lines -->
+    <g class="ink w1" opacity="0.4">
+      <path d="M870 1330 C 940 1300, 1010 1280, 1100 1265" />
+      <path d="M1340 1270 C 1440 1240, 1540 1215, 1660 1195" />
+      <path d="M1800 1190 C 1920 1165, 2040 1140, 2180 1120" />
+    </g>
+
+    <!-- Grass tufts on road edges -->
+    <g class="ink w1">
+      <path d="M680 1410 l6 -22 l5 20 M700 1400 l8 -24 l4 22 M780 1360 l6 -22 l5 20 M960 1300 l6 -22 l5 20 M1180 1260 l6 -20 l5 18 M1500 1200 l6 -20 l5 18 M1800 1145 l6 -20 l5 18 M2100 1095 l6 -20 l5 18 M2300 1060 l6 -20 l5 18" />
+      <path d="M1180 1420 l6 -22 l5 20 M1400 1360 l6 -22 l5 20 M1700 1260 l6 -22 l5 20 M2000 1200 l6 -20 l5 18 M2280 1150 l6 -20 l5 18" />
+    </g>
+
+    <!-- ===== Zebu (oxen) ===== -->
+    <g transform="translate(1310 1180)">
+      <!-- Body -->
+      <path class="ink w3" d="M0 0
+        C -10 -60, 10 -100, 60 -115
+        C 75 -175, 140 -195, 190 -180
+        C 220 -175, 240 -160, 250 -140
+        C 270 -145, 295 -130, 300 -110
+        L 310 -70
+        L 310 0
+        L 280 20
+        L 270 90
+        L 240 90
+        L 235 25
+        L 110 25
+        L 100 95
+        L 70 95
+        L 65 20
+        L 0 0 Z" />
+      <!-- Hump (characteristic zebu) -->
+      <path class="ink w2" d="M80 -115 C 90 -155, 150 -170, 180 -150" />
+      <!-- Head + face -->
+      <path class="ink w2" d="M250 -140 L 300 -150 L 335 -130 L 340 -90 L 310 -70" />
+      <!-- Horns -->
+      <path class="ink w2" d="M305 -148 C 320 -200, 345 -215, 365 -205 M320 -140 C 345 -195, 380 -205, 395 -180" />
+      <!-- Ear -->
+      <path class="ink w2" d="M275 -145 l -10 -25 l 15 5 Z" />
+      <!-- Eye -->
+      <circle class="ink w1" cx="318" cy="-115" r="3" />
+      <!-- Tail -->
+      <path class="ink w2" d="M0 -15 C -20 -5, -30 20, -25 45" />
+      <!-- Hoof details -->
+      <path class="ink w1" d="M68 95 L 75 95 M 95 95 L 102 95 M 238 90 L 245 90 M 265 90 L 272 90" />
+    </g>
+
+    <!-- ===== Cart ===== -->
+    <g transform="translate(900 1180)">
+      <!-- Cart body (wooden box) -->
+      <path class="ink w3" d="M0 -50 L 380 -50 L 400 -20 L 20 -20 Z" />
+      <path class="ink w3" d="M0 -140 L 0 -50 L 20 -20 L 20 -130 Z" />
+      <path class="ink w3" d="M380 -140 L 380 -50 L 400 -20 L 400 -130 Z" />
+      <!-- Side panel vertical slats -->
+      <path class="ink w1" d="M60 -140 L 60 -20 M 120 -140 L 120 -20 M 180 -140 L 180 -20 M 240 -140 L 240 -20 M 300 -140 L 300 -20 M 340 -140 L 340 -20" />
+      <!-- Front edge / shaft lines going to zebu -->
+      <path class="ink w2" d="M400 -40 L 530 -80 M400 -30 L 530 -60" />
+      <!-- Shaft under cart -->
+      <path class="ink w2" d="M20 -10 L 420 0 L 460 -10" />
+      <!-- Back wheel -->
+      <g transform="translate(100 60)">
+        <circle class="ink w3" cx="0" cy="0" r="100" fill="#ffffff" />
+        <circle class="ink w2" cx="0" cy="0" r="18" fill="#ffffff" />
+        <path class="ink w2" d="M 0 -100 L 0 100 M -100 0 L 100 0 M -71 -71 L 71 71 M 71 -71 L -71 71" />
+      </g>
+      <!-- Front wheel -->
+      <g transform="translate(320 60)">
+        <circle class="ink w3" cx="0" cy="0" r="100" fill="#ffffff" />
+        <circle class="ink w2" cx="0" cy="0" r="18" fill="#ffffff" />
+        <path class="ink w2" d="M 0 -100 L 0 100 M -100 0 L 100 0 M -71 -71 L 71 71 M 71 -71 L -71 71" />
+      </g>
+    </g>
+
+    <!-- ===== Driver ===== -->
+    <g transform="translate(1150 1050)">
+      <!-- Body -->
+      <path class="ink w2" d="M-45 100 L -45 0 Q -40 -20, -20 -25 L 20 -25 Q 40 -20, 45 0 L 45 100 Z" fill="#ffffff" />
+      <!-- Arm holding reins -->
+      <path class="ink w2" d="M30 0 L 85 -10 L 160 -40" />
+      <path class="ink w2" d="M30 10 Q 70 20, 110 10" />
+      <!-- Neck -->
+      <path class="ink w2" d="M-15 -25 L -15 -45 L 15 -45 L 15 -25" />
+      <!-- Head -->
+      <circle class="ink w2" cx="0" cy="-65" r="22" fill="#ffffff" />
+      <!-- Hat (brim + crown) -->
+      <path class="ink w2" d="M -50 -85 Q 0 -98, 50 -85" />
+      <ellipse class="ink w2" cx="0" cy="-97" rx="22" ry="12" fill="#ffffff" />
+      <path class="ink w2" d="M -22 -97 L -22 -105 M 22 -97 L 22 -105" />
+    </g>
+
+    <!-- ===== Foreground bushes ===== -->
+    <g class="ink w2">
+      <path d="M300 1420 c -20 -30, -10 -60, 20 -70 c 15 -30, 60 -30, 70 -5 c 25 -5, 50 20, 40 50 c 15 10, 10 30, -15 35 c -15 15, -70 20, -90 5 c -20 10, -30 -5, -25 -15 Z" />
+      <path d="M2340 1340 c -15 -25, -5 -55, 25 -60 c 10 -25, 55 -25, 65 -5 c 20 -5, 45 15, 35 40 c 15 10, 5 25, -20 30 c -15 12, -55 15, -75 5 c -15 5, -35 -5, -30 -10 Z" />
+      <path d="M2400 1420 c -15 -25, 0 -55, 30 -60 c 10 -25, 60 -25, 70 -5 c 20 -5, 50 15, 40 45 c 15 10, 5 30, -25 30 c -15 10, -65 15, -85 5 c -15 5, -35 -5, -30 -15 Z" />
+    </g>
+    <g class="ink w1">
+      <path d="M320 1370 l -5 -25 M 350 1360 l -5 -25 M 380 1365 l -5 -25" />
+      <path d="M2370 1290 l -5 -25 M 2400 1280 l -5 -25" />
+      <path d="M2430 1370 l -5 -25 M 2460 1365 l -5 -25" />
+    </g>
+    <!-- Grass clumps left foreground -->
+    <g class="ink w1">
+      <path d="M260 1400 l 5 -30 M 275 1395 l 5 -28 M 290 1400 l 5 -30 M 420 1410 l 5 -28 M 450 1405 l 5 -28 M 480 1410 l 5 -28 M 650 1420 l 5 -28" />
+    </g>
+  </g>
+
+  <!-- ===== Left shutter (open outward) ===== -->
+  <g>
+    <!-- Panel outer -->
+    <path class="ink w3" d="M220 110 L 60 180 L 60 1340 L 220 1420 Z" fill="#ffffff" />
+    <!-- Vertical planks -->
+    <path class="ink w1" d="M90 215 L 90 1350 M 120 200 L 120 1365 M 150 185 L 150 1380 M 180 170 L 180 1395 M 210 155 L 210 1410" />
+    <!-- Horizontal cross bars (X) -->
+    <path class="ink w2" d="M60 400 L 220 440 M 60 600 L 220 640 M 60 900 L 220 940 M 60 1100 L 220 1140" />
+    <path class="ink w2" d="M70 520 L 210 760 M 70 760 L 210 520 M 70 1020 L 210 1240 M 70 1240 L 210 1020" />
+    <!-- Hinges -->
+    <g class="ink w2">
+      <rect x="55" y="250" width="28" height="18" rx="2" />
+      <circle cx="68" cy="259" r="4" />
+      <rect x="55" y="750" width="28" height="18" rx="2" />
+      <circle cx="68" cy="759" r="4" />
+      <rect x="55" y="1250" width="28" height="18" rx="2" />
+      <circle cx="68" cy="1259" r="4" />
+    </g>
+  </g>
+
+  <!-- ===== Right shutter (open outward) ===== -->
+  <g>
+    <path class="ink w3" d="M2500 110 L 2660 180 L 2660 1340 L 2500 1420 Z" fill="#ffffff" />
+    <path class="ink w1" d="M2630 215 L 2630 1350 M 2600 200 L 2600 1365 M 2570 185 L 2570 1380 M 2540 170 L 2540 1395 M 2510 155 L 2510 1410" />
+    <path class="ink w2" d="M2500 400 L 2660 440 M 2500 600 L 2660 640 M 2500 900 L 2660 940 M 2500 1100 L 2660 1140" />
+    <path class="ink w2" d="M2510 520 L 2650 760 M 2510 760 L 2650 520 M 2510 1020 L 2650 1240 M 2510 1240 L 2650 1020" />
+    <g class="ink w2">
+      <rect x="2637" y="250" width="28" height="18" rx="2" />
+      <circle cx="2652" cy="259" r="4" />
+      <rect x="2637" y="750" width="28" height="18" rx="2" />
+      <circle cx="2652" cy="759" r="4" />
+      <rect x="2637" y="1250" width="28" height="18" rx="2" />
+      <circle cx="2652" cy="1259" r="4" />
+    </g>
+  </g>
+</svg>

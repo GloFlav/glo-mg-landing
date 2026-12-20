@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Madagascar Window — 3 versions</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --ink: #1a1a1a;
+    --mute: #6b6b6b;
+    --navy: #001d7c;
+    --ice: #e5eef9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, system-ui, "Helvetica Neue", sans-serif;
+    padding: 2.5rem clamp(1rem, 3vw, 2.5rem);
+    line-height: 1.5;
+  }
+  h1 { font-size: 1.75rem; font-weight: 600; margin: 0 0 0.35rem; letter-spacing: -0.01em; }
+  .sub { color: var(--mute); margin: 0 0 2rem; font-size: 0.9375rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 1.75rem;
+  }
+  .card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 29, 124, 0.06);
+    border: 1px solid rgba(0, 29, 124, 0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .frame {
+    aspect-ratio: 2720 / 1530;
+    background: #ddd;
+    overflow: hidden;
+    position: relative;
+  }
+  .frame > img, .frame > object {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .frame .overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+  }
+  .card.show-overlay .frame .overlay {
+    opacity: var(--overlay-opacity, 0.55);
+  }
+  .controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: 0.02em;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(6px);
+  }
+  .controls button {
+    background: transparent;
+    border: 0;
+    padding: 2px 6px;
+    cursor: pointer;
+    font: inherit;
+    color: var(--navy);
+    border-radius: 999px;
+  }
+  .controls button:hover { background: var(--ice); }
+  .controls input[type=range] {
+    width: 90px;
+    accent-color: var(--navy);
+  }
+  .card.show-overlay .controls { background: var(--ice); }
+  .meta {
+    padding: 1.1rem 1.25rem 1.25rem;
+    border-top: 1px solid rgba(0, 29, 124, 0.08);
+  }
+  .meta h2 {
+    font-size: 1.0625rem;
+    margin: 0 0 0.35rem;
+    font-weight: 600;
+  }
+  .meta p {
+    font-size: 0.875rem;
+    color: var(--mute);
+    margin: 0.35rem 0 0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.1rem;
+  }
+  .tag {
+    background: var(--ice);
+    color: var(--navy);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.6875rem;
+    letter-spacing: 0.02em;
+    padding: 3px 9px;
+    border-radius: 4px;
+  }
+  .foot {
+    margin-top: 2.5rem;
+    font-size: 0.8125rem;
+    color: var(--mute);
+    text-align: center;
+  }
+  .foot code {
+    background: var(--ice);
+    color: var(--navy);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+  }
+</style>
+</head>
+<body>
+  <h1>Madagascar Window — comparaison des versions</h1>
+  <p class="sub">Zoomez avec Cmd+scroll pour voir les détails fins. Cliquez sur une image pour l'ouvrir en grand.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="frame">
+        <img src="madagascar-window.png" alt="PNG original" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V1 — PNG original</h2>
+        <div class="tags">
+          <span class="tag">6.5 MB</span>
+          <span class="tag">2720×1530</span>
+          <span class="tag">100% conforme</span>
+        </div>
+        <p>Référence aquarelle. Lourd pour une page web.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame">
+        <img src="madagascar-window.jpg" alt="JPG compressé" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V2 — JPG optimisé</h2>
+        <div class="tags">
+          <span class="tag">1.5 MB</span>
+          <span class="tag">2720×1530</span>
+          <span class="tag">qualité 88%</span>
+        </div>
+        <p>~99% visuellement identique au PNG. 4× plus léger. Recommandé pour production.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame">
+        <img src="madagascar-window-vectorized.svg" alt="SVG vectorisé" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V3 — SVG vectorisé (couleur)</h2>
+        <div class="tags">
+          <span class="tag">7.2 MB</span>
+          <span class="tag">34 440 paths</span>
+          <span class="tag">24 couleurs</span>
+        </div>
+        <p>Posterisé via imagetracerjs. Texture aquarelle perdue, aplats nets. Scalable à l'infini.</p>
+      </div>
+    </div>
+
+    <div class="card" style="outline: 3px solid #d4a017; outline-offset: 3px;">
+      <div class="frame" style="background:#ffffff">
+        <img src="madagascar-window-v2.svg" alt="Line art vraiment dessiné à la main" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V12 — Vraiment dessiné à la main par moi (★ nouveau)</h2>
+        <div class="tags">
+          <span class="tag" style="background:#fff3d0;color:#8a5d00">~400 lignes SVG écrites à la main</span>
+          <span class="tag">fait par Claude</span>
+        </div>
+        <p>Chaque trait écrit en SVG `&lt;path&gt;` par `&lt;path&gt;` en regardant ta photo. Plus détaillé que V4 : baobab avec vraie forme de bouteille + branches + crown + grain d'écorce, zébu avec bosse + fanon + cornes longues + nez + sabots, charrette avec 16 rayons de roue + brancards + planches, Ravenala à 8 fronds avec blades, volets avec planches + X + charnières + clous + grain de bois, nuages, collines, tracks de la charrette sur le chemin.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame" style="background:#ffffff">
+        <img src="madagascar-window-lineart-handdrawn.svg" alt="Line art handdrawn style (fidèle + propre)" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V11 — Line art « faux main propre » (potrace)</h2>
+        <div class="tags">
+          <span class="tag">248 KB</span>
+          <span class="tag">SVG vectoriel</span>
+          <span class="tag">~99% fidèle</span>
+          <span class="tag">traits lisses</span>
+        </div>
+        <p>Extrait de V8 (ta vraie photo) → potrace smooth (alphamax 1.2, optTolerance 1.0) → SVGO. Courbes rondes, trait d'illustrateur, scalable. <strong>C'est ce que tu demandais.</strong></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame" style="background:#ffffff">
+        <img src="madagascar-window-lineart.svg" alt="Line art stylisé à la main" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V4 — Line art (interprétation à la main)</h2>
+        <div class="tags">
+          <span class="tag">~16 KB</span>
+          <span class="tag">SVG vectoriel</span>
+          <span class="tag">noir sur blanc</span>
+        </div>
+        <p>Redessiné en SVG trait par trait. Style croquis à l'encre. Ultra léger, scalable, modifiable.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame" style="background:#ffffff">
+        <img src="madagascar-window-lineart-auto.svg" alt="Line art auto (edge detection)" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V5 — Line art automatique (SVG)</h2>
+        <div class="tags">
+          <span class="tag">1 MB</span>
+          <span class="tag">edge detection</span>
+          <span class="tag">potrace</span>
+        </div>
+        <p>Extraction auto des contours de la photo via Difference-of-Gaussians + potrace. Vectoriel.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame" style="background:#ffffff">
+        <img src="madagascar-window-sketch-pencil.png" alt="Pencil sketch" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V6 — Pencil sketch (dodge blend)</h2>
+        <div class="tags">
+          <span class="tag">926 KB</span>
+          <span class="tag">tons de gris</span>
+          <span class="tag">recommandé</span>
+        </div>
+        <p>Technique Photoshop classique : invert + blur + color dodge. Préserve tous les détails aquarelle en nuances pencil. ~90% de ressemblance.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame" style="background:#ffffff">
+        <img src="madagascar-window-sketch-soft.png" alt="Soft sketch" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V7 — Soft sketch</h2>
+        <div class="tags">
+          <span class="tag">170 KB</span>
+          <span class="tag">tons doux</span>
+        </div>
+        <p>Variante plus douce, moins de contraste. Alternative si V6 est trop chargé.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame" style="background:#ffffff">
+        <img src="madagascar-window-sketch-ink.png" alt="Hard ink lines" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V8 — Hard ink (seuil)</h2>
+        <div class="tags">
+          <span class="tag">110 KB</span>
+          <span class="tag">noir/blanc pur</span>
+        </div>
+        <p>Laplacian + threshold. Rendu dur, noir/blanc binaire. Peut rater les zones de wash diffus.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame" style="background:#ffffff">
+        <img src="madagascar-window-sketch-detailed.png" alt="Max detail sketch" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V9 — Max detail</h2>
+        <div class="tags">
+          <span class="tag">34 KB</span>
+          <span class="tag">traits fins</span>
+        </div>
+        <p>Laplacian petit noyau + sharpen. Capture plus de texture mais minimaliste.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="frame" style="background:#ffffff">
+        <img src="madagascar-window-sketch-engraving.png" alt="Engraving" loading="eager" />
+      </div>
+      <div class="meta">
+        <h2>V10 — Engraving (Sobel)</h2>
+        <div class="tags">
+          <span class="tag">9 KB</span>
+          <span class="tag">minimal</span>
+        </div>
+        <p>Sobel + seuil haut. Très minimaliste, garde seulement les gradients les plus forts.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot">
+    Fichiers : <code>/public/illustrations/madagascar-window*.{png,jpg,svg}</code>
+    &nbsp;·&nbsp; Clique « overlay » pour superposer l'original · curseur pour doser l'opacité
+  </p>
+
+  <script>
+    // Add an "overlay original" toggle on every card that is a B&W / line art variant.
+    const skipSrc = new Set([
+      'madagascar-window.png',
+      'madagascar-window.jpg',
+      'madagascar-window-vectorized.svg',
+    ]);
+    document.querySelectorAll('.card').forEach((card) => {
+      const frame = card.querySelector('.frame');
+      const img = frame && frame.querySelector(':scope > img');
+      if (!img) return;
+      if (skipSrc.has(img.getAttribute('src'))) return;
+
+      const overlay = document.createElement('img');
+      overlay.src = 'madagascar-window.jpg';
+      overlay.className = 'overlay';
+      overlay.alt = 'overlay original';
+      frame.appendChild(overlay);
+
+      const controls = document.createElement('div');
+      controls.className = 'controls';
+      controls.innerHTML =
+        '<button type="button" class="toggle">overlay</button>' +
+        '<input type="range" min="0" max="100" value="55" aria-label="opacité overlay" />';
+      frame.appendChild(controls);
+
+      const toggle = controls.querySelector('.toggle');
+      const slider = controls.querySelector('input');
+      toggle.addEventListener('click', () => {
+        card.classList.toggle('show-overlay');
+        toggle.textContent = card.classList.contains('show-overlay') ? 'cacher' : 'overlay';
+      });
+      slider.addEventListener('input', (e) => {
+        card.style.setProperty('--overlay-opacity', (e.target.value / 100).toFixed(2));
+        if (!card.classList.contains('show-overlay')) {
+          card.classList.add('show-overlay');
+          toggle.textContent = 'cacher';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

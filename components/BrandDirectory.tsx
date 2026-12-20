@@ -1,16 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { brandDirectory } from "@/app/brands";
 import { translate, type Language } from "@/app/languages";
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const RADIAL_TICKS = 96;
+const BrandPlatformScene = dynamic(() => import("./BrandPlatformScene"), { ssr: false });
+
+const RADIAL_TICKS = 72;
 
 export default function BrandDirectory({ language }: { language: Language }) {
   const t = translate.bind(null, language);
@@ -18,41 +20,48 @@ export default function BrandDirectory({ language }: { language: Language }) {
   const total = entries.length;
   const [active, setActive] = useState(0);
   const current = entries[active];
-  const container = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
+  // Pin the section and advance `active` as the user scrolls through it.
+  // Respect reduced-motion: skip pinning, keep hover only.
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
-        const st = ScrollTrigger.create({
-          trigger: container.current,
-          start: "top top+=72",
-          end: `+=${total * 360}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.5,
-          snap: {
-            snapTo: (value) => Math.round(value * (total - 1)) / (total - 1),
-            duration: { min: 0.15, max: 0.35 },
-            ease: "power2.out",
-          },
-          onUpdate: (self) => {
-            const i = Math.min(total - 1, Math.max(0, Math.round(self.progress * (total - 1))));
-            setActive((prev) => (prev === i ? prev : i));
-          },
-        });
-        return () => st.kill();
-      });
+      mm.add(
+        {
+          motionOK: "(prefers-reduced-motion: no-preference) and (min-width: 900px)",
+        },
+        (ctx) => {
+          if (!ctx.conditions?.motionOK) return;
+          const section = sectionRef.current;
+          if (!section) return;
+          ScrollTrigger.create({
+            trigger: section,
+            start: "top top",
+            // One "step" per brand, ~70vh of scroll per step — short enough to feel punchy.
+            end: () => `+=${total * window.innerHeight * 0.7}`,
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.4,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const idx = Math.min(total - 1, Math.floor(self.progress * total));
+              setActive((prev) => (prev === idx ? prev : idx));
+            },
+          });
+        },
+      );
       return () => mm.revert();
     },
-    { scope: container, dependencies: [total] },
+    { scope: sectionRef, dependencies: [total] },
   );
 
   const counter = (active + 1).toString().padStart(2, "0");
   const totalLabel = total.toString().padStart(2, "0");
 
   return (
-    <section ref={container} className="brand-directory-section" aria-labelledby="glo-products">
+    <section ref={sectionRef} className="brand-directory-section" aria-labelledby="glo-products">
       <div className="brand-directory-header">
         <h2 id="glo-products" className="text-h2">
           {t("Glo products and sites", "Produits et sites Glo", "Vokatra sy tranonkala Glo")}
@@ -116,48 +125,40 @@ function RadialStage({ brand }: { brand: ReturnType<typeof brandDirectory>[numbe
         className="brand-directory-radial"
         preserveAspectRatio="xMidYMid meet"
       >
-        <g className="brand-directory-radial-ticks">
+        <g>
           {Array.from({ length: RADIAL_TICKS }, (_, i) => {
             const angle = (i / RADIAL_TICKS) * 360;
-            const length = 28 + Math.abs(Math.sin(i * 0.35)) * 42;
-            const opacity = 0.18 + Math.abs(Math.cos(i * 0.21)) * 0.45;
+            const long = i % 6 === 0;
+            const length = long ? 22 : 10;
+            const opacity = long ? 0.6 : 0.25;
             return (
               <line
                 key={i}
                 x1="0"
-                y1="-130"
+                y1="-170"
                 x2="0"
-                y2={-(130 + length)}
+                y2={-(170 + length)}
                 stroke="currentColor"
-                strokeWidth="0.6"
+                strokeWidth={long ? 0.8 : 0.5}
                 opacity={opacity}
                 transform={`rotate(${angle})`}
               />
             );
           })}
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            from="0 0 0"
+            to="360 0 0"
+            dur="90s"
+            repeatCount="indefinite"
+          />
         </g>
-        <circle cx="0" cy="0" r="128" fill="url(#brand-directory-core)" />
-        <defs>
-          <radialGradient id="brand-directory-core" cx="50%" cy="50%" r="65%">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="55%" stopColor="#dbe5f5" />
-            <stop offset="100%" stopColor="#b8caea" />
-          </radialGradient>
-        </defs>
       </svg>
       <div className="brand-directory-core" key={brand.key}>
-        {brand.image ? (
-          <Image
-            src={brand.image}
-            alt=""
-            fill
-            sizes="(min-width: 900px) 24vw, 70vw"
-            className="brand-directory-core-image"
-          />
-        ) : (
-          <span className="brand-directory-core-letter">{brand.name.charAt(0)}</span>
-        )}
+        <BrandPlatformScene brandKey={brand.key} />
       </div>
+      <span className="brand-directory-reflection" aria-hidden="true" />
     </div>
   );
 }
