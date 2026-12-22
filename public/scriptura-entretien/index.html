@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prépa entretien Scriptura</title>
+<meta name="description" content="Fiche de préparation et quiz express pour un entretien de développeur Full-Stack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#14212b; --muted:#56656f; --line:#d9e0e5;
+  --accent:#0b6e75; --accent-soft:#e1f1f1; --warn:#a4581b; --warn-soft:#fbeee2;
+  --ok:#2c7a3f; --ok-soft:#e3f3e6; --bad:#a33a3a; --bad-soft:#f8e4e4; --code:#eef2f4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1519; --surface:#172127; --ink:#e3eaee; --muted:#93a3ad; --line:#2a3943;
+    --accent:#4fc0c6; --accent-soft:#163236; --warn:#e5a26a; --warn-soft:#352719;
+    --ok:#6fcf86; --ok-soft:#183422; --bad:#ec8a8a; --bad-soft:#3a1d1d; --code:#1d2a31;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1519; --surface:#172127; --ink:#e3eaee; --muted:#93a3ad; --line:#2a3943;
+  --accent:#4fc0c6; --accent-soft:#163236; --warn:#e5a26a; --warn-soft:#352719;
+  --ok:#6fcf86; --ok-soft:#183422; --bad:#ec8a8a; --bad-soft:#3a1d1d; --code:#1d2a31;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+a{color:var(--accent)}
+code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+code{background:var(--code);padding:.1em .35em;border-radius:4px;font-size:.88em}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.85em;line-height:1.5;border:1px solid var(--line)}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{padding-top:40px;padding-bottom:28px}
+.eyebrow{font:600 .78rem/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;margin:.4em 0 .3em;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:62ch;margin:0}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.88rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--accent)}
+section{padding:36px 0 8px}
+h2{font-size:1.45rem;margin:0 0 .6em;display:flex;align-items:center;gap:10px}
+h2 svg{flex:none;color:var(--accent)}
+h3{font-size:1.05rem;margin:1.6em 0 .4em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0}
+.callout.info{border-color:var(--accent);background:var(--accent-soft)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:680px){.grid2{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.tablewrap{overflow-x:auto}
+ul{padding-left:1.2em}
+li{margin:.25em 0}
+.tag{display:inline-block;font:600 .72rem/1 "IBM Plex Mono",monospace;padding:4px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.tag.gap{background:var(--warn-soft);color:var(--warn)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:12px 0}
+details summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"−"}
+details .body{padding:0 18px 16px}
+details summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Quiz */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.q .num{font:600 .75rem "IBM Plex Mono",monospace;color:var(--muted)}
+.q p.ask{font-weight:600;margin:.3em 0 .8em}
+.opts{display:grid;gap:8px}
+.opts button{font:inherit;text-align:left;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--accent)}
+.opts button:disabled{cursor:default}
+.opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.explain{display:none;margin-top:10px;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.q.done .explain{display:block}
+.scorebar{position:sticky;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;margin:20px 0;font-weight:600}
+.scorebar button{font:inherit;font-size:.85rem;background:transparent;color:var(--bg);border:1px solid currentColor;border-radius:6px;padding:6px 12px;cursor:pointer}
+footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px solid var(--line);margin-top:40px}
+.themebtn{float:right;font:inherit;font-size:.8rem;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:5px 10px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Mobile : tableaux en cartes, code replié, cibles tactiles plus grandes */
+@media (max-width:640px){
+  body{font-size:15.5px;overflow-wrap:anywhere}
+  code{word-break:break-word}
+  .grid2>*,main,section{min-width:0}
+  .tag{white-space:normal}
+  header.top .wrap{padding-top:24px;padding-bottom:20px}
+  section{padding-top:28px}
+  h2{font-size:1.25rem}
+  .card,.q{padding:16px}
+  pre{white-space:pre-wrap;word-break:break-word;font-size:.78em;padding:12px}
+  .tablewrap{overflow:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  table tr:first-child{display:none}
+  table tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+  table td{border:0;padding:4px 0}
+  table td[data-label]::before{content:attr(data-label);display:block;font:600 .7rem/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  table td:first-child{font-size:1.02rem;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table td:first-child::before{display:none}
+  .opts button{padding:13px 14px;min-height:48px}
+  nav.toc a{padding:8px 14px}
+  .scorebar{bottom:8px;padding:10px 14px;font-size:.9rem}
+  details summary{padding:16px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <button class="themebtn" id="themebtn" type="button" aria-label="Changer de thème">Thème</button>
+    <div class="eyebrow">Entretien · mardi 22 décembre · 14 h 30 · Nanisana</div>
+    <h1>Prépa entretien Scriptura</h1>
+    <p class="lead">Ingénieur ou développeur Full-Stack, CDI. Ce qui peut t'attendre cet après-midi, quoi dire, et un quiz express à faire en route.</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sommaire">
+  <div class="wrap">
+    <a href="#avant">Avant d'entrer</a>
+    <a href="#deroule">Déroulé probable</a>
+    <a href="#pitch">Pitch</a>
+    <a href="#angle">Ton angle</a>
+    <a href="#rh">Questions RH</a>
+    <a href="#tech">Questions tech</a>
+    <a href="#cas">Mises en situation</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#poser">Tes questions</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section id="avant">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Avant d'entrer</h2>
+  <div class="card">
+    <ul>
+      <li>Arriver vers <strong>14 h 15</strong>. CV à jour imprimé, copie des diplômes.</li>
+      <li>Lexia Mail ouvert sur le téléphone, prêt à montrer.</li>
+      <li>Prétention : la fourchette de ta lettre, <strong>3,0 à 3,8 M Ar brut</strong>. Disponible immédiatement.</li>
+    </ul>
+  </div>
+  <div class="callout">
+    <strong>Mise à jour depuis ta candidature du 11/12.</strong> Ils ont sous les yeux un CV qui dit « UrisCom, depuis janvier 2025, présent ». Dis-le toi-même avant qu'on te le demande : « Chef d'équipe Développeur IA chez Yoligo SAS, éditeur SaaS français, via le plateau UrisCom, de janvier 2025 à décembre 2026. La mission s'est terminée ce mois-ci. » Ton neutre, aucune critique. Si on te parle de Salama (cité dans la lettre) : réponse courte, puis bascule sur Lexia Mail, qui est en production.
+  </div>
+</section>
+
+<section id="deroule">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Ce qui peut t'attendre</h2>
+  <p>Une PME de comptabilité offshore qui recrute un profil généraliste reçoit souvent en un seul rendez-vous, avec le gérant ou un responsable technique. Prépare-toi à ces quatre formats, seuls ou combinés.</p>
+  <div class="grid2">
+    <div class="card"><h3 style="margin-top:0">Entretien classique</h3><p style="margin:0">Parcours, motivation, pourquoi la fin chez Yoligo, disponibilité, salaire. 30 à 45 minutes.</p></div>
+    <div class="card"><h3 style="margin-top:0">Questions techniques orales</h3><p style="margin:0">Tour de la stack de l'offre : PHP/Symfony, JS/React/Node, SQL, API et webhooks, Docker, IA. On vérifie surtout ta façon de raisonner.</p></div>
+    <div class="card"><h3 style="margin-top:0">Petit test pratique</h3><p style="margin:0">Une requête SQL, un bout de code à lire ou à corriger, parfois un exercice sur papier ou sur leur poste. Pense à voix haute.</p></div>
+    <div class="card"><h3 style="margin-top:0">Cas métier</h3><p style="margin:0">« Comment automatiserais-tu tel traitement chez nous ? » C'est là que tu fais la différence avec l'IA et l'automatisation.</p></div>
+  </div>
+</section>
+
+<section id="pitch">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Pitch, une minute trente</h2>
+  <div class="card">
+    <p style="margin:0">« Je suis développeur, avec un Master d'informatique de l'ENI mention Très Bien. Ces deux dernières années, j'ai été chef d'équipe développeur IA chez Yoligo, un éditeur SaaS français, sur leur plateau de Tana. J'y ai repris et fait évoluer des applications existantes en PHP, Node et Python, branché des API et des webhooks entre systèmes, déployé avec Docker sur Linux, et intégré l'IA en production. J'ai aussi construit Lexia Mail, qui lit les e-mails et en extrait les factures automatiquement. Votre offre cherche quelqu'un de polyvalent, qui reprend un existant et apporte l'IA là où elle fait gagner du temps : c'est ce que je fais. Et j'habite Nanisana. »</p>
+  </div>
+  <p>À dire avec tes mots, pas à réciter. Termine sur une phrase, puis laisse-les relancer.</p>
+</section>
+
+<section id="angle">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-6"/></svg>Ton angle : la comptabilité qui se traite toute seule</h2>
+  <p>Leur métier, c'est traiter des volumes de pièces comptables pour des clients à l'étranger. Chaque minute de saisie économisée a une valeur directe.</p>
+  <div class="card">
+    <p><strong>L'exemple à proposer :</strong> une facture arrive par e-mail ou par dépôt. Elle est lue automatiquement (fournisseur, date, montant HT, TVA, TTC, numéro), contrôlée par des règles (totaux cohérents, doublon, fournisseur connu), puis saisie ou préparée dans l'outil comptable. Seuls les cas douteux arrivent chez un comptable.</p>
+    <p style="margin-bottom:0"><strong>Ta preuve :</strong> Lexia Mail fait déjà l'extraction de factures avec Claude. n8n pour relier l'e-mail, le stockage, le tableur ou l'API du logiciel comptable.</p>
+  </div>
+  <p><strong>La fiabilité, le point qu'ils vont tester.</strong> En comptabilité, une erreur coûte cher. Ta méthode : sortie structurée (JSON avec schéma), validation par des règles, seuil de confiance, relecture humaine des cas incertains, journal de chaque traitement pour l'audit. L'IA prépare, le comptable valide.</p>
+  <p><strong>Confidentialité :</strong> données de clients étrangers, donc RGPD si clients européens. Accès limités, chiffrement, pas de données sensibles envoyées sans accord, choix d'API qui ne réutilisent pas les données pour l'entraînement.</p>
+</section>
+
+<section id="rh">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Questions RH probables</h2>
+  <details><summary>« Pourquoi avez-vous quitté Yoligo ? »</summary><div class="body"><p>« La mission s'est terminée en décembre. J'en retiens beaucoup, notamment l'encadrement d'une équipe et l'IA en production. Aujourd'hui je cherche un poste stable où je peux construire dans la durée, et votre offre correspond exactement à ce que je sais faire. » Court, neutre, tourné vers l'avenir.</p></div></details>
+  <details><summary>« Vous étiez chef d'équipe, un poste de développeur ne vous gêne pas ? »</summary><div class="body"><p>« Non. Ce que j'aime, c'est construire des outils qui servent. Avoir encadré m'aide à documenter, à estimer et à travailler avec les métiers, ce qui est utile même seul sur un projet. »</p></div></details>
+  <details><summary>« Pourquoi Scriptura ? »</summary><div class="body"><p>Un métier où l'automatisation et l'IA ont un impact direct et mesurable, une offre qui valorise la polyvalence et l'apprentissage, et la proximité (tu habites Nanisana : ponctualité, disponibilité).</p></div></details>
+  <details><summary>« Vos points faibles ? »</summary><div class="body"><p>Java, C# et BigQuery pas pratiqués en production : bonnes bases en POO et en SQL, deux à trois semaines pour être opérationnel. Ou un trait de caractère réel avec ce que tu fais pour le corriger (par exemple : tendance à vouloir tout fiabiliser, tu apprends à livrer par petites étapes).</p></div></details>
+  <details><summary>« Vous savez la comptabilité ? »</summary><div class="body"><p>« Pas en tant que comptable. Je connais les bases utiles au développeur : factures, TVA, écritures, rapprochement. Et j'apprends vite un métier en travaillant avec ceux qui le pratiquent. » L'offre le présente comme un plus, pas une obligation.</p></div></details>
+  <details><summary>« Où vous voyez-vous dans trois ans ? »</summary><div class="body"><p>Référent technique et IA de l'entreprise : les outils internes fiables, une bonne partie des traitements répétitifs automatisés, et des collègues formés à s'en servir.</p></div></details>
+</section>
+
+<section id="tech">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Questions techniques probables</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Sujet</th><th>Ce qu'il faut savoir dire</th></tr>
+    <tr><td>Reprendre un existant</td><td>Lire le code et la base, faire tourner en local, cartographier les flux, tests sur le critique, petites améliorations réversibles. Pas de réécriture d'entrée.</td></tr>
+    <tr><td>Symfony</td><td>Tu viens de Laravel : même logique MVC, routing, injection de dépendances, Composer. Doctrine (Data Mapper) au lieu d'Eloquent (Active Record), Twig au lieu de Blade, console <code>bin/console</code>.</td></tr>
+    <tr><td>REST</td><td>Ressources et verbes HTTP (GET, POST, PUT/PATCH, DELETE), codes (200, 201, 400, 401, 403, 404, 422, 500), pagination, versionnement, authentification par jeton.</td></tr>
+    <tr><td>Webhooks</td><td>L'autre système t'appelle quand un événement arrive. Vérifier la <strong>signature HMAC</strong>, répondre vite (traiter en file d'attente), être <strong>idempotent</strong> (un même événement reçu deux fois ne doit rien doubler), rejouer en cas d'échec.</td></tr>
+    <tr><td>SQL</td><td>Jointures (INNER, LEFT), GROUP BY / HAVING, index et quand ils servent, transactions, éviter le N+1 côté ORM, requêtes préparées contre l'injection SQL.</td></tr>
+    <tr><td>BigQuery</td><td>Entrepôt de données de Google, stockage en colonnes, SQL standard. On paie selon les données lues : sélectionner les colonnes utiles, partitionner (par date) et clusteriser. Fait pour l'analyse, pas pour les transactions.</td></tr>
+    <tr><td>Docker</td><td>Image contre conteneur, Dockerfile, volumes pour les données, réseau, docker compose pour l'app, la base et les services. Variables d'environnement pour les secrets, jamais dans l'image.</td></tr>
+    <tr><td>React / Node</td><td>Composants, état, hooks (<code>useState</code>, <code>useEffect</code>), appels API. Node : asynchrone, <code>async/await</code>, Express ou équivalent.</td></tr>
+    <tr><td>Java / C#</td><td>Langages objets typés proches l'un de l'autre : classes, interfaces, héritage, exceptions. Spring Boot côté Java, ASP.NET Core côté C#. Bases académiques, pas de production : dis-le.</td></tr>
+    <tr><td>Sécurité web</td><td>Injection SQL, XSS, CSRF, mots de passe hachés (bcrypt, argon2), HTTPS, droits minimaux, secrets hors du code.</td></tr>
+    <tr><td>Git</td><td>Branches, pull requests et revue, commits clairs, résolution de conflits, ne jamais committer de secrets.</td></tr>
+    <tr><td>IA dans le code</td><td>Appel d'API (Claude, OpenAI) avec sortie structurée, validation, gestion des erreurs et des coûts, journalisation. Outils de dev : Claude Code, Codex, Cursor, avec relecture systématique de ce qui est généré.</td></tr>
+  </table></div>
+
+  <h3>Requêtes SQL à savoir écrire de tête</h3>
+<pre>-- Total facturé par client sur 2026, au-delà de 1 M
+SELECT c.nom, SUM(f.montant_ttc) AS total
+FROM factures f JOIN clients c ON c.id = f.client_id
+WHERE f.date_facture &gt;= '2026-01-01' AND f.date_facture &lt; '2027-01-01'
+GROUP BY c.nom
+HAVING SUM(f.montant_ttc) &gt; 1000000
+ORDER BY total DESC;
+
+-- Factures en double (même fournisseur, même numéro)
+SELECT fournisseur_id, numero, COUNT(*)
+FROM factures GROUP BY fournisseur_id, numero HAVING COUNT(*) &gt; 1;
+
+-- Clients sans facture
+SELECT c.* FROM clients c
+LEFT JOIN factures f ON f.client_id = c.id
+WHERE f.id IS NULL;
+
+-- Contrôle de cohérence HT + TVA = TTC
+SELECT id, numero FROM factures
+WHERE ABS(montant_ht + montant_tva - montant_ttc) &gt; 0.01;</pre>
+</section>
+
+<section id="cas">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg>Mises en situation</h2>
+  <p>Réfléchis avant d'ouvrir. Ce qu'on attend : poser des questions, découper, prioriser.</p>
+  <details><summary>« Nos comptables saisissent des centaines de factures par semaine. Que proposez-vous ? »</summary><div class="body"><p>Commencer par mesurer : volume, formats (PDF, scans, photos), logiciel comptable, temps passé par facture. Faire un pilote sur un client ou un type de facture : lecture automatique, contrôles, préparation de l'écriture, validation humaine. Mesurer le taux de factures traitées sans correction et le temps gagné, puis élargir. Livrer en quelques semaines plutôt qu'un grand projet.</p></div></details>
+  <details><summary>« Une appli interne écrite par un ancien développeur plante. Pas de documentation. »</summary><div class="body"><p>Lire les logs, reproduire le problème, regarder les derniers changements (Git, déploiements, mises à jour). Corriger au plus simple, ajouter un test pour que ça ne revienne pas. Puis documenter au fil de l'eau : comment l'installer, la lancer, la déployer.</p></div></details>
+  <details><summary>« Il faut relier notre outil à l'API d'un client et synchroniser les données chaque jour. »</summary><div class="body"><p>Lire la documentation de l'API (authentification, limites de débit, pagination), privilégier les webhooks s'ils existent, sinon une tâche planifiée. Synchronisation incrémentale (depuis la dernière date), idempotente, avec reprise sur erreur, journal et alerte en cas d'échec. Tester sur un environnement de recette avant la production.</p></div></details>
+  <details><summary>« Le client veut un tableau de bord de ses dépenses mis à jour automatiquement. »</summary><div class="body"><p>Clarifier les indicateurs voulus et la fréquence. Préparer les données (vue SQL ou table agrégée, éventuellement BigQuery si les volumes sont gros), brancher un outil de visualisation (Looker Studio, Power BI) ou une page web simple, actualisation planifiée, accès sécurisé par client.</p></div></details>
+</section>
+
+<section id="quiz">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Quiz express</h2>
+  <p>12 questions. Clique une réponse : la correction s'affiche tout de suite.</p>
+  <div id="quizbox"></div>
+  <div class="scorebar" role="status" aria-live="polite">
+    <span id="score">0 / 12 répondues</span>
+    <button type="button" id="reset">Recommencer</button>
+  </div>
+</section>
+
+<section id="poser">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/></svg>Tes questions à la fin</h2>
+  <div class="card">
+    <ul>
+      <li>Quels outils et logiciels utilisent les équipes aujourd'hui ? Lesquels sont développés en interne ?</li>
+      <li>Quel serait le premier chantier du poste : maintenance, nouveau projet, IA ?</li>
+      <li>Combien de personnes dans l'équipe technique, et à qui je rendrais compte ?</li>
+      <li>Quelle est la suite du processus, et dans quels délais ?</li>
+    </ul>
+  </div>
+  <p style="margin-top:20px"><a href="/basan-test/">Voir aussi la prépa du test DBA Basan</a></p>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Fiche de préparation personnelle, décembre 2026.</div>
+</footer>
+
+<script>
+document.querySelectorAll('table').forEach(function(t){
+  var heads=Array.prototype.map.call(t.rows[0].cells,function(c){return c.textContent.trim();});
+  Array.prototype.slice.call(t.rows,1).forEach(function(r){
+    Array.prototype.forEach.call(r.cells,function(c,i){ if(heads[i]) c.setAttribute('data-label',heads[i]); });
+  });
+});
+(function(){
+  var root=document.documentElement, btn=document.getElementById('themebtn');
+  try{var t=localStorage.getItem('basan-theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next=dark?'light':'dark'; root.setAttribute('data-theme',next);
+    try{localStorage.setItem('basan-theme',next);}catch(e){}
+  });
+})();
+
+var QUIZ=[
+ ["Un webhook arrive deux fois avec le même événement. Que doit garantir ton traitement ?",["Rien, c'est impossible","L'idempotence : le second appel ne crée rien en double","Un rejet systématique du second","Une réponse 500"],1,"On garde l'identifiant de l'événement et on ignore ce qui a déjà été traité."],
+ ["Comment vérifier qu'un webhook vient bien de l'expéditeur attendu ?",["Par l'adresse IP seulement","En vérifiant la signature HMAC avec le secret partagé","En regardant le User-Agent","C'est inutile en HTTPS"],1,"On recalcule le HMAC du corps brut avec le secret et on compare de façon sûre."],
+ ["Quel code HTTP pour une ressource créée avec succès ?",["200","201","204","302"],1,"201 Created, souvent avec l'URL de la nouvelle ressource."],
+ ["Quel code HTTP quand les données envoyées sont invalides (validation) ?",["401","404","422","500"],2,"422 (ou 400) : la requête est comprise mais les données ne passent pas la validation."],
+ ["Quelle clause filtre le résultat d'un GROUP BY ?",["WHERE","HAVING","ORDER BY","LIMIT"],1,"WHERE filtre les lignes avant le regroupement, HAVING filtre les groupes."],
+ ["Pour trouver les clients sans facture, on utilise…",["INNER JOIN","LEFT JOIN … WHERE f.id IS NULL","CROSS JOIN","UNION"],1,"Le LEFT JOIN garde tous les clients, ceux sans correspondance ont des colonnes NULL."],
+ ["Dans Symfony, l'équivalent d'Eloquent (Laravel) est…",["Twig","Doctrine","Composer","Messenger"],1,"Doctrine est l'ORM de Symfony, sur le modèle Data Mapper."],
+ ["Dans BigQuery, qu'est-ce qui fait principalement le coût d'une requête ?",["Le nombre de lignes renvoyées","Le volume de données lues","Le nombre d'utilisateurs","La durée d'exécution"],1,"On paie au volume scanné : colonnes utiles, partitionnement par date, clustering."],
+ ["Le problème N+1 avec un ORM, c'est…",["Une requête de trop dans une transaction","Une requête par élément d'une liste au lieu d'une seule jointure","Un index manquant","Une table sans clé primaire"],1,"On le corrige par le chargement anticipé (eager loading, JOIN)."],
+ ["Où ranger les secrets (clés API, mots de passe) d'une app conteneurisée ?",["Dans le Dockerfile","Dans le dépôt Git","Dans des variables d'environnement ou un gestionnaire de secrets","Dans le code front"],2,"Jamais dans l'image ni dans Git."],
+ ["L'IA extrait une facture avec un total incohérent (HT + TVA ≠ TTC). Bon réflexe ?",["Corriger automatiquement le TTC","Envoyer la facture en vérification humaine","Ignorer, l'IA a raison","Supprimer la facture"],1,"Les règles de contrôle détectent l'incohérence, un comptable tranche."],
+ ["Pour protéger une requête SQL contre l'injection, on utilise…",["Des requêtes préparées avec paramètres","La concaténation de chaînes","Un captcha","Le HTTPS"],0,"Les paramètres liés séparent le code SQL des données."]
+];
+(function(){
+  var box=document.getElementById('quizbox'), scoreEl=document.getElementById('score');
+  var answered=0, good=0;
+  function render(){
+    box.innerHTML=''; answered=0; good=0; update();
+    QUIZ.forEach(function(q,i){
+      var d=document.createElement('div'); d.className='q';
+      d.innerHTML='<div class="num">Question '+(i+1)+' / '+QUIZ.length+'</div><p class="ask"></p><div class="opts"></div><div class="explain"></div>';
+      d.querySelector('.ask').textContent=q[0];
+      d.querySelector('.explain').textContent=q[3];
+      var opts=d.querySelector('.opts');
+      q[1].forEach(function(o,j){
+        var b=document.createElement('button'); b.type='button'; b.textContent=o;
+        b.addEventListener('click',function(){
+          if(d.classList.contains('done')) return;
+          d.classList.add('done'); answered++;
+          if(j===q[2]){good++;}
+          else{b.classList.add('wrong');}
+          opts.children[q[2]].classList.add('right');
+          Array.prototype.forEach.call(opts.children,function(x){x.disabled=true;});
+          update();
+        });
+        opts.appendChild(b);
+      });
+      box.appendChild(d);
+    });
+  }
+  function update(){
+    scoreEl.textContent = answered===0 ? '0 / '+QUIZ.length+' répondues'
+      : good+' bonnes sur '+answered+' répondues'+(answered===QUIZ.length?' · terminé':'');
+  }
+  document.getElementById('reset').addEventListener('click',function(){render(); document.getElementById('quiz').scrollIntoView();});
+  render();
+})();
+</script>
+</body>
+</html>
