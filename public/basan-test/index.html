@@ -51,8 +51,8 @@ h3{font-size:1.05rem;margin:1.6em 0 .4em}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
 .callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0}
 .callout.info{border-color:var(--accent);background:var(--accent-soft)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:680px){.grid2{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:680px){.grid2{grid-template-columns:minmax(0,1fr)}}
 table{width:100%;border-collapse:collapse;font-size:.92rem}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
@@ -85,6 +85,30 @@ details summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px s
 footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px solid var(--line);margin-top:40px}
 .themebtn{float:right;font:inherit;font-size:.8rem;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:5px 10px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Mobile : tableaux en cartes, code replié, cibles tactiles plus grandes */
+@media (max-width:640px){
+  body{font-size:15.5px;overflow-wrap:anywhere}
+  code{word-break:break-word}
+  .grid2>*,main,section{min-width:0}
+  .tag{white-space:normal}
+  header.top .wrap{padding-top:24px;padding-bottom:20px}
+  section{padding-top:28px}
+  h2{font-size:1.25rem}
+  .card,.q{padding:16px}
+  pre{white-space:pre-wrap;word-break:break-word;font-size:.78em;padding:12px}
+  .tablewrap{overflow:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  table tr:first-child{display:none}
+  table tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
+  table td{border:0;padding:4px 0}
+  table td[data-label]::before{content:attr(data-label);display:block;font:600 .7rem/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  table td:first-child{font-size:1.02rem;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+  table td:first-child::before{display:none}
+  .opts button{padding:13px 14px;min-height:48px}
+  nav.toc a{padding:8px 14px}
+  .scorebar{bottom:8px;padding:10px 14px;font-size:.9rem}
+  details summary{padding:16px}
+}
 </style>
 </head>
 <body>
@@ -419,6 +443,12 @@ FROM msdb.dbo.backupset GROUP BY database_name, type;</pre>
 </footer>
 
 <script>
+document.querySelectorAll('table').forEach(function(t){
+  var heads=Array.prototype.map.call(t.rows[0].cells,function(c){return c.textContent.trim();});
+  Array.prototype.slice.call(t.rows,1).forEach(function(r){
+    Array.prototype.forEach.call(r.cells,function(c,i){ if(heads[i]) c.setAttribute('data-label',heads[i]); });
+  });
+});
 (function(){
   var root=document.documentElement, btn=document.getElementById('themebtn');
   try{var t=localStorage.getItem('basan-theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
