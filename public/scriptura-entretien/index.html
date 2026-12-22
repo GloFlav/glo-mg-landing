@@ -130,6 +130,10 @@ footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px so
     <a href="#rh">Questions RH</a>
     <a href="#tech">Questions tech</a>
     <a href="#cas">Mises en situation</a>
+    <a href="#rh2">Autres RH</a>
+    <a href="#tech2">Autres tech</a>
+    <a href="#code">Exercices code</a>
+    <a href="#cas2">Autres cas</a>
     <a href="#quiz">Quiz</a>
     <a href="#poser">Tes questions</a>
   </div>
@@ -241,12 +245,165 @@ WHERE ABS(montant_ht + montant_tva - montant_ttc) &gt; 0.01;</pre>
   <details><summary>« Le client veut un tableau de bord de ses dépenses mis à jour automatiquement. »</summary><div class="body"><p>Clarifier les indicateurs voulus et la fréquence. Préparer les données (vue SQL ou table agrégée, éventuellement BigQuery si les volumes sont gros), brancher un outil de visualisation (Looker Studio, Power BI) ou une page web simple, actualisation planifiée, accès sécurisé par client.</p></div></details>
 </section>
 
+<!-- RH SUPPLEMENTAIRES -->
+<section id="rh2">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Toutes les autres questions RH</h2>
+  <details><summary>« Présentez-vous. »</summary><div class="body"><p>C'est le pitch. Parcours en trois temps : formation (Master ENI), expérience (Yoligo, IA en production, reprise d'applications, intégrations), ce que tu apportes à Scriptura. Deux minutes maximum.</p></div></details>
+  <details><summary>« Pourquoi vous plutôt qu'un autre ? »</summary><div class="body"><p>Tu couvres presque toute la stack de l'offre, tu as déjà mis l'IA en production sur un cas proche du leur (extraction de factures), tu sais reprendre un code existant, et tu sais expliquer et former. Et tu es à côté.</p></div></details>
+  <details><summary>« Vos qualités ? »</summary><div class="body"><p>Rigueur (ton profil DISC est dominé par la conformité), autonomie, pédagogie. Chacune avec un exemple court : un contrôle qualité mis en place, un projet mené seul de bout en bout, une formation donnée.</p></div></details>
+  <details><summary>« Un projet dont vous êtes fier ? »</summary><div class="body"><p>Lexia Mail (classement des e-mails et extraction de factures avec Claude) ou la plateforme de gestion de parc de l'ONN, conçue de zéro. Structure : le besoin, ce que tu as fait, le résultat concret.</p></div></details>
+  <details><summary>« Racontez un échec. »</summary><div class="body"><p>Un vrai, sans dramatiser, et surtout ce que tu en as tiré. Par exemple : un test technique raté récemment, ou une livraison trop ambitieuse, et ce que tu fais maintenant (livrer par petites étapes, mieux estimer).</p></div></details>
+  <details><summary>« Un désaccord avec un collègue ou un supérieur ? »</summary><div class="body"><p>Écouter, revenir aux faits et au besoin du client, proposer de tester les deux options si possible, accepter la décision finale. Exemple d'une revue de code ou d'un choix technique.</p></div></details>
+  <details><summary>« Comment gérez-vous les délais serrés ? »</summary><div class="body"><p>Clarifier le minimum indispensable, découper, prévenir tôt si un risque apparaît, ne pas sacrifier la sécurité ni les sauvegardes. Proposer une version simple d'abord, puis améliorer.</p></div></details>
+  <details><summary>« Vous préférez travailler seul ou en équipe ? »</summary><div class="body"><p>Les deux : autonome sur une tâche, mais tu communiques, tu documentes et tu demandes un avis quand c'est utile. Tu as encadré une équipe, donc tu sais aussi ce qu'un collègue attend.</p></div></details>
+  <details><summary>« Horaires, décalage avec les clients étrangers ? »</summary><div class="body"><p>Pas de problème avec des horaires adaptés aux clients (France, autres pays). Demander les horaires habituels et la politique en cas d'urgence.</p></div></details>
+  <details><summary>« Votre niveau d'anglais ? »</summary><div class="body"><p>Intermédiaire : documentation technique et échanges écrits sans difficulté, oral correct et en progrès. Ne pas surévaluer.</p></div></details>
+  <details><summary>« Comment apprenez-vous une nouvelle technologie ? »</summary><div class="body"><p>Documentation officielle, un petit projet concret, l'IA comme aide pour comprendre (pas pour copier), et lire du code existant. Exemple : tes passages rapides entre PHP, Node et Python.</p></div></details>
+  <details><summary>« Votre prétention ? Elle est trop haute pour nous. »</summary><div class="body"><p>Annoncer la fourchette de ta lettre (3,0 à 3,8 M Ar brut). Si on te dit que c'est trop : demander leur fourchette, puis parler du package (avantages, évolution après la période d'essai, revue de salaire à six mois). Ne pas descendre sous ton plancher sur le coup : tu peux dire « je réfléchis et je vous réponds demain ».</p></div></details>
+  <details><summary>« Période d'essai, date de début ? »</summary><div class="body"><p>Disponible immédiatement. Période d'essai : normal, demander sa durée et les objectifs attendus pendant cette période.</p></div></details>
+  <details><summary>« Avez-vous d'autres processus en cours ? »</summary><div class="body"><p>Oui, quelques-uns, sans citer de noms. Scriptura t'intéresse particulièrement pour le métier et la proximité. Ça montre que tu es demandé sans fermer la porte.</p></div></details>
+  <details><summary>« Vous êtes surqualifié, vous allez partir ? »</summary><div class="body"><p>Tu cherches justement un poste stable où construire dans la durée, et le rôle est large : il y a de quoi grandir (outils internes, IA, automatisation). Le trajet nul compte aussi pour durer.</p></div></details>
+</section>
+
+<!-- TECH SUPPLEMENTAIRES -->
+<section id="tech2">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Autres questions techniques possibles</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Sujet</th><th>Réponse courte</th></tr>
+    <tr><td>Les 4 piliers de la POO</td><td>Encapsulation, héritage, polymorphisme, abstraction.</td></tr>
+    <tr><td>SOLID</td><td>Une responsabilité par classe, ouvert à l'extension et fermé à la modification, substitution de Liskov, interfaces spécifiques, dépendre d'abstractions (injection de dépendances).</td></tr>
+    <tr><td>Interface contre classe abstraite</td><td>Interface : un contrat sans état, une classe peut en implémenter plusieurs. Classe abstraite : base partielle avec du code, héritage unique (PHP, Java, C#).</td></tr>
+    <tr><td>Design patterns courants</td><td>Repository, Factory, Singleton (avec modération), Strategy, Observer (événements), Adapter (pour brancher une API externe).</td></tr>
+    <tr><td>MVC</td><td>Modèle (données et règles), Vue (affichage), Contrôleur (reçoit la requête, orchestre). Symfony, Laravel, ASP.NET MVC, Spring MVC.</td></tr>
+    <tr><td>Tests</td><td>Unitaires (une fonction isolée), d'intégration (avec la base ou une API), de bout en bout (parcours utilisateur). PHPUnit, Jest, Pytest. Tester d'abord ce qui est critique (calculs, montants).</td></tr>
+    <tr><td>CI/CD</td><td>À chaque push : tests et analyse automatiques, puis déploiement automatisé (GitHub Actions, GitLab CI). Environnement de recette avant la production, retour arrière possible.</td></tr>
+    <tr><td>Authentification</td><td>Sessions avec cookie (applications web classiques) ou jetons JWT (API). OAuth 2.0 pour se connecter via un tiers ou donner accès à une API. Mots de passe hachés avec bcrypt ou argon2.</td></tr>
+    <tr><td>CORS</td><td>Le navigateur bloque les appels vers un autre domaine sauf si le serveur l'autorise via les en-têtes <code>Access-Control-Allow-Origin</code>. Se règle côté serveur, jamais avec <code>*</code> si des cookies sont en jeu.</td></tr>
+    <tr><td>Cache</td><td>Redis ou Memcached pour éviter de recalculer : résultats de requêtes, sessions. Penser à l'invalidation. Cache HTTP et CDN pour les fichiers statiques.</td></tr>
+    <tr><td>Files d'attente</td><td>Traiter en arrière-plan ce qui est long (lecture de factures, envoi d'e-mails) : Symfony Messenger, Laravel Queues, BullMQ, RabbitMQ. Avec reprise sur erreur.</td></tr>
+    <tr><td>Performance d'une page lente</td><td>Mesurer d'abord (profiler, logs de requêtes), puis requêtes SQL et index, N+1, cache, pagination, compression, taille des images et du JavaScript.</td></tr>
+    <tr><td>SQL contre NoSQL</td><td>SQL : données structurées, relations, transactions (la comptabilité). NoSQL (MongoDB, Redis) : schéma souple, gros volumes, cache. Pour des montants, une base relationnelle.</td></tr>
+    <tr><td>Transactions dans le code</td><td>Une écriture comptable et ses lignes s'enregistrent ensemble ou pas du tout : <code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code>. Montants en <code>DECIMAL</code>, jamais en <code>FLOAT</code>.</td></tr>
+    <tr><td>Import de fichiers Excel ou CSV</td><td>Valider chaque ligne (formats, dates, montants), rapport d'erreurs lisible pour l'utilisateur, import par lots en transaction, détection des doublons. PhpSpreadsheet, pandas, SheetJS.</td></tr>
+    <tr><td>Lecture de factures</td><td>PDF natif : extraction du texte. Scan ou photo : OCR (Tesseract, services cloud) ou modèle multimodal. Puis extraction structurée par LLM et règles de contrôle.</td></tr>
+    <tr><td>LLM : limites</td><td>Hallucinations (d'où la validation et les sorties structurées), coût au nombre de tokens, latence, confidentialité. RAG : donner au modèle les bons documents au moment de la question au lieu de tout lui apprendre.</td></tr>
+    <tr><td>Agents IA et MCP</td><td>Un agent appelle des outils (API, base, fichiers) pour accomplir une tâche. MCP : protocole standard pour brancher des outils et des données à un assistant IA. Toujours avec des droits limités et une validation humaine sur les actions sensibles.</td></tr>
+    <tr><td>JavaScript</td><td><code>===</code> compare sans conversion de type, <code>let</code> et <code>const</code> plutôt que <code>var</code>, promesses et <code>async/await</code>, fermetures (closures), <code>map</code>, <code>filter</code>, <code>reduce</code>.</td></tr>
+    <tr><td>PHP moderne</td><td>PHP 8 : types stricts, attributs, enums, <code>match</code>, opérateur nullsafe <code>?-&gt;</code>, readonly. Composer et autoload PSR-4, normes PSR-12.</td></tr>
+    <tr><td>Python</td><td>FastAPI pour les API (validation avec Pydantic), pandas pour les données, environnements virtuels, scripts d'automatisation.</td></tr>
+    <tr><td>Linux et serveur</td><td>Nginx en reverse proxy, certificat HTTPS (Let's Encrypt), <code>systemctl</code>, logs, <code>cron</code>, sauvegardes de la base et des fichiers, pare-feu (ufw).</td></tr>
+    <tr><td>Supervision</td><td>Logs centralisés, alertes sur erreurs et sur disque, suivi de disponibilité (uptime), Sentry pour les erreurs applicatives.</td></tr>
+    <tr><td>RGPD</td><td>Données personnelles de clients européens : finalité, minimisation, accès limités, durée de conservation, sécurité, droit d'accès et de suppression. Prudence sur les données envoyées à des API externes.</td></tr>
+  </table></div>
+</section>
+
+<!-- EXERCICES DE CODE -->
+<section id="code">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>Exercices de code classiques</h2>
+  <p>Si on te donne un exercice : reformule, pose une question sur les cas limites, écris une version simple qui marche, puis améliore. Parle pendant que tu écris.</p>
+  <details><summary>Total des montants par client (regroupement en code)</summary><div class="body">
+<pre>// PHP
+$totaux = [];
+foreach ($factures as $f) {
+    $totaux[$f['client']] = ($totaux[$f['client']] ?? 0) + $f['montant'];
+}
+arsort($totaux);
+
+// JavaScript
+const totaux = factures.reduce((acc, f) =&gt; {
+  acc[f.client] = (acc[f.client] ?? 0) + f.montant;
+  return acc;
+}, {});
+
+# Python
+from collections import defaultdict
+totaux = defaultdict(float)
+for f in factures:
+    totaux[f["client"]] += f["montant"]</pre></div></details>
+  <details><summary>Détecter les doublons dans une liste</summary><div class="body">
+<pre>// JavaScript
+const vus = new Set(), doublons = new Set();
+for (const n of numeros) (vus.has(n) ? doublons : vus).add(n);
+
+# Python
+from collections import Counter
+doublons = [n for n, c in Counter(numeros).items() if c &gt; 1]</pre></div></details>
+  <details><summary>FizzBuzz</summary><div class="body">
+<pre>for ($i = 1; $i &lt;= 100; $i++) {
+    echo match (true) {
+        $i % 15 === 0 =&gt; 'FizzBuzz',
+        $i % 3 === 0  =&gt; 'Fizz',
+        $i % 5 === 0  =&gt; 'Buzz',
+        default       =&gt; $i,
+    }, PHP_EOL;
+}</pre></div></details>
+  <details><summary>Palindrome et inversion de chaîne</summary><div class="body">
+<pre>// JavaScript
+const propre = s.toLowerCase().replace(/[^a-z0-9]/g, '');
+const estPalindrome = propre === [...propre].reverse().join('');
+
+# Python
+propre = ''.join(c for c in s.lower() if c.isalnum())
+est_palindrome = propre == propre[::-1]</pre></div></details>
+  <details><summary>Calcul TVA et arrondi (piège des flottants)</summary><div class="body">
+<pre># Python : jamais de float pour de l'argent
+from decimal import Decimal, ROUND_HALF_UP
+ht = Decimal("1250.00")
+tva = (ht * Decimal("0.20")).quantize(Decimal("0.01"), ROUND_HALF_UP)
+ttc = ht + tva
+
+// PHP : travailler en centimes (entiers) ou avec bcmath
+$tva = bcmul('1250.00', '0.20', 2);</pre>
+  <p>Le piège : <code>0.1 + 0.2</code> ne vaut pas exactement <code>0.3</code> en flottant.</p></div></details>
+  <details><summary>Vérifier la signature d'un webhook</summary><div class="body">
+<pre>// PHP
+$attendu = hash_hmac('sha256', $corpsBrut, $secret);
+if (!hash_equals($attendu, $signatureRecue)) {
+    http_response_code(401); exit;
+}
+
+# Python
+import hmac, hashlib
+attendu = hmac.new(secret, corps_brut, hashlib.sha256).hexdigest()
+ok = hmac.compare_digest(attendu, signature_recue)</pre></div></details>
+  <details><summary>Lire un CSV et valider les lignes</summary><div class="body">
+<pre># Python
+import csv
+from datetime import datetime
+erreurs, valides = [], []
+with open("factures.csv", newline="", encoding="utf-8") as f:
+    for i, ligne in enumerate(csv.DictReader(f, delimiter=";"), start=2):
+        try:
+            datetime.strptime(ligne["date"], "%d/%m/%Y")
+            montant = float(ligne["montant"].replace(",", "."))
+            valides.append({**ligne, "montant": montant})
+        except (ValueError, KeyError) as e:
+            erreurs.append(f"Ligne {i} : {e}")</pre></div></details>
+  <details><summary>Lire du code avec un bug (exemple type)</summary><div class="body">
+<pre>// Que pose ce code ?
+$sql = "SELECT * FROM clients WHERE email = '" . $_GET['email'] . "'";</pre>
+  <p>Injection SQL. Correction : requête préparée, <code>$pdo-&gt;prepare('SELECT * FROM clients WHERE email = ?')</code> puis <code>execute([$email])</code>. Et ne sélectionner que les colonnes utiles.</p></div></details>
+</section>
+
+<!-- CAS SUPPLEMENTAIRES -->
+<section id="cas2">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Autres mises en situation</h2>
+  <details><summary>« Un comptable vous demande un outil, mais sa demande est floue. »</summary><div class="body"><p>Aller le voir travailler, lui faire montrer la tâche du début à la fin, chiffrer le temps passé, reformuler par écrit ce que l'outil fera et ne fera pas, livrer une première version courte et la faire tester.</p></div></details>
+  <details><summary>« Nos équipes utilisent des fichiers Excel avec des macros partout. »</summary><div class="body"><p>Inventorier les fichiers critiques, comprendre les règles cachées dans les macros, ne pas tout casser d'un coup : centraliser les données dans une base, garder Excel en sortie si les gens y tiennent, automatiser les traitements répétitifs, former.</p></div></details>
+  <details><summary>« Vous découvrez une faille de sécurité dans une appli en production. »</summary><div class="body"><p>Prévenir tout de suite le responsable, évaluer si elle a été exploitée (logs), corriger ou mettre une protection temporaire, déployer, vérifier, puis documenter et chercher les failles du même type ailleurs.</p></div></details>
+  <details><summary>« Une donnée client a été supprimée par erreur. »</summary><div class="body"><p>Arrêter ce qui pourrait aggraver, restaurer depuis la sauvegarde sur un environnement séparé, réinjecter uniquement ce qui manque, vérifier avec l'utilisateur. Ensuite : sauvegardes testées, suppression logique, confirmations dans l'interface.</p></div></details>
+  <details><summary>« Il faut migrer une vieille appli PHP 5 vers PHP 8. »</summary><div class="body"><p>Faire tourner l'existant dans Docker, écrire quelques tests sur les parcours critiques, outils d'analyse (PHPStan, Rector) pour repérer et corriger automatiquement, migrer par étapes (7.4 puis 8.x), recette complète, déploiement avec retour arrière.</p></div></details>
+  <details><summary>« On veut un nouvel outil interne, quelle techno choisiriez-vous ? »</summary><div class="body"><p>Celle que l'équipe sait maintenir. Partir de l'existant (si tout est en PHP/Symfony, rester en Symfony), base PostgreSQL ou MySQL, et Python seulement pour la partie IA ou données. Le bon choix est celui qui sera encore maintenu dans trois ans.</p></div></details>
+  <details><summary>« Le client demande une fonctionnalité pour demain, c'est impossible. »</summary><div class="body"><p>Ne pas dire non sec : proposer ce qui est faisable pour demain (version minimale ou contournement manuel), et une date réaliste pour la version complète. Prévenir son responsable.</p></div></details>
+  <details><summary>« L'API d'IA est en panne ou coûte trop cher. »</summary><div class="body"><p>Prévoir un mode dégradé : file d'attente qui reprend plus tard, traitement manuel en secours. Pour le coût : modèle plus petit pour les cas simples, cache des résultats, n'envoyer que le texte utile, suivi mensuel de la consommation.</p></div></details>
+</section>
+
 <section id="quiz">
   <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Quiz express</h2>
-  <p>12 questions. Clique une réponse : la correction s'affiche tout de suite.</p>
+  <p>25 questions. Clique une réponse : la correction s'affiche tout de suite.</p>
   <div id="quizbox"></div>
   <div class="scorebar" role="status" aria-live="polite">
-    <span id="score">0 / 12 répondues</span>
+    <span id="score">0 / 25 répondues</span>
     <button type="button" id="reset">Recommencer</button>
   </div>
 </section>
@@ -300,7 +457,20 @@ var QUIZ=[
  ["Le problème N+1 avec un ORM, c'est…",["Une requête de trop dans une transaction","Une requête par élément d'une liste au lieu d'une seule jointure","Un index manquant","Une table sans clé primaire"],1,"On le corrige par le chargement anticipé (eager loading, JOIN)."],
  ["Où ranger les secrets (clés API, mots de passe) d'une app conteneurisée ?",["Dans le Dockerfile","Dans le dépôt Git","Dans des variables d'environnement ou un gestionnaire de secrets","Dans le code front"],2,"Jamais dans l'image ni dans Git."],
  ["L'IA extrait une facture avec un total incohérent (HT + TVA ≠ TTC). Bon réflexe ?",["Corriger automatiquement le TTC","Envoyer la facture en vérification humaine","Ignorer, l'IA a raison","Supprimer la facture"],1,"Les règles de contrôle détectent l'incohérence, un comptable tranche."],
- ["Pour protéger une requête SQL contre l'injection, on utilise…",["Des requêtes préparées avec paramètres","La concaténation de chaînes","Un captcha","Le HTTPS"],0,"Les paramètres liés séparent le code SQL des données."]
+ ["Pour protéger une requête SQL contre l'injection, on utilise…",["Des requêtes préparées avec paramètres","La concaténation de chaînes","Un captcha","Le HTTPS"],0,"Les paramètres liés séparent le code SQL des données."],
+["Pour stocker un montant comptable en base, on choisit…",["FLOAT","DECIMAL","VARCHAR","DOUBLE"],1,"DECIMAL est exact. Les flottants produisent des erreurs d'arrondi."],
+ ["Quel principe SOLID dit « une seule raison de changer par classe » ?",["Ouvert/fermé","Responsabilité unique","Substitution de Liskov","Inversion des dépendances"],1,"Single Responsibility : une classe, une responsabilité."],
+ ["Une classe PHP peut implémenter…",["Une seule interface","Plusieurs interfaces","Aucune interface si elle hérite","Deux interfaces maximum"],1,"Héritage simple de classe, mais implémentation de plusieurs interfaces."],
+ ["En JavaScript, 0 == '' vaut…",["false","true","undefined","une erreur"],1,"== convertit les types. D'où l'usage de === qui compare sans conversion."],
+ ["Une erreur CORS se corrige…",["Côté navigateur de l'utilisateur","Côté serveur, avec les en-têtes Access-Control-Allow-Origin","En passant en HTTP","En désactivant JavaScript"],1,"C'est le serveur qui autorise les origines."],
+ ["Pour un traitement long (lecture de 500 factures), on…",["Le fait dans la requête HTTP","Le met dans une file d'attente traitée en arrière-plan","Augmente le timeout à 1 heure","Le fait dans le navigateur"],1,"La requête répond vite, un worker traite et on notifie à la fin."],
+ ["Que signifie RAG ?",["Un format d'image","Fournir au modèle les documents pertinents au moment de la question","Un framework PHP","Une méthode de hachage"],1,"Retrieval-Augmented Generation : recherche des bons documents puis génération."],
+ ["Comment limiter les hallucinations sur l'extraction de factures ?",["Augmenter la température","Sortie structurée, règles de contrôle et validation humaine des cas douteux","Supprimer les contrôles","Demander au modèle d'être sûr"],1,"On ne fait pas confiance aveuglément : on valide."],
+ ["Avec Git, comment annuler un commit déjà poussé et partagé ?",["git reset --hard puis push --force","git revert","Supprimer le dépôt","git stash"],1,"revert crée un commit inverse sans réécrire l'historique partagé."],
+ ["Quel outil met à jour automatiquement du code PHP ancien vers PHP 8 ?",["Rector","Webpack","Composer","Xdebug"],0,"Rector applique des règles de migration, PHPStan détecte les erreurs."],
+ ["En Docker, où persister les données d'une base ?",["Dans l'image","Dans un volume","Dans le conteneur uniquement","Dans le Dockerfile"],1,"Le conteneur est jetable, le volume garde les données."],
+ ["Un mot de passe utilisateur se stocke…",["En clair","Chiffré en AES","Haché avec bcrypt ou argon2","En base64"],2,"Hachage lent avec sel, jamais réversible."],
+ ["En PHP, quelle fonction compare deux signatures sans fuite de temps ?",["==","strcmp","hash_equals","in_array"],2,"hash_equals compare en temps constant."]
 ];
 (function(){
   var box=document.getElementById('quizbox'), scoreEl=document.getElementById('score');

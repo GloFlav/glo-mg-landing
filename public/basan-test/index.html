@@ -133,6 +133,10 @@ footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px so
     <a href="#outils">Outils</a>
     <a href="#sql">SQL pratique</a>
     <a href="#cas">Mises en situation</a>
+    <a href="#theorie">Cours</a>
+    <a href="#systeme">Système</a>
+    <a href="#cas2">Autres incidents</a>
+    <a href="#rhdba">Entretien</a>
     <a href="#quiz">Quiz</a>
     <a href="#pitch">Écarts</a>
     <a href="#ressources">Ressources</a>
@@ -404,12 +408,100 @@ FROM msdb.dbo.backupset GROUP BY database_name, type;</pre>
 </section>
 
 <!-- QUIZ -->
+<!-- THEORIE -->
+<section id="theorie">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/></svg>Questions de cours (oral ou QCM)</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Question</th><th>Réponse attendue</th></tr>
+    <tr><td>ACID</td><td><strong>Atomicité</strong> (tout ou rien), <strong>Cohérence</strong> (contraintes respectées), <strong>Isolation</strong> (transactions qui ne se voient pas à moitié), <strong>Durabilité</strong> (une fois validé, survit à un crash grâce au journal).</td></tr>
+    <tr><td>Niveaux d'isolation</td><td>READ UNCOMMITTED (lectures sales), READ COMMITTED (défaut SQL Server), REPEATABLE READ, SERIALIZABLE, SNAPSHOT. Plus le niveau est strict, plus il y a de verrous. RCSI : READ COMMITTED avec versions de lignes, les lectures ne bloquent plus les écritures.</td></tr>
+    <tr><td>Blocage contre deadlock</td><td>Blocage : une session attend un verrou tenu par une autre, ça finit par passer. Deadlock : deux sessions s'attendent mutuellement, SQL Server tue l'une d'elles (la « victime », erreur 1205).</td></tr>
+    <tr><td>Normalisation</td><td>1FN : valeurs atomiques. 2FN : chaque colonne dépend de toute la clé. 3FN : pas de dépendance entre colonnes non clés. On dénormalise parfois volontairement pour le reporting.</td></tr>
+    <tr><td>Clés</td><td>Clé primaire : unique, non nulle, une par table. Clé étrangère : référence une clé d'une autre table, garantit l'intégrité référentielle. Contrainte UNIQUE, CHECK, DEFAULT.</td></tr>
+    <tr><td>Vue, procédure, fonction, trigger</td><td>Vue : requête enregistrée. Procédure stockée : traitement avec paramètres, peut modifier des données. Fonction : renvoie une valeur ou une table, utilisable dans un SELECT. Trigger : code déclenché par INSERT, UPDATE ou DELETE.</td></tr>
+    <tr><td>DELETE, TRUNCATE, DROP</td><td>DELETE : ligne par ligne, journalisé, avec WHERE, déclenche les triggers. TRUNCATE : vide la table en désallouant les pages, remet l'identité à zéro, impossible si clé étrangère. DROP : supprime la table.</td></tr>
+    <tr><td>Fichiers d'une base SQL Server</td><td><code>.mdf</code> (données principal), <code>.ndf</code> (données secondaires), <code>.ldf</code> (journal). Groupes de fichiers (filegroups) pour répartir sur plusieurs disques.</td></tr>
+    <tr><td>Bases système</td><td><strong>master</strong> (configuration, logins), <strong>model</strong> (modèle des nouvelles bases), <strong>msdb</strong> (jobs Agent, historique des sauvegardes), <strong>tempdb</strong> (temporaire, recréée à chaque démarrage). À sauvegarder aussi, sauf tempdb.</td></tr>
+    <tr><td>Éditions SQL Server</td><td>Express (gratuite, 10 Go par base), Developer (gratuite, hors production), Standard, Enterprise (haute dispo complète, opérations d'index en ligne, partitionnement avancé). Licence par cœur.</td></tr>
+    <tr><td>Partitionnement</td><td>Découper une grosse table (par date par exemple) sur plusieurs partitions : maintenance et archivage plus faciles, requêtes plus rapides si elles filtrent sur la clé de partition.</td></tr>
+    <tr><td>Compression et columnstore</td><td>Compression ligne ou page : moins de disque et d'E/S, un peu plus de CPU. Index columnstore : stockage en colonnes, idéal pour l'analytique sur de gros volumes.</td></tr>
+    <tr><td>Serveur lié (linked server)</td><td>Permet d'interroger une autre instance ou un autre SGBD depuis SQL Server. Attention aux performances et aux droits.</td></tr>
+    <tr><td>Database Mail et alertes</td><td>Envoi d'e-mails par SQL Server : notifications d'échec de job, alertes sur erreurs de gravité 17 à 25 et sur l'erreur 823/824 (E/S, corruption).</td></tr>
+    <tr><td>Migration de version</td><td>Inventaire, Data Migration Assistant pour les incompatibilités, test sur une copie, sauvegarde et restauration (ou détacher/attacher) vers la nouvelle instance, montée du niveau de compatibilité, mise à jour des statistiques, recréer logins et jobs, plan de retour arrière.</td></tr>
+    <tr><td>OLTP contre OLAP</td><td>OLTP : beaucoup de petites transactions (Sage X3). OLAP : analyses sur de gros volumes (entrepôt, cubes SSAS). On évite de faire tourner les gros rapports sur la base de production : secondaire lisible ou entrepôt.</td></tr>
+  </table></div>
+</section>
+
+<!-- SYSTEME -->
+<section id="systeme">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 22h8M12 18v4"/></svg>Windows Server, Linux, PowerShell</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3 style="margin-top:0">Windows Server pour SQL Server</h3>
+      <ul>
+        <li><strong>SQL Server Configuration Manager</strong> : services, protocoles (TCP/IP), ports. Port par défaut <code>1433</code>, SQL Browser en <code>1434</code> UDP pour les instances nommées.</li>
+        <li>Comptes de service dédiés (gMSA idéalement), pas de compte administrateur du domaine.</li>
+        <li>Droits Windows utiles au compte de service : <em>Perform volume maintenance tasks</em> (Instant File Initialization), <em>Lock pages in memory</em>.</li>
+        <li>Disques séparés : données, journaux, tempdb, sauvegardes. Formatage NTFS en unités d'allocation de 64 Ko.</li>
+        <li>Plan d'alimentation « Hautes performances », antivirus avec exclusions sur les fichiers <code>.mdf</code>, <code>.ldf</code>, <code>.bak</code>.</li>
+        <li>Diagnostic : Observateur d'événements, journal d'erreurs SQL Server, Moniteur de performances (PerfMon).</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Linux (ton terrain)</h3>
+<pre>df -h                 # espace disque
+du -sh /var/lib/postgresql/*
+free -h ; top ; htop   # mémoire, CPU
+iostat -x 2            # disques
+systemctl status postgresql
+journalctl -u mysql -n 100
+crontab -e             # planifier une sauvegarde
+ss -tlnp               # ports en écoute</pre>
+      <h3>PowerShell (dbatools)</h3>
+<pre>Get-Service *SQL*
+Backup-DbaDatabase -SqlInstance SRV01 -Database SageX3
+Test-DbaLastBackup -SqlInstance SRV01
+Copy-DbaLogin -Source SRV01 -Destination SRV02</pre>
+    </div>
+  </div>
+</section>
+
+<!-- MISES EN SITUATION SUPPLEMENTAIRES -->
+<section id="cas2">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>Autres incidents possibles</h2>
+  <details><summary>La base est en état « SUSPECT » ou « RECOVERY PENDING ».</summary><div class="body"><p>Lire le journal d'erreurs SQL Server et l'Observateur d'événements : disque plein, fichier manquant, droits, corruption. Si c'est un problème d'espace ou de chemin, le corriger puis remettre la base en ligne. Si c'est une corruption : restauration depuis la dernière sauvegarde saine. Le mode EMERGENCY avec réparation n'est qu'un dernier recours, avec l'accord du responsable.</p></div></details>
+  <details><summary>Le CPU du serveur SQL est à 100 %.</summary><div class="body"><p>Identifier les requêtes en cours qui consomment (<code>sys.dm_exec_requests</code>, <code>sys.dm_exec_query_stats</code>). Souvent : un plan qui a changé, un index manquant, des statistiques périmées, trop de parallélisme. Solution immédiate : traiter la requête coupable (ou forcer l'ancien plan dans Query Store). Solution durable : index, statistiques, réglage MAXDOP et cost threshold.</p></div></details>
+  <details><summary>tempdb a rempli son disque.</summary><div class="body"><p>Trouver la session qui consomme tempdb (<code>sys.dm_db_session_space_usage</code>) : gros tri, table temporaire, version store d'une transaction longue. Arrêter ou laisser finir selon l'enjeu. Ensuite, dimensionner tempdb correctement, sur un disque dédié, plusieurs fichiers de même taille. tempdb se recrée à la taille configurée au redémarrage.</p></div></details>
+  <details><summary>Le job de sauvegarde de cette nuit a échoué.</summary><div class="body"><p>Historique du job dans SQL Server Agent pour lire l'erreur : disque de sauvegarde plein, partage réseau inaccessible, droits du compte de service. Corriger, relancer la sauvegarde tout de suite, vérifier avec <code>RESTORE VERIFYONLY</code>. Mettre une alerte e-mail sur échec et une supervision de l'âge de la dernière sauvegarde.</p></div></details>
+  <details><summary>« Login failed for user » au démarrage de l'application.</summary><div class="body"><p>Lire l'état (State) dans le journal d'erreurs : mot de passe incorrect, login désactivé ou expiré, base par défaut inaccessible, mode d'authentification SQL désactivé, utilisateur orphelin après restauration. Corriger la cause précise plutôt que donner plus de droits.</p></div></details>
+  <details><summary>Un secondaire Always On n'est plus synchronisé.</summary><div class="body"><p>Tableau de bord du groupe de disponibilité : état de synchronisation, files d'envoi et de rétablissement. Causes : réseau, disque plein sur le secondaire, journal cassé. Reprendre la synchronisation, et si l'écart est trop grand, réinitialiser le secondaire depuis une sauvegarde. Pendant ce temps, le journal du primaire grossit : surveiller l'espace.</p></div></details>
+  <details><summary>Un utilisateur demande un accès en écriture à la base de production.</summary><div class="body"><p>Demande formelle validée par son responsable, droits minimaux sur le périmètre utile (un schéma, quelques tables, ou une procédure plutôt qu'un accès direct), via un groupe Active Directory, avec date de fin si c'est temporaire. Tracer la demande.</p></div></details>
+  <details><summary>Il faut migrer SQL Server 2012 vers 2022.</summary><div class="body"><p>Inventaire des bases, jobs, logins, serveurs liés. Vérifier la compatibilité avec l'éditeur (Sage). Data Migration Assistant pour les fonctions obsolètes. Répétition complète sur un serveur de test avec chronométrage. Le jour J : arrêt des applications, dernière sauvegarde, restauration sur le nouveau serveur, logins et jobs, montée du niveau de compatibilité, statistiques, tests métier. Garder l'ancien serveur intact comme retour arrière.</p></div></details>
+  <details><summary>Attaque par rançongiciel sur le réseau.</summary><div class="body"><p>Isoler les serveurs touchés, ne pas payer, prévenir le responsable et la sécurité. Vérifier les sauvegardes hors ligne ou immuables (d'où la règle 3-2-1). Reconstruire sur des serveurs sains, restaurer, changer les mots de passe et comptes de service. Ensuite : sauvegardes immuables, comptes séparés, correctifs à jour.</p></div></details>
+  <details><summary>La base Sage X3 grossit trop vite.</summary><div class="body"><p>Mesurer la croissance par table, voir avec l'équipe applicative les purges et l'archivage prévus par l'éditeur (journaux, traces, historiques). Compression de page sur les grosses tables si l'édition le permet, partitionnement des historiques, anticiper le disque. Ne jamais supprimer des données métier sans validation.</p></div></details>
+  <details><summary>La réplication MySQL est cassée.</summary><div class="body"><p><code>SHOW REPLICA STATUS</code> : lire <code>Last_SQL_Error</code> et le retard. Erreur ponctuelle (doublon de clé) : comprendre avant de sauter la transaction. Si les données divergent, reconstruire le réplica à partir d'une sauvegarde cohérente du primaire, avec GTID pour repartir au bon endroit.</p></div></details>
+  <details><summary>Le primaire MongoDB tombe.</summary><div class="body"><p>Dans un replica set, les secondaires élisent automatiquement un nouveau primaire (il faut une majorité de membres). L'application reconnecte via la chaîne de connexion du replica set. Ensuite : réparer l'ancien primaire, il revient comme secondaire et se resynchronise.</p></div></details>
+  <details><summary>Deux incidents en même temps et le directeur veut un rapport.</summary><div class="body"><p>Prioriser selon l'impact métier : ce qui bloque le plus de monde ou la production d'abord. Prévenir rapidement les utilisateurs et le responsable avec un point de situation court. Résoudre, puis rédiger le rapport : chronologie, cause, impact, correctif, mesures pour éviter que ça se reproduise.</p></div></details>
+</section>
+
+<!-- RH DBA -->
+<section id="rhdba">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Questions d'entretien (après le test)</h2>
+  <details><summary>« Pourquoi un poste de DBA, avec votre parcours de développeur IA ? »</summary><div class="body"><p>Ton Master est en Software Engineering & Databases, et les bases de données sont au cœur de tout ce que tu as construit : modélisation, optimisation, sauvegardes, réplication. Un poste où la fiabilité des données est le métier lui-même t'intéresse, dans un groupe avec des enjeux réels (ERP, plusieurs sociétés).</p></div></details>
+  <details><summary>« Êtes-vous prêt aux astreintes et aux interventions hors horaires ? »</summary><div class="body"><p>Oui : les maintenances et migrations se font hors heures de production, et un incident ne choisit pas son heure. Demander comment l'astreinte est organisée et compensée.</p></div></details>
+  <details><summary>« Comment gérez-vous la pression d'une production arrêtée ? »</summary><div class="body"><p>Méthode avant tout : comprendre avant d'agir, ne rien faire d'irréversible sans sauvegarde, communiquer régulièrement, documenter après. Exemple réel tiré de ton expérience en production (un déploiement ou un incident résolu).</p></div></details>
+  <details><summary>« Quels indicateurs mettriez-vous dans votre reporting ? »</summary><div class="body"><p>Disponibilité des bases, âge et succès des sauvegardes, tests de restauration réalisés, croissance des bases et projection de l'espace disque, requêtes les plus lentes, incidents et délai de résolution, état de la haute disponibilité, correctifs appliqués.</p></div></details>
+  <details><summary>« Que feriez-vous lors de vos 30 premiers jours ? »</summary><div class="body"><p>Inventaire complet (instances, versions, bases, tailles, sauvegardes, jobs, accès), vérifier que chaque base critique a une sauvegarde restaurable, contrôle de santé (sp_Blitz), repérer les risques prioritaires, documenter, puis proposer un plan d'amélioration au manager.</p></div></details>
+  <details><summary>« Comment assurez-vous le support aux utilisateurs ? »</summary><div class="body"><p>Écoute, reformulation du besoin, explication simple, suivi par ticket. Ton expérience d'enseignant et de formateur est ton atout ici : tu sais expliquer sans jargon et former les équipes.</p></div></details>
+  <details><summary>« Comment vous tenez-vous à jour ? »</summary><div class="body"><p>Documentation Microsoft et PostgreSQL, blogs de référence (Brent Ozar, Paul Randal), veille sécurité (bulletins Microsoft, CVE), et tests sur un environnement personnel. Tes certifications Cisco et Orange en cybersécurité.</p></div></details>
+</section>
+
 <section id="quiz">
   <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Quiz d'entraînement</h2>
-  <p>20 questions. Clique une réponse : la correction s'affiche tout de suite.</p>
+  <p>35 questions. Clique une réponse : la correction s'affiche tout de suite.</p>
   <div id="quizbox"></div>
   <div class="scorebar" role="status" aria-live="polite">
-    <span id="score">0 / 20 répondues</span>
+    <span id="score">0 / 35 répondues</span>
     <button type="button" id="reset">Recommencer</button>
   </div>
 </section>
@@ -481,7 +573,22 @@ var QUIZ=[
  ["En PostgreSQL, quel mécanisme permet la restauration à un instant précis ?",["pg_dump quotidien","Archivage des WAL avec une sauvegarde physique","VACUUM FULL","pg_stat_statements"],1,"pg_basebackup plus les WAL archivés, puis recovery_target_time."],
  ["En PostgreSQL, à quoi sert VACUUM ?",["Supprimer des tables","Récupérer l'espace des lignes mortes et éviter le bouclage des identifiants de transaction","Compresser les sauvegardes","Créer des index"],1,"Le MVCC laisse des versions mortes. Autovacuum les nettoie et met à jour les statistiques avec ANALYZE."],
  ["Quelle clause filtre le résultat d'un GROUP BY ?",["WHERE","HAVING","ORDER BY","LIMIT"],1,"WHERE filtre les lignes avant le regroupement, HAVING filtre les groupes."],
- ["Veeam sauvegarde la VM du serveur SQL et les jobs SQL sauvegardent aussi le journal. Risque ?",["Aucun","Deux outils qui tronquent le journal cassent la chaîne de restauration","Les sauvegardes sont chiffrées deux fois","SQL Server s'arrête"],1,"Un seul outil doit gérer la troncature du journal, sinon il manque des maillons pour un point-in-time."]
+ ["Veeam sauvegarde la VM du serveur SQL et les jobs SQL sauvegardent aussi le journal. Risque ?",["Aucun","Deux outils qui tronquent le journal cassent la chaîne de restauration","Les sauvegardes sont chiffrées deux fois","SQL Server s'arrête"],1,"Un seul outil doit gérer la troncature du journal, sinon il manque des maillons pour un point-in-time."],
+["Quelle base système contient l'historique des sauvegardes et les jobs Agent ?",["master","model","msdb","tempdb"],2,"msdb stocke les jobs, les alertes et l'historique des sauvegardes (backupset)."],
+ ["Quelle base système est recréée à chaque démarrage ?",["master","tempdb","msdb","model"],1,"tempdb repart vide à chaque redémarrage de l'instance."],
+ ["Extension du fichier journal de transactions ?",[".mdf",".ndf",".ldf",".bak"],2,".mdf données principal, .ndf données secondaires, .ldf journal."],
+ ["Niveau d'isolation par défaut de SQL Server ?",["READ UNCOMMITTED","READ COMMITTED","REPEATABLE READ","SERIALIZABLE"],1,"READ COMMITTED, éventuellement en version snapshot (RCSI) si activé."],
+ ["Que fait SQL Server face à un deadlock ?",["Il attend indéfiniment","Il redémarre","Il choisit une victime et annule sa transaction (erreur 1205)","Il passe la base en SIMPLE"],2,"Le moniteur de verrous détecte le cycle et annule la transaction la moins coûteuse."],
+ ["Port TCP par défaut d'une instance SQL Server ?",["3306","5432","1433","27017"],2,"1433 pour SQL Server, 3306 MySQL, 5432 PostgreSQL, 27017 MongoDB."],
+ ["Quel « A » de ACID garantit le tout ou rien ?",["Atomicité","Accessibilité","Authentification","Archivage"],0,"Atomicité : une transaction est entièrement validée ou entièrement annulée."],
+ ["TRUNCATE TABLE est impossible quand…",["La table a un index","La table est référencée par une clé étrangère","La table a plus d'un million de lignes","La base est en FULL"],1,"Il faut supprimer la contrainte ou utiliser DELETE."],
+ ["Quel droit Windows active l'Instant File Initialization ?",["Log on as a service","Perform volume maintenance tasks","Lock pages in memory","Act as part of the OS"],1,"Les fichiers de données grossissent sans être remplis de zéros, beaucoup plus vite."],
+ ["Outil Microsoft pour détecter les incompatibilités avant une migration de version ?",["SSMS Activity Monitor","Data Migration Assistant","Profiler","Database Tuning Advisor"],1,"DMA signale les fonctions obsolètes et les changements de comportement."],
+ ["En MongoDB, que se passe-t-il si le primaire d'un replica set tombe ?",["La base s'arrête","Un secondaire est élu primaire automatiquement","Il faut restaurer une sauvegarde","Les écritures passent sur tous les nœuds"],1,"Élection automatique, à condition d'avoir une majorité de membres disponibles."],
+ ["En MySQL, quel fichier permet la restauration à un instant précis ?",["my.cnf","Le binlog","Le slow query log","ibdata1"],1,"On restaure la sauvegarde puis on rejoue le binlog avec mysqlbinlog jusqu'à l'instant voulu."],
+ ["Un index columnstore est surtout adapté à…",["Des petites transactions OLTP","L'analytique sur de gros volumes","Les tables de moins de 100 lignes","Les clés primaires"],1,"Stockage en colonnes très compressé, idéal pour les agrégations."],
+ ["Quelle commande PostgreSQL montre le plan réel et les temps d'exécution ?",["SHOW PLAN","EXPLAIN ANALYZE","DESCRIBE","VACUUM VERBOSE"],1,"EXPLAIN seul montre le plan estimé, ANALYZE exécute la requête et donne les temps réels."],
+ ["Face à un rançongiciel, quelle sauvegarde vous sauve ?",["Celle sur le même serveur","Une sauvegarde hors ligne ou immuable","Un snapshot sur le même disque","Aucune"],1,"D'où la règle 3-2-1 : au moins une copie hors site et hors d'atteinte."]
 ];
 (function(){
   var box=document.getElementById('quizbox'), scoreEl=document.getElementById('score');
