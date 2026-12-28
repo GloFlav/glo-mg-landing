@@ -9,7 +9,8 @@ export const dynamic = "force-static";
 
 const APP_DIR = path.join(process.cwd(), "app");
 const DYNAMIC_SOURCES: Record<string, readonly string[]> = { "[slug]": interiorSlugs };
-const EXCLUDE = new Set<string>(["/pensily-animation"]);
+const EXCLUDE = new Set<string>(["/pensily-animation", "/aia", "/gasymind", "/guil", "/maoutou"]);
+const NOINDEX_CANONICAL = new Set<string>(["/cgu/", "/cgv/"]);
 
 function scan(dir: string, segments: string[]): string[] {
   let entries: fs.Dirent[];
@@ -61,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const byCanonical = new Map<string, Set<Language>>();
   for (const url of kept) {
     const { locale, canonical } = parseLocale(url);
+    if (NOINDEX_CANONICAL.has(canonical)) continue;
     if (!byCanonical.has(canonical)) byCanonical.set(canonical, new Set());
     byCanonical.get(canonical)!.add(locale);
   }
