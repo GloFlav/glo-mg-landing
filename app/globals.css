@@ -28,7 +28,7 @@ body {
   background: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -1163,4 +1163,321 @@ html {
 
 .brand-directory-link:hover {
   color: var(--color-deep);
+}
+
+/* ---------- Services flow (Nova-inspired pinned scroll story) ---------- */
+
+.services-flow {
+  position: relative;
+  height: 700vh;
+  background: var(--color-deep);
+  color: #ffffff;
+}
+
+.services-flow-pin {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-ice);
+}
+
+.services-flow-eyebrow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22vh;
+  z-index: 5;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+.services-flow-eyebrow > span:first-child {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.services-flow-tagline {
+  font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: #ffffff;
+  max-width: 48ch;
+  padding: 0 1rem;
+  line-height: 1.35;
+}
+
+.services-flow-sea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.services-flow-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: linear-gradient(180deg, var(--color-deep) 0%, var(--color-navy) 45%, var(--color-field) 100%);
+  clip-path: inset(100% 0 0 0);
+}
+
+.services-flow-stage {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translate(-50%, -50%);
+  --ring-size: min(42rem, 62vh);
+  width: var(--ring-size);
+  height: var(--ring-size);
+  color: #ffffff;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.services-flow-stage.is-live {
+  pointer-events: auto;
+}
+
+.services-flow-stage .ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.services-flow-stage .ring-svg .arc {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.services-flow-stage .ring-svg .dot {
+  fill: #ffffff;
+  fill-opacity: 0;
+}
+
+.services-flow-stage .ring-svg .hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 36;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.services-flow-stage[data-k] .arc { opacity: 0.22; }
+.services-flow-stage[data-k] .dot { fill-opacity: 0.18; }
+
+.services-flow-stage .lab {
+  position: absolute;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: clamp(0.68rem, 1vw, 0.82rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffffff;
+  white-space: nowrap;
+  opacity: 1;
+  overflow: hidden;
+  transition: opacity 0.35s ease;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.services-flow-stage .lab small {
+  display: inline-block;
+  opacity: 0.55;
+  margin-right: 0.5em;
+  font-weight: 400;
+  font-size: inherit;
+}
+
+.services-flow-stage .lab-in {
+  display: inline-block;
+  transform: translateY(115%);
+}
+
+.services-flow-stage[data-k] .lab { opacity: 0.38; }
+.services-flow-stage[data-k="l0"] .lab-l0,
+.services-flow-stage[data-k="l1"] .lab-l1,
+.services-flow-stage[data-k="l2"] .lab-l2,
+.services-flow-stage[data-k="l3"] .lab-l3,
+.services-flow-stage[data-k="l4"] .lab-l4 { opacity: 1; }
+
+.services-flow-stage .lab:focus-visible {
+  outline: 1px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.services-flow-stage .copy {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(70%, 26rem);
+  text-align: center;
+}
+
+.services-flow-stage .copy-in {
+  color: #ffffff;
+}
+
+.services-flow-stage .service-panels {
+  position: relative;
+  min-height: 15rem;
+}
+
+.services-flow-stage .service-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity, transform;
+  transition: opacity 240ms ease, transform 420ms cubic-bezier(.2,.8,.2,1);
+  transform: translateY(8px);
+}
+
+.services-flow-stage .service-panel[style*="visibility: visible"] {
+  transform: translateY(0);
+}
+
+.services-flow-stage .service-num {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.services-flow-stage .service-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  margin: 0;
+  text-wrap: balance;
+  text-shadow: 0 2px 28px rgba(0, 20, 76, 0.55);
+}
+
+.services-flow-stage .service-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+  max-width: 34ch;
+  text-wrap: pretty;
+  text-shadow: 0 1px 18px rgba(0, 20, 76, 0.55);
+}
+
+.services-flow-stage .copy-more {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 1.5rem);
+  transform: translateX(-50%);
+  margin: 0;
+  z-index: 6;
+}
+
+.services-flow-stage .copy-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  padding-bottom: 3px;
+  transform: translateY(100%);
+}
+
+.services-flow-stage .copy-go .arr {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* When a service is active, dim the siblings and glow the active one */
+.services-flow-stage[data-fill] .lab {
+  opacity: 0.4;
+  transition: opacity 240ms ease, color 240ms ease, text-shadow 240ms ease;
+}
+
+.services-flow-stage[data-fill="l0"] .lab-l0,
+.services-flow-stage[data-fill="l1"] .lab-l1,
+.services-flow-stage[data-fill="l2"] .lab-l2,
+.services-flow-stage[data-fill="l3"] .lab-l3,
+.services-flow-stage[data-fill="l4"] .lab-l4 {
+  opacity: 1;
+  color: #ffffff;
+  text-shadow: 0 0 22px rgba(127, 176, 255, 0.85);
+}
+.services-flow-stage[data-fill="l0"] .lab-l0 small,
+.services-flow-stage[data-fill="l1"] .lab-l1 small,
+.services-flow-stage[data-fill="l2"] .lab-l2 small,
+.services-flow-stage[data-fill="l3"] .lab-l3 small,
+.services-flow-stage[data-fill="l4"] .lab-l4 small {
+  color: #7fb0ff;
+  opacity: 1;
+}
+
+/* Active service arc brightens */
+.services-flow-stage .ring-svg .arc {
+  transition: stroke 240ms ease, stroke-width 240ms ease;
+}
+.services-flow-stage[data-fill="l0"] .arc-l0,
+.services-flow-stage[data-fill="l1"] .arc-l1,
+.services-flow-stage[data-fill="l2"] .arc-l2,
+.services-flow-stage[data-fill="l3"] .arc-l3,
+.services-flow-stage[data-fill="l4"] .arc-l4 {
+  stroke: rgba(127, 176, 255, 1);
+  stroke-width: 2.4px;
+}
+
+@media (max-width: 767px) {
+  .services-flow-stage {
+    --ring-size: min(98vw, 72svh);
+  }
+  .services-flow-stage .copy {
+    width: min(88vw, 28rem);
+  }
+  .services-flow-stage .lab small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services-flow {
+    height: auto;
+  }
+  .services-flow-pin {
+    position: static;
+    height: 100svh;
+  }
 }

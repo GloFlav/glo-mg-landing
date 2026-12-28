@@ -2,7 +2,7 @@ import BrandDirectory from "@/components/BrandDirectory";
 import ActionLabel from "@/components/ActionLabel";
 import HomeMotion from "@/components/HomeMotion";
 import Hero from "@/components/Hero";
-import ServiceList from "@/components/ServiceList";
+import ServicesFlow from "@/components/ServicesFlow";
 import { FaqSchema } from "@/components/Schema";
 import ProjectCatalog from "@/components/ProjectCatalog";
 
@@ -59,12 +59,8 @@ export default function Home({ language }: { language: Language }) {
         </div>
       </section>
 
-      <section id="services" data-reveal data-logo-color="blue" className="bg-white py-[clamp(4rem,8vw,8rem)]">
-        <div className="container-x">
-          <h2 data-motion-item className="text-h2 mb-8">{t("What we do", "Ce qu’on fait", "Ny asa ataonay")}</h2>
-          <ServiceList language={language} />
-          <a data-motion-item className="site-link mt-8 inline-block" href={localize("/services/", language)}>{t("Explore our services", "Découvrir nos services", "Jereo ny tolotray")} ↗</a>
-        </div>
+      <section id="services" data-reveal data-logo-color="white" aria-label={t("What we do", "Ce qu’on fait", "Ny asa ataonay")}>
+        <ServicesFlow language={language} exploreHref={localize("/services/", language)} />
       </section>
 
       <section id="work" data-reveal data-logo-color="blue" className="bg-white py-[clamp(4rem,8vw,8rem)]">
