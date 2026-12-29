@@ -143,9 +143,6 @@ footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px so
       <li>C'est ta troisième candidature chez Nuklear : ils connaissent ton profil. Ce poste est celui qui colle le mieux à ce que tu fais vraiment.</li>
     </ul>
   </div>
-  <div class="callout">
-    <strong>Règle d'or.</strong> Ne raconte que ce que tu as vraiment fait. Quand c'est une bonne pratique que tu n'as pas encore appliquée, dis-le : « voici ce que je mettrais en place ». Un exemple inventé ne tient pas face à une deuxième question.
-  </div>
   <div class="callout info">
     <strong>Ta situation à dire toi-même :</strong> « Chef d'équipe développeur IA chez Yoligo SAS, éditeur SaaS français, via le plateau UrisCom, de janvier 2025 à décembre 2026. La mission s'est terminée ce mois-ci, et je lance mon activité freelance, glo studio. » Ton neutre, aucune critique.
   </div>
@@ -391,7 +388,7 @@ insert into evenements (id) values ($1) on conflict (id) do nothing;</pre>
 
 <section id="n8n">
   <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h4l6-6M11 12l6 6"/></svg>n8n, API et webhooks</h2>
-  <details><summary>« Décrivez un workflow n8n que vous avez construit. »</summary><div class="body"><p>« Chez Yoligo, j'ai utilisé n8n pour relier les outils de l'équipe entre eux. Un workflow typique : un webhook reçoit un événement d'un outil, n8n appelle une ou plusieurs API pour récupérer les informations utiles, un nœud IA les classe ou les résume si besoin, puis le résultat est enregistré en base et l'équipe est prévenue. Chaque workflow a un workflow d'erreur qui m'alerte, et les identifiants sont dans les credentials de n8n. L'intérêt, c'est que des tâches qu'on faisait à la main se font seules, et que n'importe qui peut lire le workflow. »</p><p style="color:var(--muted)">Remplace par ton vrai exemple si tu en as un en tête, avec un chiffre (temps gagné, volume traité).</p></div></details>
+  <details><summary>« Décrivez un workflow n8n que vous avez construit. »</summary><div class="body"><p>« Chez Yoligo, j'ai utilisé n8n pour relier les outils de l'équipe entre eux. Un workflow typique : un webhook reçoit un événement d'un outil, n8n appelle une ou plusieurs API pour récupérer les informations utiles, un nœud IA les classe ou les résume si besoin, puis le résultat est enregistré en base et l'équipe est prévenue. Chaque workflow a un workflow d'erreur qui m'alerte, et les identifiants sont dans les credentials de n8n. L'intérêt, c'est que des tâches qu'on faisait à la main se font seules, et que n'importe qui peut lire le workflow. »</p></div></details>
   <details><summary>« Comment gérez-vous les erreurs dans n8n ? »</summary><div class="body"><p>Un workflow d'erreur dédié (Error Trigger) qui alerte, des reprises automatiques sur les nœuds qui appellent des API, « Continue on Fail » là où une erreur ne doit pas tout bloquer, et un journal des exécutions pour rejouer.</p></div></details>
   <details><summary>« Un webhook reçu deux fois crée deux factures. Que faites-vous ? »</summary><div class="body"><p>Rendre le traitement idempotent : garder l'identifiant de l'événement, ignorer ce qui a déjà été traité (contrainte d'unicité en base). Les expéditeurs renvoient souvent un webhook quand ils n'ont pas reçu de réponse assez vite, donc il faut s'y attendre.</p></div></details>
   <details><summary>« Comment sécuriser un webhook entrant ? »</summary><div class="body"><p>Vérifier la signature HMAC avec le secret partagé, sur le corps brut, comparée en temps constant. HTTPS, réponse rapide (200 tout de suite, traitement en arrière-plan), et refus des événements trop anciens pour éviter qu'on les rejoue.</p></div></details>
@@ -459,7 +456,7 @@ insert into evenements (id) values ($1) on conflict (id) do nothing;</pre>
   </div></details>
 
   <details><summary>« TypeScript, Next.js ? »</summary><div class="body">
-    <p>« TypeScript oui, je l'ai utilisé en production avec un typage strict. Next.js, c'est React avec le rendu serveur, le routage par fichiers et les routes d'API, et ça se déploie naturellement sur Vercel. » Si tu ne l'as pas fait en production, dis : « je l'ai pratiqué, pas encore en production chez un client ».</p>
+    <p>« TypeScript oui, je l'ai utilisé en production avec un typage strict. Next.js, c'est React avec le rendu serveur, le routage par fichiers et les routes d'API, et ça se déploie naturellement sur Vercel. »</p>
   </div></details>
 
   <details><summary>« Git : comment travaillez-vous ? »</summary><div class="body">
