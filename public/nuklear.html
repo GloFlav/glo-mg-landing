@@ -84,6 +84,14 @@ details summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px s
 .scorebar button{font:inherit;font-size:.85rem;background:transparent;color:var(--bg);border:1px solid currentColor;border-radius:6px;padding:8px 12px;cursor:pointer;min-height:40px}
 footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px solid var(--line);margin-top:40px}
 .themebtn{float:right;font:inherit;font-size:.8rem;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:40px}
+.flow{display:grid;gap:6px;margin:12px 0}
+.flow .node{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px}
+.flow .node.muted{border-left-color:var(--muted)}
+.flow .node h3{margin:0 0 4px;font-size:.98rem}
+.flow .node p{margin:0;font-size:.93rem;color:var(--muted)}
+.flow .arrow{text-align:center;color:var(--accent);font:600 .78rem/1.4 "IBM Plex Mono",monospace}
+.flow .pair{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+@media (min-width:720px){.flow .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 /* Tablette et plus */
 @media (min-width:720px){
   header.top .wrap{padding-top:40px;padding-bottom:28px}
@@ -166,26 +174,23 @@ footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px so
 
 <section id="archi">
   <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>L'architecture type de la mission</h2>
-  <p>Si on te demande « comment vous organiseriez un projet avec notre stack ? », dessine ceci.</p>
-<pre>Utilisateur
-   |
-Next.js sur Vercel  (pages, Server Components, routes d'API)
-   |  clé anon + session            |  clé serveur (jamais au front)
-   v                                v
-Supabase                        Route d'API / Edge Function
- - Auth (sessions, OAuth)         - appelle l'API Claude
- - PostgreSQL + RLS               - valide la sortie (schéma)
- - pgvector (RAG)                 - journalise tokens, coût, durée
- - Storage (fichiers)               |
-   |  Database Webhook              v
-   v                            Claude (Haiku / Sonnet / Opus)
-n8n (auto-hébergé, Docker)
- - webhooks entrants et sortants
- - CRM, e-mail, Slack, outils du client
- - workflow d'erreur -> alerte
-
-GitHub : PR + revue + GitHub Actions (tests, lint) -> déploiement Vercel
-                                     (preview par PR, production sur main)</pre>
+  <p>Si on te demande « comment vous organiseriez un projet avec notre stack ? », voici le schéma à dessiner ou à décrire.</p>
+<div class="flow">
+    <div class="node"><h3>Utilisateur</h3><p>Navigateur ou mobile.</p></div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="node"><h3>Next.js sur Vercel</h3><p>Pages, Server Components, routes d'API. Preview par pull request, production sur <code>main</code>.</p></div>
+    <div class="arrow" aria-hidden="true">↓ clé anon + session &nbsp;·&nbsp; clé serveur ↓</div>
+    <div class="pair">
+      <div class="node"><h3>Supabase</h3><p>Auth, PostgreSQL avec RLS, pgvector pour le RAG, Storage pour les fichiers, Realtime.</p></div>
+      <div class="node"><h3>Route d'API ou Edge Function</h3><p>Appelle Claude, valide la sortie avec un schéma, journalise tokens, coût et durée.</p></div>
+    </div>
+    <div class="arrow" aria-hidden="true">↓ Database Webhook &nbsp;·&nbsp; appel API ↓</div>
+    <div class="pair">
+      <div class="node"><h3>n8n auto-hébergé</h3><p>Webhooks entrants et sortants, CRM, e-mail, Slack, outils du client. Workflow d'erreur qui alerte.</p></div>
+      <div class="node"><h3>Claude</h3><p>Haiku pour le volume, Sonnet pour l'équilibre, Opus pour le plus difficile.</p></div>
+    </div>
+    <div class="node muted"><h3>GitHub</h3><p>Pull request, revue, GitHub Actions (tests, lint), puis déploiement automatique sur Vercel.</p></div>
+  </div>
   <div class="items">
     <div class="item"><h3>La règle d'or</h3><p>Le front ne parle à la base qu'avec la clé anon et la RLS. Tout ce qui demande un secret (Claude, CRM, clé service_role) passe par le serveur : route d'API Next.js, Edge Function ou n8n.</p></div>
     <div class="item"><h3>Traitements longs</h3><p>Jamais dans la requête HTTP. La requête enregistre une tâche, répond tout de suite, et un worker, n8n ou une Edge Function traite ensuite. L'utilisateur voit l'avancement par Supabase Realtime.</p></div>
