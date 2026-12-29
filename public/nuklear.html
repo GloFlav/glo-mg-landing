@@ -54,7 +54,7 @@ h3{font-size:1.02rem;margin:1.4em 0 .4em}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
 .callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:14px 16px;border-radius:0 8px 8px 0;margin:14px 0}
 .callout.info{border-color:var(--accent);background:var(--accent-soft)}
-ul{padding-left:1.2em}
+ul,ol{padding-left:1.2em}
 li{margin:.3em 0}
 /* Listes « sujet / réponse » en cartes, une colonne sur mobile */
 .items{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0}
@@ -116,6 +116,8 @@ footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px so
   <div class="wrap">
     <a href="#avant">Avant d'entrer</a>
     <a href="#offre">L'offre</a>
+    <a href="#archi">Architecture</a>
+    <a href="#fiches">Fiches stack</a>
     <a href="#pitch">Pitch</a>
     <a href="#rh">RH et freelance</a>
     <a href="#harness">Harness</a>
@@ -161,6 +163,338 @@ footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px so
     <div class="item"><h3>Freelance, démarrage rapide</h3><p>Disponible tout de suite, activité freelance lancée.</p></div>
   </div>
 </section>
+
+<section id="archi">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v2h11v-2M12 12v2"/></svg>L'architecture type de la mission</h2>
+  <p>Si on te demande « comment vous organiseriez un projet avec notre stack ? », dessine ceci.</p>
+<pre>Utilisateur
+   |
+Next.js sur Vercel  (pages, Server Components, routes d'API)
+   |  clé anon + session            |  clé serveur (jamais au front)
+   v                                v
+Supabase                        Route d'API / Edge Function
+ - Auth (sessions, OAuth)         - appelle l'API Claude
+ - PostgreSQL + RLS               - valide la sortie (schéma)
+ - pgvector (RAG)                 - journalise tokens, coût, durée
+ - Storage (fichiers)               |
+   |  Database Webhook              v
+   v                            Claude (Haiku / Sonnet / Opus)
+n8n (auto-hébergé, Docker)
+ - webhooks entrants et sortants
+ - CRM, e-mail, Slack, outils du client
+ - workflow d'erreur -> alerte
+
+GitHub : PR + revue + GitHub Actions (tests, lint) -> déploiement Vercel
+                                     (preview par PR, production sur main)</pre>
+  <div class="items">
+    <div class="item"><h3>La règle d'or</h3><p>Le front ne parle à la base qu'avec la clé anon et la RLS. Tout ce qui demande un secret (Claude, CRM, clé service_role) passe par le serveur : route d'API Next.js, Edge Function ou n8n.</p></div>
+    <div class="item"><h3>Traitements longs</h3><p>Jamais dans la requête HTTP. La requête enregistre une tâche, répond tout de suite, et un worker, n8n ou une Edge Function traite ensuite. L'utilisateur voit l'avancement par Supabase Realtime.</p></div>
+    <div class="item"><h3>Environnements</h3><p>Trois : local (Supabase CLI), preview (une URL par pull request sur Vercel, projet Supabase de recette), production. Variables d'environnement séparées pour chacun.</p></div>
+    <div class="item"><h3>Observabilité</h3><p>Logs structurés, une table des appels IA (prompt, version, tokens, coût, durée, résultat), alertes sur les erreurs, tableau de bord des coûts par client.</p></div>
+  </div>
+</section>
+
+<section id="fiches">
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Fiches stack : ce qu'il faut savoir</h2>
+  <p>Une fiche par technologie : les notions, la bonne architecture, les bonnes pratiques et les pièges. Ouvre celle dont on te parle.</p>
+
+  <details><summary>PostgreSQL</summary><div class="body">
+    <h3>Notions</h3>
+    <ul>
+      <li><strong>Types</strong> : <code>numeric</code> pour l'argent (jamais <code>float</code>), <code>timestamptz</code> pour les dates, <code>uuid</code> pour les identifiants exposés, <code>jsonb</code> pour le semi-structuré, <code>text</code> plutôt que <code>varchar(n)</code>.</li>
+      <li><strong>Contraintes</strong> : clé primaire, clé étrangère, <code>unique</code>, <code>not null</code>, <code>check</code>. La base protège la cohérence, pas seulement le code.</li>
+      <li><strong>Index</strong> : B-tree par défaut (égalité, tri, intervalles) ; GIN pour <code>jsonb</code> et la recherche plein texte ; index partiel (<code>where statut = 'actif'</code>) ; HNSW pour pgvector. Un index accélère la lecture mais ralentit l'écriture.</li>
+      <li><strong>Transactions</strong> : ACID, niveau par défaut <em>read committed</em>. <code>begin … commit</code> pour tout ce qui doit réussir ou échouer ensemble.</li>
+      <li><strong>Requêtes</strong> : jointures, <code>group by … having</code>, CTE (<code>with</code>), fonctions de fenêtre (<code>row_number() over (partition by …)</code>), upsert (<code>insert … on conflict do update</code>).</li>
+      <li><strong>Performance</strong> : <code>explain analyze</code>, éviter le N+1, pagination par curseur plutôt que <code>offset</code> sur les grosses tables, pool de connexions.</li>
+      <li><strong>Maintenance</strong> : autovacuum, sauvegardes testées (restauration réelle), migrations versionnées.</li>
+    </ul>
+    <h3>Bonne architecture</h3>
+    <ul>
+      <li>Schéma normalisé, <code>jsonb</code> seulement pour ce qui varie vraiment (métadonnées, réponse brute d'une API).</li>
+      <li>Colonnes <code>created_at</code>, <code>updated_at</code> partout, et une colonne <code>tenant_id</code> ou <code>user_id</code> pour isoler les clients.</li>
+      <li>Toute modification de schéma passe par une migration dans Git, jamais à la main en production.</li>
+    </ul>
+<pre>-- Upsert idempotent
+insert into factures (fournisseur_id, numero, montant_ttc)
+values ($1, $2, $3)
+on conflict (fournisseur_id, numero) do update
+  set montant_ttc = excluded.montant_ttc;
+
+-- Dernière facture par fournisseur
+select * from (
+  select f.*, row_number() over (partition by fournisseur_id
+                                 order by date_facture desc) as rang
+  from factures f) t
+where rang = 1;</pre>
+  </div></details>
+
+  <details><summary>Supabase</summary><div class="body">
+    <h3>Les briques</h3>
+    <ul>
+      <li><strong>Base</strong> : un vrai PostgreSQL, avec les extensions (pgvector, pg_cron, pg_net).</li>
+      <li><strong>API automatique</strong> : PostgREST génère une API REST à partir des tables ; le client <code>supabase-js</code> l'utilise.</li>
+      <li><strong>Auth</strong> : e-mail et mot de passe, lien magique, OAuth (Google, GitHub…), sessions par JWT. <code>auth.uid()</code> donne l'utilisateur connecté dans SQL.</li>
+      <li><strong>Storage</strong> : fichiers dans des buckets, protégés par des politiques RLS sur <code>storage.objects</code>, URL signées pour un accès temporaire.</li>
+      <li><strong>Realtime</strong> : écouter les changements d'une table, diffuser des messages, savoir qui est en ligne.</li>
+      <li><strong>Edge Functions</strong> : fonctions serveur en TypeScript sur Deno, pour les secrets, les webhooks entrants et les appels à Claude.</li>
+      <li><strong>Database Webhooks</strong> : appeler une URL (n8n, Edge Function) quand une ligne est insérée ou modifiée.</li>
+      <li><strong>pg_cron</strong> : tâches planifiées dans la base.</li>
+    </ul>
+    <h3>Sécurité : les deux clés</h3>
+    <ul>
+      <li><strong>anon</strong> : publique, dans le front. Elle ne donne que ce que la RLS autorise.</li>
+      <li><strong>service_role</strong> : contourne la RLS. Uniquement côté serveur, jamais dans le front ni dans Git.</li>
+      <li>Activer la RLS sur <strong>toutes</strong> les tables exposées ; une table sans RLS est lisible par tout le monde avec la clé anon.</li>
+      <li>Fonctions <code>security definer</code> : elles s'exécutent avec les droits de leur créateur, donc à écrire avec prudence.</li>
+    </ul>
+    <h3>Bonnes pratiques</h3>
+    <ul>
+      <li>Supabase CLI : base en local, <code>supabase migration new</code>, migrations dans Git, <code>supabase db push</code> vers la production.</li>
+      <li>Un projet Supabase par environnement (recette, production).</li>
+      <li>Connexions depuis des fonctions serverless : passer par le pooler (mode transaction) pour ne pas saturer la base.</li>
+      <li>Types TypeScript générés à partir du schéma (<code>supabase gen types</code>).</li>
+    </ul>
+<pre>-- RLS multi-client : chacun ne voit que les lignes de son organisation
+alter table documents enable row level security;
+create policy "membres de l'organisation" on documents
+  for all using (
+    org_id in (select org_id from membres where user_id = auth.uid())
+  );
+
+-- RAG : fonction de recherche appelée par supabase.rpc('chercher', …)
+create function chercher(requete vector(1536), nb int)
+returns table (id bigint, contenu text, similarite float)
+language sql stable as $$
+  select id, contenu, 1 - (embedding &lt;=&gt; requete)
+  from documents order by embedding &lt;=&gt; requete limit nb;
+$$;
+create index on documents using hnsw (embedding vector_cosine_ops);</pre>
+  </div></details>
+
+  <details><summary>Vercel</summary><div class="body">
+    <h3>Notions</h3>
+    <ul>
+      <li><strong>Déploiement Git</strong> : chaque push déploie. La branche principale va en production, chaque branche ou pull request a sa propre URL de preview.</li>
+      <li><strong>Variables d'environnement</strong> par environnement : Development, Preview, Production. <code>vercel env pull</code> pour les récupérer en local.</li>
+      <li><strong>Fonctions</strong> : les routes d'API et le rendu serveur tournent en fonctions serverless (Node.js) ou en Edge (plus léger, démarrage plus rapide, moins d'API Node). Leur durée d'exécution est limitée selon le plan.</li>
+      <li><strong>Cache</strong> : pages statiques et régénération incrémentale (ISR) servies par le CDN, en-têtes <code>Cache-Control</code> pour le reste.</li>
+      <li><strong>Cron Jobs</strong> déclarés dans <code>vercel.json</code>, qui appellent une route d'API à heure fixe.</li>
+      <li><strong>Retour arrière</strong> : on peut repromouvoir un déploiement précédent en production en un clic.</li>
+      <li><strong>Logs</strong> des fonctions et analytics dans le tableau de bord.</li>
+    </ul>
+    <h3>Bonnes pratiques</h3>
+    <ul>
+      <li>Rien de long dans une fonction : file d'attente, n8n ou Edge Function de Supabase.</li>
+      <li>Les réponses de Claude en streaming pour ne pas dépasser la durée limite et pour l'expérience utilisateur.</li>
+      <li>Preview branché sur une base de recette, jamais sur la production.</li>
+      <li>Protéger les routes de cron avec un secret.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>GitHub</summary><div class="body">
+    <ul>
+      <li><strong>Flux</strong> : une branche par fonctionnalité, pull request, revue, fusion sur <code>main</code>. Branche principale protégée : revue obligatoire et tests verts avant fusion.</li>
+      <li><strong>Commits</strong> clairs et petits ; convention possible : <code>feat:</code>, <code>fix:</code>, <code>chore:</code>.</li>
+      <li><strong>GitHub Actions</strong> : fichiers YAML dans <code>.github/workflows/</code>, déclenchés sur <code>pull_request</code> ou <code>push</code> ; jobs et steps ; secrets du dépôt avec <code>${{ secrets.NOM }}</code>.</li>
+      <li><strong>Sécurité</strong> : Dependabot pour les dépendances, secret scanning, jamais de <code>.env</code> commité.</li>
+      <li><strong>Annuler</strong> un commit partagé : <code>git revert</code>, pas de <code>push --force</code> sur une branche partagée.</li>
+      <li><strong>CODEOWNERS</strong> pour désigner qui relit quoi, issues et projets pour suivre le travail.</li>
+    </ul>
+<pre># .github/workflows/ci.yml
+name: CI
+on: [pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test</pre>
+  </div></details>
+
+  <details><summary>n8n</summary><div class="body">
+    <h3>Notions</h3>
+    <ul>
+      <li><strong>Workflow</strong> = un déclencheur puis des nœuds. Les données circulent sous forme d'une liste d'<em>items</em> (objets JSON) ; chaque nœud traite chaque item.</li>
+      <li><strong>Déclencheurs</strong> : Webhook, Schedule (cron), déclencheurs d'applications (Gmail, Slack…), Error Trigger, déclenchement manuel.</li>
+      <li><strong>Nœuds clés</strong> : HTTP Request (n'importe quelle API), IF et Switch (conditions), Merge, Loop Over Items (traiter par lots), Wait, Code (JavaScript ou Python), Set/Edit Fields, Execute Workflow (sous-workflow).</li>
+      <li><strong>Expressions</strong> : <code>{{ $json.email }}</code> pour lire un champ, <code>$('Nom du nœud').item.json</code> pour lire un nœud précédent.</li>
+      <li><strong>IA</strong> : nœud AI Agent avec un modèle (Claude), des outils et une mémoire ; nœuds pour les embeddings et les bases vectorielles (dont Supabase).</li>
+      <li><strong>Webhook</strong> : URL de test (pendant l'édition) et URL de production (workflow activé). Réponse immédiate ou via le nœud Respond to Webhook.</li>
+    </ul>
+    <h3>Fiabilité</h3>
+    <ul>
+      <li>Un <strong>workflow d'erreur</strong> (Error Trigger) relié à chaque workflow important, qui alerte sur Slack ou par e-mail.</li>
+      <li><strong>Retry On Fail</strong> sur les nœuds d'API, <strong>Continue On Fail</strong> quand une erreur ne doit pas tout bloquer.</li>
+      <li><strong>Idempotence</strong> : vérifier en base si l'événement a déjà été traité avant d'agir.</li>
+      <li>Traiter par lots avec une pause pour respecter les limites des API.</li>
+      <li>Historique des exécutions pour rejouer, avec une durée de conservation limitée pour ne pas remplir la base.</li>
+    </ul>
+    <h3>Hébergement et sécurité</h3>
+    <ul>
+      <li>Auto-hébergé avec Docker, base PostgreSQL plutôt que SQLite en production, derrière HTTPS.</li>
+      <li>Passage à l'échelle : <em>queue mode</em> avec Redis et plusieurs workers.</li>
+      <li>Secrets dans les <strong>credentials</strong> (chiffrés avec la clé <code>N8N_ENCRYPTION_KEY</code>, à sauvegarder), jamais en dur dans un nœud.</li>
+      <li>Workflows exportés en JSON et versionnés dans Git.</li>
+    </ul>
+    <h3>n8n ou code ?</h3>
+    <p>n8n pour relier des outils et pour ce que le client doit pouvoir lire et modifier. Du code pour la logique complexe, les gros volumes et ce qui demande des tests poussés. Souvent les deux : n8n orchestre et appelle une Edge Function.</p>
+  </div></details>
+
+  <details><summary>API et webhooks</summary><div class="body">
+    <ul>
+      <li><strong>REST</strong> : ressources au pluriel (<code>/factures/42</code>), verbes GET, POST, PUT/PATCH, DELETE ; codes 200, 201, 204, 400, 401, 403, 404, 409, 422, 429, 500, 503.</li>
+      <li><strong>Authentification</strong> : clé d'API, OAuth 2 (jeton d'accès et jeton de rafraîchissement), JWT. Toujours en HTTPS, clés côté serveur.</li>
+      <li><strong>Pagination</strong> : par curseur (stable, rapide) plutôt que par numéro de page sur les grosses listes.</li>
+      <li><strong>Limites de débit</strong> : sur un 429, attendre <code>Retry-After</code>, puis reprise avec délai croissant et un peu d'aléatoire (backoff exponentiel avec jitter).</li>
+      <li><strong>Délais</strong> : un timeout sur chaque appel sortant ; ne jamais attendre indéfiniment.</li>
+      <li><strong>Idempotence</strong> : une clé d'idempotence sur les créations, pour qu'une requête répétée ne crée pas deux fois la même chose.</li>
+      <li><strong>Documentation</strong> : OpenAPI (Swagger) ; versionner l'API (<code>/v1/</code>).</li>
+      <li><strong>GraphQL</strong> : un seul point d'entrée, le client choisit les champs ; utile quand les besoins du front varient beaucoup.</li>
+    </ul>
+    <h3>Webhooks entrants</h3>
+    <ol>
+      <li>Vérifier la signature HMAC du corps brut avec le secret partagé, comparaison en temps constant.</li>
+      <li>Refuser les événements trop anciens (horodatage) pour éviter le rejeu.</li>
+      <li>Enregistrer l'identifiant de l'événement ; ignorer s'il est déjà connu.</li>
+      <li>Répondre 200 tout de suite, traiter en arrière-plan.</li>
+    </ol>
+  </div></details>
+
+  <details><summary>Claude API</summary><div class="body">
+    <h3>Notions</h3>
+    <ul>
+      <li><strong>Messages API</strong> : un prompt système, une liste de messages <code>user</code> et <code>assistant</code>, <code>max_tokens</code> obligatoire. La réponse contient des blocs (texte, demande d'outil) et un <code>stop_reason</code> : <code>end_turn</code>, <code>tool_use</code>, <code>max_tokens</code>…</li>
+      <li><strong>Modèles</strong> : Haiku (rapide, peu cher, volume), Sonnet (équilibre, code), Opus (raisonnement le plus poussé). On choisit le moins cher qui passe le jeu d'évaluation.</li>
+      <li><strong>Tool use</strong> : on décrit chaque outil (nom, description, schéma JSON). Claude renvoie un bloc <code>tool_use</code>, notre code l'exécute et renvoie un bloc <code>tool_result</code>, et on boucle jusqu'à <code>end_turn</code>.</li>
+      <li><strong>Sorties structurées</strong> : obtenir un JSON conforme à un schéma, pour l'extraction et la classification.</li>
+      <li><strong>Prompt caching</strong> : marquer la partie fixe d'un long prompt (instructions, documents) pour qu'elle coûte beaucoup moins cher et réponde plus vite aux appels suivants.</li>
+      <li><strong>Batch API</strong> : envoyer des milliers de requêtes en lot, résultats en différé, à moitié prix.</li>
+      <li><strong>Streaming</strong> : la réponse arrive par morceaux (Server-Sent Events).</li>
+      <li><strong>Réflexion étendue</strong> (thinking) : le modèle raisonne avant de répondre, pour les tâches difficiles.</li>
+      <li><strong>Entrées</strong> : texte, images, PDF.</li>
+      <li><strong>Erreurs</strong> : 429 (limite de débit), 529 (surcharge), 5xx : reprise avec délai croissant ; les SDK officiels le font en partie.</li>
+    </ul>
+    <h3>Bonnes pratiques</h3>
+    <ul>
+      <li>Clé d'API uniquement côté serveur ; un SDK officiel plutôt que des appels HTTP bricolés.</li>
+      <li>Données de l'utilisateur séparées des instructions, par exemple entre balises XML.</li>
+      <li>Prompts versionnés, testés sur le jeu d'évaluation avant la production.</li>
+      <li>Journaliser tokens d'entrée et de sortie, coût, durée, version du prompt.</li>
+      <li>Limiter <code>max_tokens</code>, et gérer le cas où la réponse est coupée.</li>
+    </ul>
+<pre>// Node, SDK officiel : extraction structurée avec un outil
+const res = await client.messages.create({
+  model: MODELE,               // Haiku pour le volume
+  max_tokens: 1024,
+  system: "Tu extrais les champs d'une facture.",
+  tools: [{
+    name: "enregistrer_facture",
+    description: "Enregistre les champs extraits d'une facture",
+    input_schema: { type: "object",
+      properties: { fournisseur: {type:"string"}, ht: {type:"number"},
+                    tva: {type:"number"}, ttc: {type:"number"} },
+      required: ["fournisseur","ht","tva","ttc"] }
+  }],
+  tool_choice: { type: "tool", name: "enregistrer_facture" },
+  messages: [{ role: "user", content: texteFacture }]
+});
+// puis : valider le schéma, vérifier ht + tva = ttc, sinon validation humaine</pre>
+  </div></details>
+
+  <details><summary>Claude Code</summary><div class="body">
+    <ul>
+      <li><strong>Ce que c'est</strong> : un agent de développement dans le terminal (et dans les éditeurs) qui lit le code, modifie les fichiers, lance des commandes et des tests.</li>
+      <li><strong>CLAUDE.md</strong> : fichier à la racine qui décrit le projet, les commandes, les conventions. Claude Code le lit à chaque session.</li>
+      <li><strong>Permissions</strong> : on choisit ce qu'il peut faire sans demander (lire, éditer, lancer certaines commandes). Le reste demande une validation.</li>
+      <li><strong>Mode plan</strong> : il propose un plan avant de toucher au code, utile sur une grosse tâche.</li>
+      <li><strong>Commandes slash</strong> et <strong>skills</strong> pour des tâches répétées ; <strong>sous-agents</strong> pour des tâches spécialisées.</li>
+      <li><strong>Hooks</strong> : des commandes lancées automatiquement avant ou après une action (par exemple un formatage ou un lint après chaque modification).</li>
+      <li><strong>MCP</strong> : brancher des outils externes (base de données, GitHub, navigateur).</li>
+      <li><strong>Mode non interactif</strong> (<code>claude -p</code>) pour l'utiliser dans un script ou en CI, et une intégration GitHub Actions pour travailler sur les issues et les PR.</li>
+    </ul>
+    <h3>Ta façon de l'utiliser</h3>
+    <p>« Une tâche précise à la fois, un CLAUDE.md à jour, je lis chaque diff avant d'accepter, et je lui fais écrire et lancer les tests. Je ne lui laisse jamais pousser en production sans relecture. »</p>
+  </div></details>
+
+  <details><summary>Agents LLM : les architectures</summary><div class="body">
+    <h3>Du plus simple au plus autonome</h3>
+    <ol>
+      <li><strong>Un appel</strong> bien construit, avec contexte et sortie structurée. Suffit souvent.</li>
+      <li><strong>Chaîne de prompts</strong> : étapes fixes, chacune vérifiable (classer, puis extraire, puis contrôler).</li>
+      <li><strong>Routage</strong> : un premier appel choisit la branche ou le modèle (petit modèle pour le simple, gros pour le difficile).</li>
+      <li><strong>Parallélisation</strong> : plusieurs appels en même temps sur des morceaux, ou plusieurs avis puis vote.</li>
+      <li><strong>Orchestrateur et exécutants</strong> : un modèle découpe la tâche et répartit les sous-tâches.</li>
+      <li><strong>Évaluateur et correcteur</strong> : un appel produit, un autre critique, on boucle.</li>
+      <li><strong>Agent autonome</strong> : boucle modèle, outil, résultat, jusqu'à l'objectif, avec un nombre de tours maximum.</li>
+    </ol>
+    <p>On monte d'un niveau seulement si le jeu d'évaluation montre un gain. C'est la ligne défendue par Anthropic dans <em>Building effective agents</em>.</p>
+    <h3>Les composants d'un agent</h3>
+    <ul>
+      <li><strong>Outils</strong> : peu nombreux, bien décrits, schémas stricts, droits minimaux.</li>
+      <li><strong>Mémoire</strong> : courte (historique résumé) et longue (faits en base, retrouvés par recherche).</li>
+      <li><strong>Garde-fous</strong> : validation des entrées et sorties, humain avant toute action irréversible, limite de tours et de coût.</li>
+      <li><strong>Traçage</strong> de chaque étape pour comprendre ses décisions après coup.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>RAG : l'architecture complète</summary><div class="body">
+    <ol>
+      <li><strong>Ingestion</strong> : extraire le texte (PDF, Word, pages), le nettoyer, le découper en morceaux de quelques centaines de tokens avec un léger chevauchement, en respectant les titres et paragraphes.</li>
+      <li><strong>Indexation</strong> : calculer l'embedding de chaque morceau, le stocker dans pgvector avec ses métadonnées (document, page, date, droits).</li>
+      <li><strong>Recherche</strong> : embedding de la question, recherche des morceaux proches, filtrée par les droits de l'utilisateur ; idéalement hybride (vecteurs plus mots-clés) et re-classée.</li>
+      <li><strong>Génération</strong> : les morceaux retrouvés dans le prompt, consigne de répondre uniquement à partir d'eux, de citer les sources et de dire « je ne sais pas » sinon.</li>
+      <li><strong>Évaluation</strong> : la recherche trouve-t-elle le bon passage ? La réponse est-elle fidèle aux sources ? Mesuré sur un jeu de vraies questions.</li>
+    </ol>
+    <p><strong>Pièges</strong> : morceaux trop gros ou trop petits, documents non mis à jour, oublier les droits d'accès, mesurer seulement la réponse finale sans mesurer la recherche.</p>
+  </div></details>
+
+  <details><summary>Next.js, React, Node, TypeScript</summary><div class="body">
+    <ul>
+      <li><strong>React</strong> : composants, état (<code>useState</code>), effets (<code>useEffect</code>), props, listes avec <code>key</code>, formulaires contrôlés.</li>
+      <li><strong>Next.js (App Router)</strong> : routage par dossiers dans <code>app/</code>, <em>Server Components</em> par défaut (rendus côté serveur, pas de JavaScript envoyé), <code>"use client"</code> pour l'interactivité, <em>Server Actions</em> pour les formulaires, <code>route.ts</code> pour les routes d'API, <code>middleware</code> pour l'authentification.</li>
+      <li><strong>Rendu</strong> : statique, dynamique, ou régénéré (ISR) selon la page.</li>
+      <li><strong>Node.js</strong> : asynchrone, <code>async/await</code>, une seule boucle d'événements : ne jamais bloquer avec un calcul lourd.</li>
+      <li><strong>TypeScript</strong> : typage strict, types générés depuis Supabase, validation des données externes à l'exécution avec Zod (le typage ne vérifie rien à l'exécution).</li>
+      <li><strong>Bonnes pratiques</strong> : secrets seulement dans le code serveur (pas de préfixe <code>NEXT_PUBLIC_</code> pour une clé secrète), validation des entrées côté serveur, gestion des erreurs visible pour l'utilisateur.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>Docker et déploiement</summary><div class="body">
+    <ul>
+      <li><strong>Image</strong> (le modèle) et <strong>conteneur</strong> (l'instance qui tourne). Dockerfile en plusieurs étapes pour une image légère.</li>
+      <li><strong>Volumes</strong> pour les données (base, n8n), <strong>réseaux</strong> pour que les services se parlent par leur nom.</li>
+      <li><strong>docker compose</strong> : l'application, PostgreSQL, Redis et n8n décrits dans un seul fichier.</li>
+      <li>Secrets en variables d'environnement, jamais dans l'image ; image qui ne tourne pas en root.</li>
+      <li>Derrière un reverse proxy (Nginx, Caddy, Traefik) avec HTTPS.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>Sécurité</summary><div class="body">
+    <ul>
+      <li><strong>Web</strong> : injection SQL (requêtes paramétrées), XSS (échapper l'affichage), CSRF, CORS limité aux origines connues, en-têtes de sécurité.</li>
+      <li><strong>Accès</strong> : RLS, droits minimaux, authentification éprouvée, mots de passe hachés (bcrypt, argon2).</li>
+      <li><strong>Secrets</strong> : variables d'environnement, gestionnaire de secrets, rotation si fuite, jamais dans Git.</li>
+      <li><strong>IA</strong> : injection de prompt (le contenu externe est une donnée, pas une instruction), outils aux droits limités, humain avant les actions irréversibles, pas de données sensibles inutiles envoyées au modèle.</li>
+      <li><strong>Données</strong> : RGPD pour les clients européens (finalité, minimisation, durée de conservation, droit à l'effacement), chiffrement en transit et au repos.</li>
+    </ul>
+  </div></details>
+
+  <details><summary>Évaluation et qualité de l'IA</summary><div class="body">
+    <ul>
+      <li><strong>Jeu d'évaluation</strong> : 50 à 200 cas réels avec la réponse attendue, couvrant les cas fréquents et les cas difficiles. Versionné comme du code.</li>
+      <li><strong>Mesures</strong> : précision et rappel par catégorie, exactitude champ par champ, fidélité aux sources (RAG), taux d'escalade humaine, coût et latence.</li>
+      <li><strong>Notation</strong> : comparaison exacte quand c'est possible, sinon un modèle juge vérifié sur un échantillon noté à la main.</li>
+      <li><strong>Boucle</strong> : chaque erreur de production devient un nouveau cas ; on relance l'évaluation à chaque changement de prompt, de modèle ou de code.</li>
+      <li><strong>En production</strong> : retours des utilisateurs (pouce, correction), suivi des échecs de validation, alertes si un indicateur se dégrade.</li>
+    </ul>
+  </div></details>
+</section>
+
 
 <section id="pitch">
   <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Pitch, une minute trente</h2>
