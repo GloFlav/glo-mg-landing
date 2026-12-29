@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Mobile first : les styles de base visent le téléphone, les media queries min-width agrandissent. */
 :root{
   --bg:#f3f5f7; --surface:#ffffff; --ink:#14212b; --muted:#56656f; --line:#d9e0e5;
   --accent:#0b6e75; --accent-soft:#e1f1f1; --warn:#a4581b; --warn-soft:#fbeee2;
@@ -28,87 +29,77 @@
   --ok:#6fcf86; --ok-soft:#183422; --bad:#ec8a8a; --bad-soft:#3a1d1d; --code:#1d2a31;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-wrap:anywhere}
 a{color:var(--accent)}
 code,pre,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-code{background:var(--code);padding:.1em .35em;border-radius:4px;font-size:.88em}
-pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:.85em;line-height:1.5;border:1px solid var(--line)}
+code{background:var(--code);padding:.1em .35em;border-radius:4px;font-size:.88em;word-break:break-word}
+pre{background:var(--code);padding:12px;border-radius:8px;font-size:.78em;line-height:1.5;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+main,section{min-width:0}
 .wrap{max-width:920px;margin:0 auto;padding:0 16px}
 header.top{border-bottom:1px solid var(--line);background:var(--surface)}
-header.top .wrap{padding-top:40px;padding-bottom:28px}
-.eyebrow{font:600 .78rem/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(1.8rem,4.5vw,2.6rem);line-height:1.15;margin:.4em 0 .3em;letter-spacing:-.01em}
-.lead{color:var(--muted);max-width:62ch;margin:0}
+header.top .wrap{padding-top:20px;padding-bottom:20px}
+.eyebrow{font:600 .72rem/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:12px}
+h1{font-size:1.75rem;line-height:1.15;margin:.35em 0 .3em;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0}
 nav.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.88rem;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.toc .wrap::-webkit-scrollbar{display:none}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);font-size:.88rem;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--accent);color:var(--accent)}
-section{padding:36px 0 8px}
-h2{font-size:1.45rem;margin:0 0 .6em;display:flex;align-items:center;gap:10px}
+section{padding:28px 0 4px;scroll-margin-top:60px}
+h2{font-size:1.25rem;line-height:1.3;margin:0 0 .6em;display:flex;align-items:center;gap:10px}
 h2 svg{flex:none;color:var(--accent)}
-h3{font-size:1.05rem;margin:1.6em 0 .4em}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
-.callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0}
+h3{font-size:1.02rem;margin:1.4em 0 .4em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.callout{border-left:4px solid var(--warn);background:var(--warn-soft);padding:14px 16px;border-radius:0 8px 8px 0;margin:14px 0}
 .callout.info{border-color:var(--accent);background:var(--accent-soft)}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-@media (max-width:680px){.grid2{grid-template-columns:minmax(0,1fr)}}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
-.tablewrap{overflow-x:auto}
 ul{padding-left:1.2em}
-li{margin:.25em 0}
-.tag{display:inline-block;font:600 .72rem/1 "IBM Plex Mono",monospace;padding:4px 7px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
-.tag.gap{background:var(--warn-soft);color:var(--warn)}
-details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:12px 0}
-details summary{cursor:pointer;padding:14px 18px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+li{margin:.3em 0}
+/* Listes « sujet / réponse » en cartes, une colonne sur mobile */
+.items{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:12px 0}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.item h3{margin:0 0 6px;font-size:.98rem;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.item p{margin:0}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+details summary{cursor:pointer;padding:16px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:48px}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:1.2rem;line-height:1}
+details summary::after{content:"+";font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:1.2rem;line-height:1.3;flex:none}
 details[open] summary::after{content:"−"}
-details .body{padding:0 18px 16px}
+details .body{padding:0 16px 16px}
 details summary:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* Quiz */
-.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:14px 0}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
 .q .num{font:600 .75rem "IBM Plex Mono",monospace;color:var(--muted)}
 .q p.ask{font-weight:600;margin:.3em 0 .8em}
 .opts{display:grid;gap:8px}
-.opts button{font:inherit;text-align:left;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opts button{font:inherit;text-align:left;padding:13px 14px;min-height:48px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .opts button:hover:not(:disabled){border-color:var(--accent)}
 .opts button:disabled{cursor:default}
 .opts button.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
 .opts button.wrong{background:var(--bad-soft);border-color:var(--bad)}
 .explain{display:none;margin-top:10px;font-size:.93rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
 .q.done .explain{display:block}
-.scorebar{position:sticky;bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;margin:20px 0;font-weight:600}
-.scorebar button{font:inherit;font-size:.85rem;background:transparent;color:var(--bg);border:1px solid currentColor;border-radius:6px;padding:6px 12px;cursor:pointer}
+.scorebar{position:sticky;bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;margin:20px 0;font-weight:600;font-size:.9rem}
+.scorebar button{font:inherit;font-size:.85rem;background:transparent;color:var(--bg);border:1px solid currentColor;border-radius:6px;padding:8px 12px;cursor:pointer;min-height:40px}
 footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px solid var(--line);margin-top:40px}
-.themebtn{float:right;font:inherit;font-size:.8rem;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:5px 10px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* Mobile : tableaux en cartes, code replié, cibles tactiles plus grandes */
-@media (max-width:640px){
-  body{font-size:15.5px;overflow-wrap:anywhere}
-  code{word-break:break-word}
-  .grid2>*,main,section{min-width:0}
-  .tag{white-space:normal}
-  header.top .wrap{padding-top:24px;padding-bottom:20px}
-  section{padding-top:28px}
-  h2{font-size:1.25rem}
-  .card,.q{padding:16px}
-  pre{white-space:pre-wrap;word-break:break-word;font-size:.78em;padding:12px}
-  .tablewrap{overflow:visible}
-  table,tbody,tr,td{display:block;width:100%}
-  table tr:first-child{display:none}
-  table tr{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}
-  table td{border:0;padding:4px 0}
-  table td[data-label]::before{content:attr(data-label);display:block;font:600 .7rem/1.4 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-  table td:first-child{font-size:1.02rem;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:4px}
-  table td:first-child::before{display:none}
-  .opts button{padding:13px 14px;min-height:48px}
-  nav.toc a{padding:8px 14px}
-  .scorebar{bottom:8px;padding:10px 14px;font-size:.9rem}
-  details summary{padding:16px}
+.themebtn{float:right;font:inherit;font-size:.8rem;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:8px 12px;cursor:pointer;min-height:40px}
+/* Tablette et plus */
+@media (min-width:720px){
+  header.top .wrap{padding-top:40px;padding-bottom:28px}
+  .eyebrow{font-size:.78rem;margin-top:0}
+  h1{font-size:2.5rem}
+  .lead{max-width:62ch}
+  section{padding-top:36px}
+  h2{font-size:1.45rem}
+  .card,.q{padding:18px 20px}
+  pre{font-size:.85em;padding:14px 16px}
+  .items{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  details summary{padding:14px 18px}
+  details .body{padding:0 18px 16px}
+  .scorebar{bottom:12px;padding:12px 18px;font-size:1rem}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -161,17 +152,16 @@ footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px so
 
 <section id="offre">
   <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>L'offre, point par point</h2>
-  <div class="tablewrap"><table>
-    <tr><th>Ce qu'ils demandent</th><th>Ta preuve</th></tr>
-    <tr><td>Applications et produits intégrant l'IA</td><td>Lexia Mail : classement des e-mails, extraction de factures, détection de rendez-vous, avec Claude Haiku. HumanAura : plusieurs agents qui se contrôlent entre eux contre les hallucinations.</td></tr>
-    <tr><td>Agents IA basés sur les LLM</td><td>HumanAura, outils internes chez Yoligo. Claude API et OpenAI en production.</td></tr>
-    <tr><td>Maintenance et suivi en production</td><td>Deux ans de chef d'équipe sur des applications en production chez Yoligo.</td></tr>
-    <tr><td>Automatisations, API, webhooks</td><td>n8n en production chez Yoligo, intégrations d'API entre les outils de l'équipe.</td></tr>
-    <tr><td>PostgreSQL et Supabase</td><td>Lexia Mail tourne sur Supabase avec pgvector.</td></tr>
-    <tr><td>Vercel et GitHub</td><td>Déploiement et intégration continue au quotidien.</td></tr>
-    <tr><td>Claude API et Claude Code</td><td>Claude en production sur Lexia Mail, Claude Code tous les jours avec relecture systématique.</td></tr>
-    <tr><td>Freelance, démarrage rapide</td><td>Disponible tout de suite, activité freelance lancée.</td></tr>
-  </table></div>
+  <div class="items">
+    <div class="item"><h3>Applications et produits intégrant l'IA</h3><p>Lexia Mail : classement des e-mails, extraction de factures, détection de rendez-vous, avec Claude Haiku. HumanAura : plusieurs agents qui se contrôlent entre eux contre les hallucinations.</p></div>
+    <div class="item"><h3>Agents IA basés sur les LLM</h3><p>HumanAura, outils internes chez Yoligo. Claude API et OpenAI en production.</p></div>
+    <div class="item"><h3>Maintenance et suivi en production</h3><p>Deux ans de chef d'équipe sur des applications en production chez Yoligo.</p></div>
+    <div class="item"><h3>Automatisations, API, webhooks</h3><p>n8n en production chez Yoligo, intégrations d'API entre les outils de l'équipe.</p></div>
+    <div class="item"><h3>PostgreSQL et Supabase</h3><p>Lexia Mail tourne sur Supabase avec pgvector.</p></div>
+    <div class="item"><h3>Vercel et GitHub</h3><p>Déploiement et intégration continue au quotidien.</p></div>
+    <div class="item"><h3>Claude API et Claude Code</h3><p>Claude en production sur Lexia Mail, Claude Code tous les jours avec relecture systématique.</p></div>
+    <div class="item"><h3>Freelance, démarrage rapide</h3><p>Disponible tout de suite, activité freelance lancée.</p></div>
+  </div>
 </section>
 
 <section id="pitch">
@@ -286,17 +276,16 @@ footer{color:var(--muted);font-size:.85rem;padding:40px 0 60px;border-top:1px so
 
 <section id="stack">
   <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Supabase, PostgreSQL, Vercel, GitHub</h2>
-  <div class="tablewrap"><table>
-    <tr><th>Sujet</th><th>Ce qu'il faut savoir dire</th></tr>
-    <tr><td>Supabase</td><td>PostgreSQL hébergé avec authentification, stockage de fichiers, temps réel, Edge Functions et une API générée automatiquement à partir des tables.</td></tr>
-    <tr><td>Row Level Security</td><td>Des règles dans la base qui filtrent les lignes selon l'utilisateur connecté (<code>auth.uid()</code>). Indispensable dès que le front parle directement à la base. La clé <code>anon</code> va dans le front, la clé <code>service_role</code> jamais : elle contourne la RLS.</td></tr>
-    <tr><td>pgvector</td><td>Extension PostgreSQL qui stocke les embeddings et cherche par similarité (distance cosinus), avec un index HNSW pour aller vite. C'est la base du RAG dans Supabase.</td></tr>
-    <tr><td>Edge Functions</td><td>Fonctions serveur (Deno) pour le code qui ne doit pas être dans le front : appels à l'API Claude, webhooks entrants, secrets.</td></tr>
-    <tr><td>PostgreSQL</td><td>Index (et quand ils ne servent à rien), transactions, contraintes d'unicité, JSONB pour les données semi-structurées, <code>EXPLAIN ANALYZE</code> pour une requête lente, migrations versionnées.</td></tr>
-    <tr><td>Vercel</td><td>Déploiement automatique à chaque push, une URL de prévisualisation par pull request, variables d'environnement séparées (développement, preview, production), fonctions serveur avec une durée limitée : un traitement long part dans une file ou dans n8n.</td></tr>
-    <tr><td>GitHub</td><td>Branches, pull requests avec revue, GitHub Actions pour lancer les tests et le lint à chaque PR, secrets dans les paramètres du dépôt, jamais dans le code.</td></tr>
-    <tr><td>Full-Stack</td><td>Next.js ou React côté front, API côté serveur, authentification, validation des entrées des deux côtés, gestion des erreurs visible pour l'utilisateur.</td></tr>
-  </table></div>
+  <div class="items">
+    <div class="item"><h3>Supabase</h3><p>PostgreSQL hébergé avec authentification, stockage de fichiers, temps réel, Edge Functions et une API générée automatiquement à partir des tables.</p></div>
+    <div class="item"><h3>Row Level Security</h3><p>Des règles dans la base qui filtrent les lignes selon l'utilisateur connecté (<code>auth.uid()</code>). Indispensable dès que le front parle directement à la base. La clé <code>anon</code> va dans le front, la clé <code>service_role</code> jamais : elle contourne la RLS.</p></div>
+    <div class="item"><h3>pgvector</h3><p>Extension PostgreSQL qui stocke les embeddings et cherche par similarité (distance cosinus), avec un index HNSW pour aller vite. C'est la base du RAG dans Supabase.</p></div>
+    <div class="item"><h3>Edge Functions</h3><p>Fonctions serveur (Deno) pour le code qui ne doit pas être dans le front : appels à l'API Claude, webhooks entrants, secrets.</p></div>
+    <div class="item"><h3>PostgreSQL</h3><p>Index (et quand ils ne servent à rien), transactions, contraintes d'unicité, JSONB pour les données semi-structurées, <code>EXPLAIN ANALYZE</code> pour une requête lente, migrations versionnées.</p></div>
+    <div class="item"><h3>Vercel</h3><p>Déploiement automatique à chaque push, une URL de prévisualisation par pull request, variables d'environnement séparées (développement, preview, production), fonctions serveur avec une durée limitée : un traitement long part dans une file ou dans n8n.</p></div>
+    <div class="item"><h3>GitHub</h3><p>Branches, pull requests avec revue, GitHub Actions pour lancer les tests et le lint à chaque PR, secrets dans les paramètres du dépôt, jamais dans le code.</p></div>
+    <div class="item"><h3>Full-Stack</h3><p>Next.js ou React côté front, API côté serveur, authentification, validation des entrées des deux côtés, gestion des erreurs visible pour l'utilisateur.</p></div>
+  </div>
   <h3>Requêtes à savoir écrire</h3>
 <pre>-- RLS : chaque utilisateur ne voit que ses documents
 alter table documents enable row level security;
@@ -385,12 +374,6 @@ insert into evenements (id) values ($1) on conflict (id) do nothing;</pre>
   <div class="wrap">Fiche de préparation personnelle, décembre 2026.</div>
 </footer>
 <script>
-document.querySelectorAll('table').forEach(function(t){
-  var heads=Array.prototype.map.call(t.rows[0].cells,function(c){return c.textContent.trim();});
-  Array.prototype.slice.call(t.rows,1).forEach(function(r){
-    Array.prototype.forEach.call(r.cells,function(c,i){ if(heads[i]) c.setAttribute('data-label',heads[i]); });
-  });
-});
 (function(){
   var root=document.documentElement, btn=document.getElementById('themebtn');
   try{var t=localStorage.getItem('nuklear-theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
