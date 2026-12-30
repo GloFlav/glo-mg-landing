@@ -75,6 +75,7 @@ function siteGraph(language: Language) {
           "@type": "PostalAddress",
           addressLocality: "Antananarivo",
           addressRegion: "Analamanga",
+          postalCode: "101",
           addressCountry: "MG",
         },
         geo: {

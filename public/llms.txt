@@ -1,0 +1,36 @@
+# Glo
+
+> Glo is a creative and technical studio in Antananarivo, Madagascar. The studio trains teams on AI, automation and digital tools, and builds websites, digital animation, AI agents and workflow automation for clients in Madagascar and worldwide.
+
+Founder: Flavien.
+Location: Antananarivo (postal code 101), Analamanga, Madagascar.
+Languages: French, English, Malagasy.
+Contact: flavien@glo.mg
+
+## Services
+
+- [Services](https://glo.mg/services/): AI agent development, workflow automation, digital animation, team training, web development.
+- [Projects](https://glo.mg/projets/): case studies and portfolio of client work.
+- [Partnerships](https://glo.mg/partenaires/): studio collaborations.
+- [Careers](https://glo.mg/carriere/): openings and internships.
+- [Contact](https://glo.mg/contact/): project briefs and quotes.
+
+## Studio and brands
+
+- [About](https://glo.mg/about/): the studio, the founder, the method.
+- [Pensily Animation](https://pensily-animation.glo.mg/): digital animation brand of Glo.
+- [AIA](https://aia.glo.mg/): AI agents brand of Glo.
+- [Gasy Mind](https://gasymind.glo.mg/): AI training brand of Glo.
+- [GUIL](https://guil.glo.mg/): food-tech product brand of Glo.
+- [Maoutou](https://maoutou.glo.mg/): workflow automation brand of Glo.
+
+## Localized versions
+
+- French: https://glo.mg/fr/
+- Malagasy: https://glo.mg/mg/
+- English (default): https://glo.mg/
+
+## Optional
+
+- [News](https://glo.mg/actualites/): studio updates.
+- [Site map](https://glo.mg/plan-du-site/): all pages of the site.
